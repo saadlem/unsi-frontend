@@ -58,6 +58,22 @@ export class ApiService {
     return this.http.post<{ url: string }>(`${this.apiUrl}/admin/upload`, formData, { headers: this.getAuthHeaders() });
   }
 
+  adminSyncInstagram(): Observable<{
+    ok: boolean;
+    inserted?: number;
+    total?: number;
+    message?: string;
+    source?: string;
+  }> {
+    return this.http.post<{
+      ok: boolean;
+      inserted?: number;
+      total?: number;
+      message?: string;
+      source?: string;
+    }>(`${this.apiUrl}/admin/instagram/sync`, {}, { headers: this.getAuthHeaders() });
+  }
+
   // Categories
   getCategories(): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/categories`);

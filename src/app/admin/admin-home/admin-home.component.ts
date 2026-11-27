@@ -32,6 +32,7 @@ export class AdminHomeComponent implements OnInit {
   saving = false;
   saved = false;
   uploading = false;
+  syncingIg = false;
   error = '';
   previewSlide = 0;
 
@@ -179,6 +180,24 @@ export class AdminHomeComponent implements OnInit {
         this.uploading = false;
         input.value = '';
         this.toast.error('Erreur lors de l’upload');
+      }
+    });
+  }
+
+  syncInstagram(): void {
+    this.syncingIg = true;
+    this.api.adminSyncInstagram().subscribe({
+      next: (res) => {
+        this.syncingIg = false;
+        if (res?.ok) {
+          this.toast.success(res.message || `Sync OK (${res.inserted || 0} nouveaux)`);
+        } else {
+          this.toast.error(res?.message || 'Sync Instagram impossible');
+        }
+      },
+      error: (err) => {
+        this.syncingIg = false;
+        this.toast.error(err?.error?.message || 'Sync Instagram impossible');
       }
     });
   }

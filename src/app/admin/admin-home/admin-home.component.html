@@ -322,11 +322,16 @@
                 [(ngModel)]="form.instagram.embed_html"
                 name="igEmbed"
                 rows="4"
-                placeholder="Laissez vide pour l’embed Instagram officiel du profil"
+                placeholder="Laissez vide pour utiliser la mosaïque (sync Instagram / images Accueil)"
               ></textarea>
             </label>
           </div>
-          <p class="hint">Ce bloc apparaît juste avant la newsletter sur toutes les pages.</p>
+          <div class="ig-sync-row">
+            <button type="button" class="btn-secondary" (click)="syncInstagram()" [disabled]="syncingIg">
+              {{ syncingIg ? 'Sync en cours…' : 'Synchroniser les posts maintenant' }}
+            </button>
+            <p class="hint">Le Pi synchronise aussi automatiquement toutes les 24 h (posts manquants uniquement). Nécessite les tokens Meta dans le `.env` du serveur.</p>
+          </div>
         </section>
 
         <div class="footer-actions">
