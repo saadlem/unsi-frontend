@@ -64,28 +64,66 @@
   margin-bottom: 6px;
 }
 
-.form-group input {
+.form-group input,
+.form-group select {
   width: 100%;
   padding: 12px 16px;
   border: 1.5px solid #e0e0e0;
   border-radius: 8px;
   font-size: 14px;
   color: #1A1A1A;
+  background: #fff;
   transition: border-color 0.2s;
   outline: none;
   box-sizing: border-box;
 }
 
-.form-group input:focus {
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
   border-color: #1A1A1A;
 }
 
-.form-group input.error {
+.form-group input.error,
+.form-group select.error {
   border-color: #c00;
 }
 
 .form-group input::placeholder {
   color: #bbb;
+}
+
+.optional {
+  font-weight: 500;
+  color: #999;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.city-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #B83258;
+}
+
+.summary-row .muted {
+  color: #999;
+  font-size: 13px;
+}
+
+.shipping-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #999;
+  line-height: 1.4;
 }
 
 .cod-badge {

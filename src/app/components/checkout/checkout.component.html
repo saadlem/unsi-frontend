@@ -21,8 +21,13 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>{{ 'checkout.email' | t }} *</label>
-            <input type="email" [(ngModel)]="customer.email" placeholder="mohamed&#64;example.com" [class.error]="submitted && !customer.email.trim()" />
+            <label>{{ 'checkout.email' | t }} <span class="optional">({{ 'checkout.optional' | t }})</span></label>
+            <input
+              type="email"
+              [(ngModel)]="customer.email"
+              placeholder="mohamed&#64;example.com"
+              [class.error]="submitted && !isValidEmail(customer.email)"
+            />
           </div>
           <div class="form-group">
             <label>{{ 'checkout.phone' | t }} *</label>
@@ -43,7 +48,19 @@
         <div class="form-row">
           <div class="form-group">
             <label>{{ 'checkout.city' | t }} *</label>
-            <input type="text" [(ngModel)]="customer.city" placeholder="Casablanca" [class.error]="submitted && !customer.city.trim()" />
+            <select
+              [(ngModel)]="customer.city"
+              [class.error]="submitted && (!customer.city.trim() || !selectedRate)"
+              required
+            >
+              <option value="" disabled>{{ 'checkout.cityPlaceholder' | t }}</option>
+              @for (rate of cities; track rate.city) {
+                <option [value]="rate.city">{{ rate.city }} — {{ rate.price }} DH</option>
+              }
+            </select>
+            @if (selectedRate) {
+              <p class="city-hint">{{ selectedRate.delay }} · Sendit</p>
+            }
           </div>
           <div class="form-group">
             <label>{{ 'checkout.zip' | t }} *</label>
@@ -120,7 +137,13 @@
         </div>
         <div class="summary-row">
           <span>{{ 'cart.shipping' | t }}</span>
-          <span class="free">{{ 'cart.shippingFree' | t }}</span>
+          @if (!customer.city) {
+            <span class="muted">{{ 'checkout.pickCity' | t }}</span>
+          } @else if (shippingIsFree) {
+            <span class="free">{{ 'cart.shippingFree' | t }}</span>
+          } @else {
+            <span>{{ shipping | number:'1.2-2' }} {{ 'common.mad' | t }}</span>
+          }
         </div>
         @if (discountAmount > 0) {
           <div class="summary-row discount-row">
@@ -132,6 +155,7 @@
           <span>{{ 'cart.total' | t }}</span>
           <span>{{ finalTotal | number:'1.2-2' }} {{ 'common.mad' | t }}</span>
         </div>
+        <p class="shipping-note">{{ 'checkout.freeShippingNote' | t }} {{ freeShippingFrom }} {{ 'common.mad' | t }}</p>
       </div>
     </div>
   </div>

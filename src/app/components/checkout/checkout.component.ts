@@ -7,6 +7,12 @@ import { CartService } from '../../services/cart.service';
 import { OrderService } from '../../services/order.service';
 import { DiscountService } from '../../services/discount.service';
 import { CustomerInfo } from '../../models/product.model';
+import {
+  SENDIT_ALL_RATES,
+  FREE_SHIPPING_THRESHOLD,
+  calcShipping,
+  findSenditRate
+} from '../../data/sendit-tarifs';
 
 @Component({
   selector: 'app-checkout',
@@ -20,6 +26,9 @@ export class CheckoutComponent {
   private orderService = inject(OrderService);
   private discountService = inject(DiscountService);
   private router = inject(Router);
+
+  readonly cities = SENDIT_ALL_RATES;
+  readonly freeShippingFrom = FREE_SHIPPING_THRESHOLD;
 
   customer: CustomerInfo = {
     firstName: '',
@@ -46,8 +55,21 @@ export class CheckoutComponent {
     return this.appliedDiscount()?.amount || 0;
   }
 
+  get selectedRate() {
+    return findSenditRate(this.customer.city);
+  }
+
+  get shipping(): number {
+    const afterDiscount = Math.max(0, this.subtotal - this.discountAmount);
+    return calcShipping(this.customer.city, afterDiscount);
+  }
+
+  get shippingIsFree(): boolean {
+    return !!this.customer.city && this.shipping === 0 && this.subtotal - this.discountAmount >= FREE_SHIPPING_THRESHOLD;
+  }
+
   get finalTotal(): number {
-    return Math.max(0, this.subtotal - this.discountAmount);
+    return Math.max(0, this.subtotal - this.discountAmount) + this.shipping;
   }
 
   applyDiscount(): void {
@@ -78,33 +100,43 @@ export class CheckoutComponent {
     if (!this.isValid() || this.submitting) return;
 
     this.submitting = true;
-    this.orderService.createOrder(
-      this.cartService.items(),
-      this.finalTotal,
-      this.customer,
-      this.appliedDiscount()?.code
-    ).subscribe({
-      next: (res) => {
-        this.cartService.clearCart();
-        this.router.navigate(['/order-confirmation'], {
-          queryParams: { id: res.order.id }
-        });
-      },
-      error: (err) => {
-        this.submitting = false;
-        alert('Failed to place order. Please try again.');
-      }
-    });
+    this.orderService
+      .createOrder(
+        this.cartService.items(),
+        this.finalTotal,
+        this.customer,
+        this.appliedDiscount()?.code,
+        this.shipping
+      )
+      .subscribe({
+        next: (res) => {
+          this.cartService.clearCart();
+          this.router.navigate(['/order-confirmation'], {
+            queryParams: { id: res.order.id }
+          });
+        },
+        error: () => {
+          this.submitting = false;
+          alert('Failed to place order. Please try again.');
+        }
+      });
+  }
+
+  isValidEmail(value: string): boolean {
+    const v = value.trim();
+    if (!v) return true;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   }
 
   isValid(): boolean {
     return !!(
       this.customer.firstName.trim() &&
       this.customer.lastName.trim() &&
-      this.customer.email.trim() &&
+      this.isValidEmail(this.customer.email) &&
       this.customer.phone.trim() &&
       this.customer.address.trim() &&
       this.customer.city.trim() &&
+      findSenditRate(this.customer.city) &&
       this.customer.zipCode.trim()
     );
   }

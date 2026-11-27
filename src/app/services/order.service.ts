@@ -10,7 +10,13 @@ export class OrderService {
   private http = inject(HttpClient);
   private apiUrl = '/api/orders';
 
-  createOrder(items: CartItem[], total: number, customer: CustomerInfo, discountCode?: string): Observable<any> {
+  createOrder(
+    items: CartItem[],
+    total: number,
+    customer: CustomerInfo,
+    discountCode?: string,
+    shippingAmount = 0
+  ): Observable<any> {
     const orderItems = items.map(item => ({
       productId: item.product.id,
       productName: item.product.name,
@@ -21,8 +27,13 @@ export class OrderService {
 
     return this.http.post(this.apiUrl, {
       items: orderItems,
-      customer,
-      discountCode: discountCode || null
+      customer: {
+        ...customer,
+        email: (customer.email || '').trim()
+      },
+      discountCode: discountCode || null,
+      shippingAmount: Number(shippingAmount) || 0,
+      total
     });
   }
 }

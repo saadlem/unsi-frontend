@@ -1,12 +1,10 @@
+import { SENDIT_ALL_RATES, type SenditRate } from './sendit-rates.full';
+
 /** Tarifs Sendit (ramassage Casablanca) — source: https://www.sendit.ma/tarifs/ */
-export interface SenditRate {
-  city: string;
-  cityAr: string;
-  price: number;
-  delay: string;
-}
+export type { SenditRate };
 
 export const SENDIT_SOURCE_URL = 'https://www.sendit.ma/tarifs/';
+export const FREE_SHIPPING_THRESHOLD = 600;
 
 export const SENDIT_TIERS = [
   { price: 19, label: 'Casablanca', hint: '24h' },
@@ -16,7 +14,7 @@ export const SENDIT_TIERS = [
   { price: 45, label: 'Autres destinations', hint: '24h – 96h' }
 ] as const;
 
-/** Principales villes pour consultation rapide (liste complète sur Sendit). */
+/** Principales villes pour la page Livraison. */
 export const SENDIT_MAIN_RATES: SenditRate[] = [
   { city: 'Casablanca', cityAr: 'الدار البيضاء', price: 19, delay: '24h' },
   { city: 'Mohammedia', cityAr: 'المحمدية', price: 29, delay: '24h – 48h' },
@@ -46,3 +44,33 @@ export const SENDIT_MAIN_RATES: SenditRate[] = [
   { city: 'Errachidia', cityAr: 'الرشيدية', price: 45, delay: '24h – 72h' },
   { city: 'Ifrane', cityAr: 'إفران', price: 45, delay: '24h – 72h' }
 ];
+
+export { SENDIT_ALL_RATES };
+
+function normalizeCity(value: string): string {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function findSenditRate(city: string): SenditRate | null {
+  const key = normalizeCity(city);
+  if (!key) return null;
+  return (
+    SENDIT_ALL_RATES.find((r) => normalizeCity(r.city) === key) ||
+    SENDIT_ALL_RATES.find((r) => normalizeCity(r.cityAr) === key) ||
+    SENDIT_ALL_RATES.find((r) => normalizeCity(r.city).includes(key) || key.includes(normalizeCity(r.city))) ||
+    null
+  );
+}
+
+/** Shipping fee for a cart subtotal + destination city. Free from 600 MAD. */
+export function calcShipping(city: string, subtotal: number): number {
+  if (subtotal >= FREE_SHIPPING_THRESHOLD) return 0;
+  const rate = findSenditRate(city);
+  return rate ? rate.price : 0;
+}
