@@ -21,6 +21,23 @@
 
     <section class="block">
       <div class="block-head">
+        <h2>Couleurs des textes</h2>
+      </div>
+      <div class="color-grid">
+        @for (field of colorFields; track field.key) {
+          <label class="color-field">
+            <span>{{ field.label }}</span>
+            <div class="color-row">
+              <input type="color" [(ngModel)]="form.colors[field.key]" [name]="'color_' + field.key" />
+              <input type="text" [(ngModel)]="form.colors[field.key]" [name]="'colorHex_' + field.key" class="mono" />
+            </div>
+          </label>
+        }
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
         <h2>Hero / slides</h2>
         <button type="button" class="btn-ghost" (click)="addSlide()">+ Slide</button>
       </div>

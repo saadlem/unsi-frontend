@@ -9,7 +9,20 @@
   </div>
 }
 
-<div class="home-page">
+<div
+  class="home-page"
+  [style.--c-hero-title]="home.layout().colors.hero_title"
+  [style.--c-hero-text]="home.layout().colors.hero_text"
+  [style.--c-hero-cta-bg]="home.layout().colors.hero_cta_bg"
+  [style.--c-hero-cta-text]="home.layout().colors.hero_cta_text"
+  [style.--c-section-title]="home.layout().colors.section_title"
+  [style.--c-section-text]="home.layout().colors.section_text"
+  [style.--c-card-title]="home.layout().colors.card_title"
+  [style.--c-card-link]="home.layout().colors.card_link"
+  [style.--c-story-title]="home.layout().colors.story_title"
+  [style.--c-story-text]="home.layout().colors.story_text"
+  [style.--c-accent]="home.layout().colors.accent"
+>
   <!-- Hero -->
   <section class="home-hero" aria-label="Hero">
     @if (activeSlide(); as slide) {
@@ -20,15 +33,27 @@
       ></div>
       <div class="hero-overlay"></div>
       <div class="hero-copy" appReveal>
-        <h1>{{ slide.title }}</h1>
+        <h1 [style.color]="home.layout().colors.hero_title">{{ slide.title }}</h1>
         @if (slide.subtitle) {
-          <p>{{ slide.subtitle }}</p>
+          <p [style.color]="home.layout().colors.hero_text">{{ slide.subtitle }}</p>
         }
         @if (slide.cta_label) {
           @if (isExternal(slide.cta_link)) {
-            <a class="hero-cta" [href]="slide.cta_link" target="_blank" rel="noopener">{{ slide.cta_label }} →</a>
+            <a
+              class="hero-cta"
+              [href]="slide.cta_link"
+              target="_blank"
+              rel="noopener"
+              [style.background]="home.layout().colors.hero_cta_bg"
+              [style.color]="home.layout().colors.hero_cta_text"
+            >{{ slide.cta_label }} →</a>
           } @else {
-            <a class="hero-cta" [routerLink]="slide.cta_link || '/products'">{{ slide.cta_label }} →</a>
+            <a
+              class="hero-cta"
+              [routerLink]="slide.cta_link || '/products'"
+              [style.background]="home.layout().colors.hero_cta_bg"
+              [style.color]="home.layout().colors.hero_cta_text"
+            >{{ slide.cta_label }} →</a>
           }
         }
       </div>
@@ -63,8 +88,8 @@
                 <img [src]="cat.image" [alt]="cat.title" />
               }
             </div>
-            <h3>{{ cat.title }}</h3>
-            <span>Découvrir →</span>
+            <h3 [style.color]="home.layout().colors.card_title">{{ cat.title }}</h3>
+            <span [style.color]="home.layout().colors.card_link">Découvrir →</span>
           </a>
         } @else {
           <a class="cat-card" [routerLink]="cat.link || '/products'">
@@ -73,8 +98,8 @@
                 <img [src]="cat.image" [alt]="cat.title" />
               }
             </div>
-            <h3>{{ cat.title }}</h3>
-            <span>Découvrir →</span>
+            <h3 [style.color]="home.layout().colors.card_title">{{ cat.title }}</h3>
+            <span [style.color]="home.layout().colors.card_link">Découvrir →</span>
           </a>
         }
       }
@@ -84,11 +109,11 @@
   <!-- Collections -->
   <section class="home-collections" id="collections" appReveal>
     <div class="section-rule">
-      <span class="rule"></span>
-      <h2>Nos collections</h2>
-      <span class="rule"></span>
+      <span class="rule" [style.background]="home.layout().colors.accent"></span>
+      <h2 [style.color]="home.layout().colors.section_title">Nos collections</h2>
+      <span class="rule" [style.background]="home.layout().colors.accent"></span>
     </div>
-    <p class="section-lead">Des univers de couleurs pour habiller votre table et votre intérieur.</p>
+    <p class="section-lead" [style.color]="home.layout().colors.section_text">Des univers de couleurs pour habiller votre table et votre intérieur.</p>
 
     <div class="collections-row">
       @for (col of visibleCollections(); track $index) {
@@ -139,9 +164,9 @@
       }
     </div>
     <div class="story-copy">
-      <h2>{{ home.layout().story_title }}</h2>
-      <p>{{ home.layout().story_body }}</p>
-      <span class="story-heart" aria-hidden="true">♡</span>
+      <h2 [style.color]="home.layout().colors.story_title">{{ home.layout().story_title }}</h2>
+      <p [style.color]="home.layout().colors.story_text">{{ home.layout().story_body }}</p>
+      <span class="story-heart" aria-hidden="true" [style.color]="home.layout().colors.accent">♡</span>
     </div>
     <div class="story-media right" [class.is-placeholder]="!home.layout().story_right_image">
       @if (home.layout().story_right_image) {

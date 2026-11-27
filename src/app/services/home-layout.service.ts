@@ -18,6 +18,20 @@ export interface HomeLinkCard {
   link: string;
 }
 
+export interface HomeColors {
+  hero_title: string;
+  hero_text: string;
+  hero_cta_bg: string;
+  hero_cta_text: string;
+  section_title: string;
+  section_text: string;
+  card_title: string;
+  card_link: string;
+  story_title: string;
+  story_text: string;
+  accent: string;
+}
+
 export interface HomeLayout {
   hero_slides: HomeSlide[];
   categories: HomeLinkCard[];
@@ -26,7 +40,22 @@ export interface HomeLayout {
   story_right_image: string;
   story_title: string;
   story_body: string;
+  colors: HomeColors;
 }
+
+export const DEFAULT_HOME_COLORS: HomeColors = {
+  hero_title: '#FFFFFF',
+  hero_text: '#FFFFFF',
+  hero_cta_bg: '#FFF7FB',
+  hero_cta_text: '#B83258',
+  section_title: '#4A2A35',
+  section_text: '#7A4A58',
+  card_title: '#4A2A35',
+  card_link: '#B83258',
+  story_title: '#B83258',
+  story_text: '#7A4A58',
+  accent: '#B83258'
+};
 
 export const DEFAULT_HOME_LAYOUT: HomeLayout = {
   hero_slides: [
@@ -56,7 +85,8 @@ export const DEFAULT_HOME_LAYOUT: HomeLayout = {
   story_right_image: '',
   story_title: 'Un univers à votre image',
   story_body:
-    'Chez UNSI, nous croyons que le quotidien mérite d’être célébré. Des objets choisis avec amour pour une maison plus chaleureuse, plus personnelle.'
+    'Chez UNSI, nous croyons que le quotidien mérite d’être célébré. Des objets choisis avec amour pour une maison plus chaleureuse, plus personnelle.',
+  colors: { ...DEFAULT_HOME_COLORS }
 };
 
 @Injectable({ providedIn: 'root' })
@@ -65,7 +95,7 @@ export class HomeLayoutService {
   private auth = inject(AuthService);
   private apiUrl = environment.apiUrl;
 
-  readonly layout = signal<HomeLayout>(DEFAULT_HOME_LAYOUT);
+  readonly layout = signal<HomeLayout>(structuredClone(DEFAULT_HOME_LAYOUT));
   readonly loaded = signal(false);
 
   load(): Observable<HomeLayout> {
@@ -75,9 +105,9 @@ export class HomeLayoutService {
         this.loaded.set(true);
       }),
       catchError(() => {
-        this.layout.set(DEFAULT_HOME_LAYOUT);
+        this.layout.set(structuredClone(DEFAULT_HOME_LAYOUT));
         this.loaded.set(true);
-        return of(DEFAULT_HOME_LAYOUT);
+        return of(structuredClone(DEFAULT_HOME_LAYOUT));
       })
     );
   }
@@ -108,7 +138,8 @@ export class HomeLayoutService {
       story_left_image: data?.story_left_image || '',
       story_right_image: data?.story_right_image || '',
       story_title: data?.story_title || DEFAULT_HOME_LAYOUT.story_title,
-      story_body: data?.story_body || DEFAULT_HOME_LAYOUT.story_body
+      story_body: data?.story_body || DEFAULT_HOME_LAYOUT.story_body,
+      colors: { ...DEFAULT_HOME_COLORS, ...(data?.colors || {}) }
     };
   }
 }

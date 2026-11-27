@@ -2,6 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   DEFAULT_HOME_LAYOUT,
+  HomeColors,
   HomeLayout,
   HomeLayoutService,
   HomeLinkCard,
@@ -26,6 +27,20 @@ export class AdminHomeComponent implements OnInit {
   saved = false;
   error = '';
   uploadingKey = '';
+
+  colorFields: { key: keyof HomeColors; label: string }[] = [
+    { key: 'hero_title', label: 'Hero — titre' },
+    { key: 'hero_text', label: 'Hero — texte' },
+    { key: 'hero_cta_bg', label: 'Hero — fond bouton' },
+    { key: 'hero_cta_text', label: 'Hero — texte bouton' },
+    { key: 'section_title', label: 'Sections — titres' },
+    { key: 'section_text', label: 'Sections — textes' },
+    { key: 'card_title', label: 'Cartes — titres' },
+    { key: 'card_link', label: 'Cartes — liens' },
+    { key: 'story_title', label: 'Univers — titre' },
+    { key: 'story_text', label: 'Univers — texte' },
+    { key: 'accent', label: 'Accent' }
+  ];
 
   ngOnInit(): void {
     this.load();

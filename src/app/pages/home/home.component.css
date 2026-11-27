@@ -63,13 +63,14 @@
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   font-weight: 600;
   line-height: 1.12;
+  color: var(--c-hero-title, #fff);
 }
 
 .hero-copy p {
   margin: 0 0 28px;
   font-size: 1.05rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--c-hero-text, rgba(255, 255, 255, 0.9));
   max-width: 36ch;
 }
 
@@ -78,8 +79,8 @@
   align-items: center;
   padding: 14px 24px;
   border-radius: 999px;
-  background: var(--cream, #FFF7FB);
-  color: var(--blue-dark, #B83258);
+  background: var(--c-hero-cta-bg, var(--cream, #FFF7FB));
+  color: var(--c-hero-cta-text, var(--blue-dark, #B83258));
   text-decoration: none;
   font-weight: 600;
   font-size: 0.92rem;
@@ -168,11 +169,12 @@
   font-family: 'Fraunces', Georgia, serif;
   font-size: 1.05rem;
   font-weight: 600;
+  color: var(--c-card-title, var(--home-ink));
 }
 
 .cat-card span {
   font-size: 0.85rem;
-  color: var(--home-burgundy);
+  color: var(--c-card-link, var(--home-burgundy));
   font-weight: 500;
 }
 
@@ -194,7 +196,7 @@
   font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.6rem, 3vw, 2rem);
   font-weight: 600;
-  color: var(--home-ink);
+  color: var(--c-section-title, var(--home-ink));
 }
 
 .rule {
@@ -206,7 +208,7 @@
 .section-lead {
   margin: 0 auto 32px;
   max-width: 42ch;
-  color: var(--home-muted);
+  color: var(--c-section-text, var(--home-muted));
   font-size: 0.95rem;
 }
 
@@ -368,20 +370,20 @@
   font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 600;
-  color: var(--home-burgundy);
+  color: var(--c-story-title, var(--home-burgundy));
 }
 
 .story-copy p {
   margin: 0 auto 20px;
   max-width: 34ch;
   line-height: 1.7;
-  color: var(--home-muted);
+  color: var(--c-story-text, var(--home-muted));
   font-size: 0.98rem;
 }
 
 .story-heart {
   font-size: 1.4rem;
-  color: var(--home-burgundy);
+  color: var(--c-accent, var(--home-burgundy));
 }
 
 @media (max-width: 1100px) {
