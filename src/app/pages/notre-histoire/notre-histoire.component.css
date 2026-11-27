@@ -1,0 +1,66 @@
+.page-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text, #1A1A1A);
+  margin-bottom: 40px;
+}
+
+h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text, #1A1A1A);
+  margin-bottom: 16px;
+}
+
+.story-section {
+  margin-bottom: 40px;
+}
+
+.story-section.lead {
+  margin-bottom: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border, #E8E8E8);
+}
+
+.story-section.closing {
+  margin-top: 48px;
+  margin-bottom: 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--border, #E8E8E8);
+}
+
+.story-text {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--text-light, #555);
+}
+
+.lead .story-text,
+.closing .story-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text, #1A1A1A);
+}
+
+@media (max-width: 600px) {
+  .page-container {
+    padding: 40px 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .lead .story-text,
+  .closing .story-text {
+    font-size: 16px;
+  }
+}

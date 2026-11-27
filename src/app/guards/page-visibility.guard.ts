@@ -12,6 +12,7 @@ function slugForRoute(routePath: string | undefined): string | null {
   if (path === 'b2b') return 'b2b';
   if (path === 'blog' || path === 'blog/:slug') return 'blog';
   if (path === 'infos') return 'infos';
+  if (path === 'notre-histoire') return 'notre-histoire';
   if (path === 'livraison') return 'livraison';
   if (path === 'paiement') return 'paiement';
   if (path === 'faq') return 'faq';

@@ -48,6 +48,40 @@
   align-items: center;
 }
 
+.kind-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 247, 251, 0.9);
+  border: 1px solid rgba(245, 208, 220, 0.95);
+}
+
+.kind-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  font-family: 'Outfit', sans-serif;
+}
+
+.kind-btn:hover {
+  color: var(--blue);
+}
+
+.kind-btn.active {
+  background: linear-gradient(135deg, #E85A7A, #B83258);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(232, 90, 122, 0.22);
+}
+
 .search-box {
   display: flex;
   align-items: center;

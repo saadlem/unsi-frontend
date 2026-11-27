@@ -65,10 +65,30 @@
   backdrop-filter: blur(6px);
 }
 
+.kind-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(21, 101, 192, 0.92);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(6px);
+}
+
+.kind-badge.is-collection {
+  background: rgba(184, 50, 88, 0.92);
+}
+
 .stock-badge {
   position: absolute;
   top: 48px;
-  right: 12px;
+  left: 12px;
   background: var(--blue);
   color: #FFF7FB;
   padding: 4px 10px;

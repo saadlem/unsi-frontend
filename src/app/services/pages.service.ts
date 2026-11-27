@@ -13,6 +13,28 @@ export interface SitePage {
   sortOrder: number;
 }
 
+/** Pages shipped with the frontend until the CMS/API includes them. */
+const LOCAL_PAGES: SitePage[] = [
+  {
+    slug: 'notre-histoire',
+    label: 'Notre Histoire',
+    path: '/notre-histoire',
+    enabled: true,
+    showInNav: true,
+    showInFooter: true,
+    sortOrder: 3
+  }
+];
+
+function mergePages(apiPages: SitePage[]): SitePage[] {
+  const list = Array.isArray(apiPages) ? [...apiPages] : [];
+  const slugs = new Set(list.map((p) => p.slug));
+  for (const page of LOCAL_PAGES) {
+    if (!slugs.has(page.slug)) list.push(page);
+  }
+  return list;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -39,13 +61,13 @@ export class PagesService {
   load(): Observable<SitePage[]> {
     return this.http.get<SitePage[]>('/api/pages').pipe(
       tap((pages) => {
-        this.pagesSignal.set(Array.isArray(pages) ? pages : []);
+        this.pagesSignal.set(mergePages(pages));
         this.loaded.set(true);
       }),
       catchError(() => {
-        this.pagesSignal.set([]);
+        this.pagesSignal.set(mergePages([]));
         this.loaded.set(true);
-        return of([]);
+        return of(mergePages([]));
       })
     );
   }
@@ -73,7 +95,7 @@ export class PagesService {
   adminSave(pages: SitePage[]): Observable<SitePage[]> {
     return this.http.put<SitePage[]>('/api/admin/pages', pages).pipe(
       tap((saved) => {
-        this.pagesSignal.set(Array.isArray(saved) ? saved : pages);
+        this.pagesSignal.set(mergePages(Array.isArray(saved) ? saved : pages));
         this.loaded.set(true);
       })
     );

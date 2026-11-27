@@ -2,6 +2,9 @@
   <div class="card-image">
     <img [src]="product.image" [alt]="product.name" loading="lazy" />
     <span class="card-category">{{ product.category }}</span>
+    <span class="kind-badge" [class.is-collection]="product.kind === 'collection'">
+      {{ (product.kind === 'collection' ? 'products.collectionBadge' : 'products.uniqueBadge') | t }}
+    </span>
     @if (product.stock < 10 && product.stock > 0) {
       <span class="stock-badge">Stock limité</span>
     }

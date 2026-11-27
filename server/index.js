@@ -100,6 +100,7 @@ let products = [
   {
     id: 1,
     name: 'Mug blush',
+    kind: 'unique',
     description: 'Mug en céramique rose doux pour les matins lents et les cafés partagés.',
     price: 129,
     category: 'Table',
@@ -112,6 +113,7 @@ let products = [
   {
     id: 2,
     name: 'Bol céramique crème',
+    kind: 'unique',
     description: 'Bol artisanal à bord rose, parfait pour un petit-déjeuner plus chaleureux.',
     price: 159,
     category: 'Table',
@@ -124,6 +126,7 @@ let products = [
   {
     id: 3,
     name: 'Vase solitaire',
+    kind: 'unique',
     description: 'Petit vase en grès rose pour une fleur, ou simplement pour la beauté du geste.',
     price: 189,
     category: 'Déco',
@@ -136,6 +139,7 @@ let products = [
   {
     id: 4,
     name: 'Bougie céramique',
+    kind: 'unique',
     description: 'Bougie soja dans un pot céramique blush, à réutiliser ensuite comme joli objet.',
     price: 149,
     category: 'Ambiance',
@@ -148,6 +152,7 @@ let products = [
   {
     id: 5,
     name: 'Assiettes duo',
+    kind: 'collection',
     description: 'Deux assiettes crème et rose pour célébrer la table du quotidien.',
     price: 249,
     category: 'Table',
@@ -160,6 +165,7 @@ let products = [
   {
     id: 6,
     name: 'Plaid lin blush',
+    kind: 'unique',
     description: 'Plaid en lin doux, à poser sur le canapé ou le lit pour un coin plus personnel.',
     price: 329,
     category: 'Textile',
@@ -172,6 +178,7 @@ let products = [
   {
     id: 7,
     name: 'Plateau service',
+    kind: 'collection',
     description: 'Plateau bois clair avec tasses céramique pour les pauses thé improvisées.',
     price: 279,
     category: 'Table',
@@ -184,6 +191,7 @@ let products = [
   {
     id: 8,
     name: 'Pichet rose',
+    kind: 'unique',
     description: 'Pichet céramique pour l’eau, le jus ou simplement comme pièce déco.',
     price: 219,
     category: 'Table',
@@ -196,6 +204,7 @@ let products = [
   {
     id: 9,
     name: 'Tasse espresso & soucoupe',
+    kind: 'collection',
     description: 'Duo espresso blush pour les moments courts mais précieux.',
     price: 119,
     category: 'Table',
@@ -208,6 +217,7 @@ let products = [
   {
     id: 10,
     name: 'Bocal cuisine',
+    kind: 'unique',
     description: 'Bocal céramique à couvercle pour le sucre, le café, ou ce que vous aimez.',
     price: 169,
     category: 'Cuisine',
@@ -220,6 +230,7 @@ let products = [
   {
     id: 11,
     name: 'Mug édition limitée',
+    kind: 'unique',
     description: 'Petite série du mug blush — stock volontairement limité.',
     price: 139,
     category: 'Table',
@@ -232,6 +243,7 @@ let products = [
   {
     id: 12,
     name: 'Vase & bougie duo',
+    kind: 'collection',
     description: 'Ambiance douce : vase solitaire et bougie céramique pour un coin plus vivant.',
     price: 299,
     category: 'Ambiance',
@@ -447,13 +459,18 @@ app.get('/api/customers/orders', (req, res) => {
 function mapProduct(p) {
   const image = p.image || p.image_url || '';
   const stock = Number(p.stock) || 0;
+  const rawKind = String(p.kind || p.product_type || p.type || 'unique').toLowerCase();
+  const kind = ['collection', 'collections', 'set', 'coffret'].includes(rawKind)
+    ? 'collection'
+    : 'unique';
   return {
     ...p,
     image,
     image_url: p.image_url || image,
     stock,
     inStock: stock > 0,
-    rating: Number(p.rating) || 0
+    rating: Number(p.rating) || 0,
+    kind
   };
 }
 
@@ -858,6 +875,7 @@ app.get('/sitemap.xml', (_req, res) => {
     { loc: '/b2b', priority: '0.8', changefreq: 'monthly' },
     { loc: '/blog', priority: '0.9', changefreq: 'weekly' },
     { loc: '/infos', priority: '0.6', changefreq: 'monthly' },
+    { loc: '/notre-histoire', priority: '0.6', changefreq: 'monthly' },
     { loc: '/livraison', priority: '0.5', changefreq: 'monthly' },
     { loc: '/paiement', priority: '0.5', changefreq: 'monthly' },
     { loc: '/faq', priority: '0.5', changefreq: 'monthly' },

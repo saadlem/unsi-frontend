@@ -1,3 +1,5 @@
+export type ProductKind = 'unique' | 'collection';
+
 export interface Product {
   id: number;
   name: string;
@@ -5,6 +7,8 @@ export interface Product {
   price: number;
   image: string;
   category: string;
+  /** Pièce seule vs ensemble / collection. */
+  kind: ProductKind;
   rating: number;
   stock: number;
   inStock: boolean;

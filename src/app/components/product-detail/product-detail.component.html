@@ -18,7 +18,12 @@
       </div>
 
       <div class="detail-info">
-        <span class="detail-category">{{ product.category }}</span>
+        <div class="detail-tags">
+          <span class="detail-category">{{ product.category }}</span>
+          <span class="detail-kind" [class.is-collection]="product.kind === 'collection'">
+            {{ (product.kind === 'collection' ? 'products.collectionBadge' : 'products.uniqueBadge') | t }}
+          </span>
+        </div>
         <h1>{{ product.name }}</h1>
         <div class="detail-rating">
           @for (star of [1,2,3,4,5]; track star) {

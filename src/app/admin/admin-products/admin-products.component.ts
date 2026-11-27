@@ -22,7 +22,7 @@ export class AdminProductsComponent implements OnInit {
   uploading = false;
 
   form: any = {
-    name: '', description: '', price: 0, image: '', category: 'Céramique', rating: 0, stock: 0
+    name: '', description: '', price: 0, image: '', category: 'Céramique', kind: 'unique', rating: 0, stock: 0
   };
 
   ngOnInit(): void {
@@ -47,13 +47,16 @@ export class AdminProductsComponent implements OnInit {
 
   openAddModal(): void {
     this.editingProduct = null;
-    this.form = { name: '', description: '', price: 0, image: '', category: 'Céramique', rating: 0, stock: 0 };
+    this.form = { name: '', description: '', price: 0, image: '', category: 'Céramique', kind: 'unique', rating: 0, stock: 0 };
     this.showModal = true;
   }
 
   openEditModal(product: any): void {
     this.editingProduct = product;
-    this.form = { ...product };
+    this.form = {
+      ...product,
+      kind: product.kind === 'collection' ? 'collection' : 'unique'
+    };
     this.showModal = true;
   }
 

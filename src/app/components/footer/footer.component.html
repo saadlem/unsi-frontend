@@ -17,9 +17,9 @@
       <div class="footer-col">
         <h4>{{ 'footer.shop' | t }}</h4>
         @if (isOn('products')) {
-          <a routerLink="/" fragment="creations">{{ 'footer.allPieces' | t }}</a>
-          <a routerLink="/products">{{ 'footer.coffrets' | t }}</a>
-          <a routerLink="/products">{{ 'footer.newArrivals' | t }}</a>
+          <a routerLink="/products" [queryParams]="{ type: 'unique' }">{{ 'footer.unique' | t }}</a>
+          <a routerLink="/products" [queryParams]="{ type: 'collection' }">{{ 'footer.collections' | t }}</a>
+          <a routerLink="/products">{{ 'footer.allProducts' | t }}</a>
         }
       </div>
       <div class="footer-col">

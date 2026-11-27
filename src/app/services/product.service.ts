@@ -1,18 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, map, of, shareReplay } from 'rxjs';
+import { Product, ProductKind } from '../models/product.model';
 
-export interface Product {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-  category: string;
-  rating: number;
-  stock: number;
-  inStock: boolean;
-}
+export type { Product, ProductKind };
 
 @Injectable({
   providedIn: 'root'
@@ -79,9 +70,18 @@ export class ProductService {
       price: Number(p?.price) || 0,
       image,
       category: p?.category || 'Table',
+      kind: this.normalizeKind(p?.kind ?? p?.product_type ?? p?.type),
       rating: Number(p?.rating) || 0,
       stock,
       inStock: p?.inStock ?? stock > 0
     };
+  }
+
+  private normalizeKind(value: unknown): ProductKind {
+    const raw = String(value || '').toLowerCase().trim();
+    if (raw === 'collection' || raw === 'collections' || raw === 'set' || raw === 'coffret') {
+      return 'collection';
+    }
+    return 'unique';
   }
 }
