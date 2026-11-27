@@ -1,15 +1,17 @@
-<footer class="footer">
+<footer class="footer" role="contentinfo">
   @if (instagram().enabled) {
-    <section class="instagram-block" aria-label="Instagram UNSI">
+    <section class="instagram-block" aria-labelledby="footer-instagram-title">
       <div class="instagram-inner">
         <div class="instagram-head">
           <div class="instagram-copy">
-            <h3>{{ instagram().title || ('instagram.title' | t) }}</h3>
-            <a class="instagram-handle" [href]="instagramUrl()" target="_blank" rel="noopener">
+            <h2 id="footer-instagram-title" class="instagram-title">
+              {{ instagram().title || ('instagram.title' | t) }}
+            </h2>
+            <a class="instagram-handle" [href]="instagramUrl()" target="_blank" rel="noopener noreferrer">
               {{ instagram().subtitle || ('instagram.subtitle' | t) }}
             </a>
           </div>
-          <a class="instagram-cta" [href]="instagramUrl()" target="_blank" rel="noopener">
+          <a class="instagram-cta" [href]="instagramUrl()" target="_blank" rel="noopener noreferrer">
             Voir sur Instagram →
           </a>
         </div>
@@ -20,7 +22,7 @@
           <div class="instagram-embed">
             <iframe
               [src]="embedUrl()"
-              title="Instagram UNSI"
+              title="Feed Instagram UNSI — @unsi.home"
               loading="lazy"
               allowtransparency="true"
               allow="encrypted-media"
@@ -31,82 +33,151 @@
     </section>
   }
 
-  <div class="newsletter">
+  <section class="newsletter" aria-labelledby="footer-newsletter-title">
     <div class="newsletter-inner">
       <div class="newsletter-copy">
-        <h3>{{ 'newsletter.title' | t }}</h3>
+        <h2 id="footer-newsletter-title">{{ 'newsletter.title' | t }}</h2>
         <p>{{ 'newsletter.desc' | t }}</p>
       </div>
       @if (status === 'success') {
-        <p class="newsletter-msg success">{{ 'newsletter.success' | t }}</p>
+        <p class="newsletter-msg success" role="status">{{ 'newsletter.success' | t }}</p>
       } @else {
         <form class="newsletter-form" (ngSubmit)="subscribe()">
+          <label class="sr-only" for="footer-newsletter-email">{{ 'newsletter.placeholder' | t }}</label>
           <input
+            id="footer-newsletter-email"
             type="email"
             name="email"
             [(ngModel)]="email"
             [placeholder]="'newsletter.placeholder' | t"
-            [attr.aria-label]="'newsletter.placeholder' | t"
             autocomplete="email"
             [disabled]="status === 'loading'"
+            required
           />
           <button type="submit" [disabled]="status === 'loading'">
             {{ status === 'loading' ? ('newsletter.sending' | t) : ('newsletter.cta' | t) }}
           </button>
         </form>
         @if (status === 'invalid') {
-          <p class="newsletter-msg">{{ 'newsletter.invalid' | t }}</p>
+          <p class="newsletter-msg" role="alert">{{ 'newsletter.invalid' | t }}</p>
         }
         @if (status === 'error') {
-          <p class="newsletter-msg">{{ 'newsletter.error' | t }}</p>
+          <p class="newsletter-msg" role="alert">{{ 'newsletter.error' | t }}</p>
         }
       }
     </div>
-  </div>
+  </section>
 
-  <div class="footer-container">
-    <div class="footer-brand">
-      <a routerLink="/" class="footer-logo" aria-label="UNSI home">
-        <img
-          class="footer-logo-img"
-          src="assets/brand/unsi-logo-light.png"
-          width="96"
-          height="44"
-          alt="UNSI"
-        />
-      </a>
-      <p>{{ 'footer.desc' | t }}</p>
+  <div class="footer-main">
+    <div class="footer-shell">
+      <div class="footer-brand">
+        <a routerLink="/" class="footer-logo" aria-label="UNSI — Accueil">
+          <img
+            class="footer-logo-img"
+            src="assets/brand/unsi-logo-light.png"
+            width="120"
+            height="55"
+            alt="UNSI — art de la table et décoration"
+          />
+        </a>
+        <p class="footer-tagline">{{ 'footer.desc' | t }}</p>
+        <div class="footer-social" aria-label="Réseaux sociaux">
+          <a
+            class="social-link"
+            [href]="instagramUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="UNSI sur Instagram"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Plan du site">
+        <div class="footer-col">
+          <h3>{{ 'footer.shop' | t }}</h3>
+          <ul>
+            @if (isOn('products')) {
+              <li>
+                <a routerLink="/" fragment="creations" [queryParams]="{ type: 'unique' }">
+                  {{ 'footer.unique' | t }}
+                </a>
+              </li>
+              <li>
+                <a routerLink="/" fragment="creations" [queryParams]="{ type: 'collection' }">
+                  {{ 'footer.collections' | t }}
+                </a>
+              </li>
+              <li>
+                <a routerLink="/" fragment="creations">
+                  {{ 'footer.allProducts' | t }}
+                </a>
+              </li>
+            }
+            @if (showExtra('sur-mesure')) {
+              <li><a routerLink="/sur-mesure">{{ 'footer.custom' | t }}</a></li>
+            }
+            @if (showExtra('b2b')) {
+              <li><a routerLink="/b2b">{{ 'footer.b2b' | t }}</a></li>
+            }
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>{{ 'footer.info' | t }}</h3>
+          <ul>
+            @for (page of pagesService.footerPages(); track page.slug) {
+              <li>
+                <a [routerLink]="page.path">{{ pageLabel(page.slug, page.label) | t }}</a>
+              </li>
+            }
+            @if (showExtra('blog')) {
+              <li><a routerLink="/blog">{{ 'footer.blog' | t }}</a></li>
+            }
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>{{ 'footer.contact' | t }}</h3>
+          <address class="footer-contact">
+            <a href="mailto:hello&#64;unsi.ma">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+              <span>hello&#64;unsi.ma</span>
+            </a>
+            <a href="tel:+212708871937">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 16.9v2a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h2a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/>
+              </svg>
+              <span>+212 7 08 87 19 37</span>
+            </a>
+            <p class="address">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <span>Rabat, Maroc</span>
+            </p>
+          </address>
+        </div>
+      </nav>
     </div>
 
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>{{ 'footer.shop' | t }}</h4>
-        @if (isOn('products')) {
-          <a routerLink="/" fragment="creations" [queryParams]="{ type: 'unique' }">{{ 'footer.unique' | t }}</a>
-          <a routerLink="/" fragment="creations" [queryParams]="{ type: 'collection' }">{{ 'footer.collections' | t }}</a>
-          <a routerLink="/" fragment="creations">{{ 'footer.allProducts' | t }}</a>
-        }
-      </div>
-      <div class="footer-col">
-        <h4>{{ 'footer.info' | t }}</h4>
-        @for (page of pagesService.footerPages(); track page.slug) {
-          <a [routerLink]="page.path">{{ pageLabel(page.slug, page.label) | t }}</a>
-        }
-      </div>
-      <div class="footer-col">
-        <h4>{{ 'footer.contact' | t }}</h4>
-        <a href="mailto:hello&#64;unsi.ma">hello&#64;unsi.ma</a>
-        <a href="tel:+212708871937">+212 7 08 87 19 37</a>
-        <a [href]="instagramUrl()" target="_blank" rel="noopener">Instagram</a>
-        <span class="address">Rabat, Maroc</span>
-      </div>
+    <div class="footer-bottom">
+      <p>
+        <span class="footer-year">&copy; {{ year }} UNSI</span>
+        <span class="dot" aria-hidden="true">·</span>
+        {{ 'footer.rights' | t }}
+      </p>
+      <p class="cod-badge">{{ 'footer.codBadge' | t }}</p>
     </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2026 UNSI. {{ 'footer.rights' | t }}</p>
-    <span class="cod-badge">
-      {{ 'footer.codBadge' | t }}
-    </span>
   </div>
 </footer>

@@ -24,6 +24,7 @@ export class FooterComponent implements OnInit {
 
   email = '';
   status: 'idle' | 'loading' | 'success' | 'error' | 'invalid' = 'idle';
+  readonly year = new Date().getFullYear();
 
   readonly instagram = computed(() => this.home.layout().instagram || DEFAULT_INSTAGRAM);
 
@@ -54,6 +55,12 @@ export class FooterComponent implements OnInit {
 
   isOn(slug: string): boolean {
     return this.pagesService.isEnabled(slug);
+  }
+
+  /** Extra shop/info links that are not already listed in CMS footer pages. */
+  showExtra(slug: string): boolean {
+    if (!this.isOn(slug)) return false;
+    return !this.pagesService.footerPages().some((p) => p.slug === slug);
   }
 
   pageLabel(slug: string, fallback: string): string {
