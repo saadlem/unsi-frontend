@@ -1,7 +1,7 @@
 import { Component, OnInit, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { DomSanitizer, SafeHtml, SafeResourceUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { PagesService } from '../../services/pages.service';
@@ -33,17 +33,27 @@ export class FooterComponent implements OnInit {
     return `https://www.instagram.com/${handle}/`;
   });
 
-  readonly embedUrl = computed((): SafeResourceUrl => {
-    const handle = (this.instagram().handle || 'unsi.home').replace(/^@+/, '');
-    return this.sanitizer.bypassSecurityTrustResourceUrl(
-      `https://www.instagram.com/${handle}/embed`
-    );
-  });
-
   readonly customEmbed = computed((): SafeHtml | null => {
     const html = (this.instagram().embed_html || '').trim();
     if (!html) return null;
     return this.sanitizer.bypassSecurityTrustHtml(html);
+  });
+
+  /** Mood tiles from Accueil images so the section stays visual even without a custom embed. */
+  readonly igTiles = computed(() => {
+    const layout = this.home.layout();
+    const urls = [
+      ...layout.categories.map((c) => c.image),
+      ...layout.collections.map((c) => c.image),
+      layout.story_left_image,
+      layout.story_right_image,
+      ...layout.hero_slides.map((s) => s.image)
+    ]
+      .map((u) => String(u || '').trim())
+      .filter(Boolean);
+    const unique = [...new Set(urls)].slice(0, 6);
+    while (unique.length < 6) unique.push('');
+    return unique.slice(0, 6);
   });
 
   ngOnInit(): void {

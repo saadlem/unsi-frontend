@@ -362,6 +362,9 @@ const LABELS: Record<Lang, Record<string, string>> = {
     // Instagram
     'instagram.title': 'Suivez-nous sur Instagram',
     'instagram.subtitle': '@unsi.home',
+    'instagram.lead': 'L’univers UNSI en images — table, matières et petits moments.',
+    'instagram.cta': 'Voir le profil',
+    'instagram.follow': 'Suivre',
 
     // Common
     'common.mad': 'MAD',
@@ -709,6 +712,9 @@ const LABELS: Record<Lang, Record<string, string>> = {
     // Instagram
     'instagram.title': 'Follow us on Instagram',
     'instagram.subtitle': '@unsi.home',
+    'instagram.lead': 'The UNSI world in pictures — tableware, textures and little moments.',
+    'instagram.cta': 'View profile',
+    'instagram.follow': 'Follow',
 
     // Common
     'common.mad': 'MAD',
@@ -1056,6 +1062,9 @@ const LABELS: Record<Lang, Record<string, string>> = {
     // Instagram
     'instagram.title': 'تابعنا على إنستغرام',
     'instagram.subtitle': '@unsi.home',
+    'instagram.lead': 'عالم UNSI بالصور — أدوات المائدة، المواد واللحظات الصغيرة.',
+    'instagram.cta': 'عرض الملف',
+    'instagram.follow': 'متابعة',
 
     // Common
     'common.mad': 'درهم',
