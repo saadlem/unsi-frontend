@@ -233,9 +233,11 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'blog.articles': 'articles',
 
     // Infos
+    'infos.eyebrow': 'La maison',
     'infos.title': 'À propos d\'UNSI',
     'infos.p1': 'UNSI crée des objets pour un quotidien plus chaleureux. Des détails pensés, une vie plus joyeuse — bientôt au Maroc.',
     'infos.values': 'Nos Valeurs',
+    'infos.valuesLead': 'Trois piliers qui guident chaque pièce que nous façonnons.',
     'infos.auth': 'Authenticité',
     'infos.authDesc': 'Chaque pièce est unique, reflétant le savoir-faire de l\'artisan.',
     'infos.artisanat': 'Artisanat',
@@ -243,6 +245,9 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'infos.maroc': 'Maroc',
     'infos.marocDesc': 'Orgueilleusement fabriqué au Maroc, inspiré par notre héritage.',
     'infos.contact': 'Contactez-nous',
+    'infos.contactLead': 'Une question, une commande, un projet ? Écrivons-nous.',
+    'infos.ctaHistoire': 'Notre Histoire',
+    'infos.ctaProducts': 'Nos produits',
 
     // Notre Histoire
     'histoire.title': 'Notre Histoire',
@@ -559,9 +564,11 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'blog.articles': 'articles',
 
     // Infos
+    'infos.eyebrow': 'The house',
     'infos.title': 'About UNSI',
     'infos.p1': 'UNSI makes objects for a warmer everyday. Thoughtful details, joyful living — coming soon in Morocco.',
     'infos.values': 'Our Values',
+    'infos.valuesLead': 'Three pillars that guide every piece we shape.',
     'infos.auth': 'Authenticity',
     'infos.authDesc': 'Each piece is unique, reflecting the artisan\'s expertise.',
     'infos.artisanat': 'Craftsmanship',
@@ -569,6 +576,9 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'infos.maroc': 'Morocco',
     'infos.marocDesc': 'Proudly made in Morocco, inspired by our heritage.',
     'infos.contact': 'Contact Us',
+    'infos.contactLead': 'A question, an order, a project? Let’s talk.',
+    'infos.ctaHistoire': 'Our Story',
+    'infos.ctaProducts': 'Our products',
 
     // Our Story
     'histoire.title': 'Our Story',
@@ -885,9 +895,11 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'newsletter.invalid': 'يرجى إدخال بريد إلكتروني صالح.',
 
     // Infos
+    'infos.eyebrow': 'الدار',
     'infos.title': 'عن UNSI',
     'infos.p1': 'UNSI تصنع أشياء ليوم أكثر دفئاً. تفاصيل مدروسة، حياة مليئة بالفرح — قريباً في المغرب.',
     'infos.values': 'قيمنا',
+    'infos.valuesLead': 'ثلاثة أعمدة توجه كل قطعة نصنعها.',
     'infos.auth': 'الأصالة',
     'infos.authDesc': 'كل قطعة فريدة، تعكس خبرة الحرفى.',
     'infos.artisanat': 'الحرفية',
@@ -895,6 +907,9 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'infos.maroc': 'المغرب',
     'infos.marocDesc': 'صنع بفخر في المغرب، مستوحى من تراثنا.',
     'infos.contact': 'اتصل بنا',
+    'infos.contactLead': 'سؤال، طلب، مشروع؟ راسلونا.',
+    'infos.ctaHistoire': 'قصتنا',
+    'infos.ctaProducts': 'منتجاتنا',
 
     // قصتنا
     'histoire.title': 'قصتنا',

@@ -1,46 +1,63 @@
-<div class="page-container">
-  <h1>{{ 'infos.title' | t }}</h1>
+<article class="infos-page">
+  <header class="infos-hero" appReveal>
+    <div class="hero-copy">
+      <span class="eyebrow">{{ 'infos.eyebrow' | t }}</span>
+      <h1>{{ 'infos.title' | t }}</h1>
+      <p class="lead">{{ 'infos.p1' | t }}</p>
+      <div class="hero-actions">
+        <a routerLink="/notre-histoire" class="btn-ghost">{{ 'infos.ctaHistoire' | t }}</a>
+        <a routerLink="/products" class="btn-solid">{{ 'infos.ctaProducts' | t }}</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="mark">UNSI</div>
+    </div>
+  </header>
 
-  <section class="story-section">
-    <p class="story-text">{{ 'infos.p1' | t }}</p>
-  </section>
-
-  <section class="values-section">
-    <h2>{{ 'infos.values' | t }}</h2>
+  <section class="values-section" appReveal>
+    <div class="section-head">
+      <h2>{{ 'infos.values' | t }}</h2>
+      <p>{{ 'infos.valuesLead' | t }}</p>
+    </div>
     <div class="values-grid">
-      <div class="value-card">
-        <div class="value-icon">◆</div>
+      <div class="value-block" appReveal appRevealDelay="60ms">
+        <span class="value-index">01</span>
         <h3>{{ 'infos.auth' | t }}</h3>
         <p>{{ 'infos.authDesc' | t }}</p>
       </div>
-      <div class="value-card">
-        <div class="value-icon">◆</div>
+      <div class="value-block" appReveal appRevealDelay="140ms">
+        <span class="value-index">02</span>
         <h3>{{ 'infos.artisanat' | t }}</h3>
         <p>{{ 'infos.artisanatDesc' | t }}</p>
       </div>
-      <div class="value-card">
-        <div class="value-icon">◆</div>
+      <div class="value-block" appReveal appRevealDelay="220ms">
+        <span class="value-index">03</span>
         <h3>{{ 'infos.maroc' | t }}</h3>
         <p>{{ 'infos.marocDesc' | t }}</p>
       </div>
     </div>
   </section>
 
-  <section class="contact-section">
-    <h2>{{ 'infos.contact' | t }}</h2>
-    <div class="contact-list">
-      <div class="contact-item">
+  <section class="contact-section" appReveal>
+    <div class="section-head">
+      <h2>{{ 'infos.contact' | t }}</h2>
+      <p>{{ 'infos.contactLead' | t }}</p>
+    </div>
+    <div class="contact-strip">
+      <a class="contact-row" href="mailto:hello@unsi.ma">
         <span class="contact-label">{{ 'infos.email' | t }}</span>
-        <a href="mailto:hello@unsi.ma">hello&#64;unsi.ma</a>
-      </div>
-      <div class="contact-item">
+        <span class="contact-value">hello&#64;unsi.ma</span>
+      </a>
+      <a class="contact-row" href="tel:+212708871937">
         <span class="contact-label">{{ 'infos.phone' | t }}</span>
-        <a href="tel:+212708871937">+212 7 08 87 19 37</a>
-      </div>
-      <div class="contact-item">
+        <span class="contact-value">+212 7 08 87 19 37</span>
+      </a>
+      <div class="contact-row static">
         <span class="contact-label">{{ 'infos.address' | t }}</span>
-        <span>{{ 'infos.addressValue' | t }}</span>
+        <span class="contact-value">{{ 'infos.addressValue' | t }}</span>
       </div>
     </div>
   </section>
-</div>
+</article>

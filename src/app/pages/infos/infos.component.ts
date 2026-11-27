@@ -1,11 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SeoService } from '../../services/seo.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-infos',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [RouterLink, TranslatePipe, RevealDirective],
   templateUrl: './infos.component.html',
   styleUrls: ['./infos.component.css']
 })
