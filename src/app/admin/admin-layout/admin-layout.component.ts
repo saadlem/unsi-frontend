@@ -3,6 +3,7 @@ import { RouterLink, RouterOutlet, RouterLinkActive, Router, NavigationEnd } fro
 import { filter, Subscription } from 'rxjs';
 import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../services/notification.service';
+import { AdminToastComponent } from '../admin-toast/admin-toast.component';
 
 export type AdminView = 'ops' | 'site';
 
@@ -18,7 +19,7 @@ const SITE_PREFIXES = [
 @Component({
   selector: 'app-admin-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, AdminToastComponent],
   templateUrl: './admin-layout.component.html',
   styleUrl: './admin-layout.component.css'
 })

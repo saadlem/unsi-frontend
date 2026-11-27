@@ -13,6 +13,7 @@ import {
   HomeSlide
 } from '../../services/home-layout.service';
 import { ApiService } from '../../services/api.service';
+import { AdminToastService } from '../../services/admin-toast.service';
 
 @Component({
   selector: 'app-admin-home',
@@ -24,11 +25,13 @@ import { ApiService } from '../../services/api.service';
 export class AdminHomeComponent implements OnInit {
   private home = inject(HomeLayoutService);
   private api = inject(ApiService);
+  private toast = inject(AdminToastService);
 
   form: HomeLayout = structuredClone(DEFAULT_HOME_LAYOUT);
   loading = true;
   saving = false;
   saved = false;
+  uploading = false;
   error = '';
   previewSlide = 0;
 
@@ -160,15 +163,23 @@ export class AdminHomeComponent implements OnInit {
 
   upload(event: Event, target: 'story_left' | 'story_right' | HomeSlide | HomeLinkCard | HomeSection, field: 'image' = 'image'): void {
     const input = event.target as HTMLInputElement;
-    if (!input.files?.length) return;
+    if (!input.files?.length || this.uploading) return;
+    this.uploading = true;
+    this.toast.info('Upload en cours…');
     this.api.uploadImage(input.files[0]).subscribe({
       next: (res) => {
         if (target === 'story_left') this.form.story_left_image = res.url;
         else if (target === 'story_right') this.form.story_right_image = res.url;
         else (target as any)[field] = res.url;
         input.value = '';
+        this.uploading = false;
+        this.toast.success('Image uploadée');
       },
-      error: () => alert('Erreur lors de l’upload')
+      error: () => {
+        this.uploading = false;
+        input.value = '';
+        this.toast.error('Erreur lors de l’upload');
+      }
     });
   }
 
@@ -181,6 +192,7 @@ export class AdminHomeComponent implements OnInit {
         this.form = structuredClone(data);
         this.saving = false;
         this.saved = true;
+        this.toast.success('Accueil enregistré');
         setTimeout(() => (this.saved = false), 3000);
       },
       error: (err) => {
@@ -188,6 +200,7 @@ export class AdminHomeComponent implements OnInit {
         this.error = err?.status === 401
           ? 'Session expirée. Reconnectez-vous.'
           : 'Enregistrement impossible.';
+        this.toast.error(this.error);
       }
     });
   }

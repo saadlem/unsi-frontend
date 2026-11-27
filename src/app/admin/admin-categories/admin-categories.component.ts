@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 import { ApiService } from '../../services/api.service';
+import { AdminToastService } from '../../services/admin-toast.service';
 
 @Component({
   selector: 'app-admin-categories',
@@ -12,6 +13,7 @@ import { ApiService } from '../../services/api.service';
 })
 export class AdminCategoriesComponent implements OnInit {
   private api = inject(ApiService);
+  private toast = inject(AdminToastService);
   categories: any[] = [];
   showModal = false;
   editingCategory: any = null;
@@ -41,11 +43,21 @@ export class AdminCategoriesComponent implements OnInit {
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (!input.files?.length) return;
+    if (!input.files?.length || this.uploading) return;
     this.uploading = true;
+    this.toast.info('Upload en cours…');
     this.api.uploadImage(input.files[0]).subscribe({
-      next: (res) => { this.form.image = res.url; this.uploading = false; },
-      error: () => { this.uploading = false; alert('Erreur lors de l\'upload'); }
+      next: (res) => {
+        this.form.image = res.url;
+        this.uploading = false;
+        input.value = '';
+        this.toast.success('Image uploadée');
+      },
+      error: () => {
+        this.uploading = false;
+        input.value = '';
+        this.toast.error('Erreur lors de l’upload');
+      }
     });
   }
 

@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { ApiService } from '../../services/api.service';
 import { BLOG_CATEGORIES, BlogService } from '../../services/blog.service';
+import { AdminToastService } from '../../services/admin-toast.service';
 
 @Component({
   selector: 'app-admin-blog',
@@ -14,6 +15,7 @@ import { BLOG_CATEGORIES, BlogService } from '../../services/blog.service';
 export class AdminBlogComponent implements OnInit {
   private api = inject(ApiService);
   private blog = inject(BlogService);
+  private toast = inject(AdminToastService);
 
   posts: any[] = [];
   categories = [...BLOG_CATEGORIES];
@@ -113,16 +115,20 @@ export class AdminBlogComponent implements OnInit {
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (!input.files?.length) return;
+    if (!input.files?.length || this.uploading) return;
     this.uploading = true;
+    this.toast.info('Upload en cours…');
     this.api.uploadImage(input.files[0]).subscribe({
       next: (res) => {
         this.form.cover = res.url;
         this.uploading = false;
+        input.value = '';
+        this.toast.success('Image uploadée');
       },
       error: () => {
         this.uploading = false;
-        alert('Erreur lors de l\'upload');
+        input.value = '';
+        this.toast.error('Erreur lors de l’upload');
       }
     });
   }

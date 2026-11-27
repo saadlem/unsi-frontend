@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { DecimalPipe, SlicePipe } from '@angular/common';
 import { ApiService } from '../../services/api.service';
 import { ProductService } from '../../services/product.service';
+import { AdminToastService } from '../../services/admin-toast.service';
 
 @Component({
   selector: 'app-admin-products',
@@ -14,6 +15,7 @@ import { ProductService } from '../../services/product.service';
 export class AdminProductsComponent implements OnInit {
   private api = inject(ApiService);
   private productService = inject(ProductService);
+  private toast = inject(AdminToastService);
   products: any[] = [];
   categories: any[] = [];
   showModal = false;
@@ -62,17 +64,21 @@ export class AdminProductsComponent implements OnInit {
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (!input.files?.length) return;
+    if (!input.files?.length || this.uploading) return;
     const file = input.files[0];
     this.uploading = true;
+    this.toast.info('Upload en cours…');
     this.api.uploadImage(file).subscribe({
       next: (res) => {
         this.form.image = res.url;
         this.uploading = false;
+        input.value = '';
+        this.toast.success('Image uploadée');
       },
       error: () => {
         this.uploading = false;
-        alert('Erreur lors de l\'upload');
+        input.value = '';
+        this.toast.error('Erreur lors de l’upload');
       }
     });
   }

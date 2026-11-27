@@ -137,9 +137,9 @@
                   <label class="full">Texte <textarea [(ngModel)]="section.body" [name]="'secBody' + i" rows="2"></textarea></label>
                   <label class="full">Image URL <input [(ngModel)]="section.image" [name]="'secImg' + i" /></label>
                   <div class="upload-row full">
-                    <label class="file-pick">
-                      <input type="file" accept="image/*" (change)="upload($event, section)" hidden />
-                      <span class="file-pick-btn">Choisir une image</span>
+                    <label class="file-pick" [class.busy]="uploading">
+                      <input type="file" accept="image/*" (change)="upload($event, section)" hidden [disabled]="uploading" />
+                      <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
                     </label>
                   </div>
                 </div>
@@ -179,9 +179,9 @@
                 <label>Image URL <input [(ngModel)]="slide.image" [name]="'slideImg' + i" /></label>
               </div>
               <div class="upload-row">
-                <label class="file-pick">
-                  <input type="file" accept="image/*" (change)="upload($event, slide)" hidden />
-                  <span class="file-pick-btn">Choisir une image</span>
+                <label class="file-pick" [class.busy]="uploading">
+                  <input type="file" accept="image/*" (change)="upload($event, slide)" hidden [disabled]="uploading" />
+                  <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
                 </label>
                 @if (slide.image) {
                   <img [src]="slide.image" alt="" class="thumb" />
@@ -218,9 +218,9 @@
                 <label class="full">Image URL <input [(ngModel)]="cat.image" [name]="'catImg' + i" /></label>
               </div>
               <div class="upload-row">
-                <label class="file-pick">
-                  <input type="file" accept="image/*" (change)="upload($event, cat)" hidden />
-                  <span class="file-pick-btn">Choisir une image</span>
+                <label class="file-pick" [class.busy]="uploading">
+                  <input type="file" accept="image/*" (change)="upload($event, cat)" hidden [disabled]="uploading" />
+                  <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
                 </label>
                 @if (cat.image) {
                   <img [src]="cat.image" alt="" class="thumb" />
@@ -246,9 +246,9 @@
                 <label class="full">Image URL <input [(ngModel)]="col.image" [name]="'colImg' + i" /></label>
               </div>
               <div class="upload-row">
-                <label class="file-pick">
-                  <input type="file" accept="image/*" (change)="upload($event, col)" hidden />
-                  <span class="file-pick-btn">Choisir une image</span>
+                <label class="file-pick" [class.busy]="uploading">
+                  <input type="file" accept="image/*" (change)="upload($event, col)" hidden [disabled]="uploading" />
+                  <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
                 </label>
                 @if (col.image) {
                   <img [src]="col.image" alt="" class="thumb" />
@@ -272,9 +272,9 @@
           <div class="story-uploads">
             <div>
               <p>Image gauche</p>
-              <label class="file-pick">
-                <input type="file" accept="image/*" (change)="upload($event, 'story_left')" hidden />
-                <span class="file-pick-btn">Choisir une image</span>
+              <label class="file-pick" [class.busy]="uploading">
+                <input type="file" accept="image/*" (change)="upload($event, 'story_left')" hidden [disabled]="uploading" />
+                <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
               </label>
               <input [(ngModel)]="form.story_left_image" name="storyLeft" placeholder="URL" />
               @if (form.story_left_image) {
@@ -285,9 +285,9 @@
             </div>
             <div>
               <p>Image droite</p>
-              <label class="file-pick">
-                <input type="file" accept="image/*" (change)="upload($event, 'story_right')" hidden />
-                <span class="file-pick-btn">Choisir une image</span>
+              <label class="file-pick" [class.busy]="uploading">
+                <input type="file" accept="image/*" (change)="upload($event, 'story_right')" hidden [disabled]="uploading" />
+                <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
               </label>
               <input [(ngModel)]="form.story_right_image" name="storyRight" placeholder="URL" />
               @if (form.story_right_image) {
