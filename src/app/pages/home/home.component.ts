@@ -15,8 +15,8 @@ interface SiteStatus {
 
 const MODE_CONFIG: Record<string, { title: string; subtitle: string; icon: string; color: string; bg: string }> = {
   maintenance: { title: 'Site en maintenance', subtitle: 'Nous revenons très bientôt', icon: '🔧', color: '#F57F17', bg: '#FFF8E1' },
-  coming_soon: { title: 'Bientôt disponible', subtitle: 'Quelque chose d\'incroyable arrive', icon: '🚀', color: '#8E3E43', bg: '#F5EFE0' },
-  vacation: { title: 'En vacances', subtitle: 'Nous serons de retour bientôt', icon: '🏖️', color: '#8E3E43', bg: '#F5EFE0' }
+  coming_soon: { title: 'Bientôt disponible', subtitle: 'Quelque chose d\'incroyable arrive', icon: '🚀', color: '#B83258', bg: '#FFE4EE' },
+  vacation: { title: 'En vacances', subtitle: 'Nous serons de retour bientôt', icon: '🏖️', color: '#B83258', bg: '#FFF0F5' }
 };
 
 @Component({
@@ -31,7 +31,7 @@ export class HomeComponent implements OnInit {
   home = inject(HomeLayoutService);
 
   status = signal<SiteStatus | null>(null);
-  private bg = signal('#F9F6F3');
+  private bg = signal('#FFF7FB');
   slideIndex = signal(0);
   collectionIndex = signal(0);
 

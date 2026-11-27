@@ -17,7 +17,7 @@ export class PromoBannerComponent implements OnInit {
     tagline: '',
     link: '',
     text_color: '#FFFFFF',
-    background: '#8E3E43'
+    background: '#B83258'
   };
   visible = true;
 

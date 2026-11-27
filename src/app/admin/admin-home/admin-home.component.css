@@ -1,7 +1,7 @@
 .admin-home {
   max-width: 920px;
   font-family: 'Outfit', system-ui, sans-serif;
-  color: #3A2A2C;
+  color: #4A2A35;
 }
 
 .page-header {
@@ -16,7 +16,7 @@
   margin: 0 0 6px;
   font-family: 'Fraunces', Georgia, serif;
   font-size: 1.8rem;
-  color: #8E3E43;
+  color: #B83258;
 }
 
 .subtitle {
@@ -82,7 +82,7 @@ textarea {
   border-radius: 10px;
   padding: 10px 12px;
   font: inherit;
-  color: #3A2A2C;
+  color: #4A2A35;
 }
 
 .upload-row,
@@ -131,7 +131,7 @@ textarea {
 }
 
 .btn-save {
-  background: #8E3E43;
+  background: #B83258;
   color: #fff;
   border-radius: 10px;
   padding: 12px 20px;
@@ -144,7 +144,7 @@ textarea {
 
 .btn-ghost {
   background: #F3E8E6;
-  color: #8E3E43;
+  color: #B83258;
   border-radius: 999px;
   padding: 8px 14px;
   font-weight: 600;
@@ -152,13 +152,13 @@ textarea {
 
 .btn-link {
   background: transparent;
-  color: #8E3E43;
+  color: #B83258;
   text-decoration: underline;
 }
 
 .error {
   background: #FCE8E8;
-  color: #8E3E43;
+  color: #B83258;
   padding: 10px 14px;
   border-radius: 10px;
   margin-bottom: 12px;

@@ -16,26 +16,26 @@ html {
 }
 
 :root {
-  /* Soft cream + burgundy (aliases keep existing --blue* usages working) */
-  --blue-dark: #8E3E43;
-  --blue: #A65A5F;
-  --blue-light: #C9898E;
-  --blue-pale: #F3E8E6;
-  --rose-glow: rgba(142, 62, 67, 0.18);
-  --clay: #D4B4B0;
-  --clay-light: #E8D5D1;
-  --clay-pale: #F5EEEC;
-  --cream: #F9F6F3;
-  --cream-dark: #F0E8E4;
-  --brown: #6B5255;
-  --brown-dark: #3A2A2C;
-  --text: #3A2A2C;
-  --text-light: #7A6568;
-  --text-muted: #A89093;
+  /* Girly rose theme (aliases keep existing --blue* usages working) */
+  --blue-dark: #B83258;
+  --blue: #E85A7A;
+  --blue-light: #F08BA3;
+  --blue-pale: #FFE4EE;
+  --rose-glow: rgba(232, 90, 122, 0.22);
+  --clay: #E2B8C4;
+  --clay-light: #F3D6DF;
+  --clay-pale: #FFF0F5;
+  --cream: #FFF7FB;
+  --cream-dark: #FFE8F1;
+  --brown: #7A4454;
+  --brown-dark: #4A2A35;
+  --text: #4A2A35;
+  --text-light: #7A4A58;
+  --text-muted: #B07A8A;
   --white: #FFFFFF;
-  --border: #E8D8D4;
+  --border: #F5D0DC;
   --bg: var(--cream);
-  --shadow-soft: 0 18px 50px rgba(58, 42, 44, 0.1);
+  --shadow-soft: 0 18px 50px rgba(184, 50, 88, 0.12);
   --radius-soft: 22px;
 }
 
@@ -45,9 +45,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
   color: var(--text);
   background:
-    radial-gradient(circle at 12% 8%, rgba(201, 137, 142, 0.18), transparent 28%),
-    radial-gradient(circle at 88% 18%, rgba(232, 213, 209, 0.55), transparent 32%),
-    radial-gradient(circle at 70% 85%, rgba(201, 137, 142, 0.14), transparent 30%),
+    radial-gradient(circle at 12% 8%, rgba(255, 182, 204, 0.35), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(255, 214, 228, 0.55), transparent 32%),
+    radial-gradient(circle at 70% 85%, rgba(255, 192, 212, 0.28), transparent 30%),
     var(--cream);
   line-height: 1.6;
   overflow-x: hidden;

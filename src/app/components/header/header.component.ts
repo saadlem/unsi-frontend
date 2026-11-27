@@ -1,7 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { UpperCasePipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
 import { WishlistService } from '../../services/wishlist.service';
 import { TranslateService, Lang } from '../../services/translate.service';
@@ -11,29 +10,20 @@ import { PagesService } from '../../services/pages.service';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, TranslatePipe, UpperCasePipe, FormsModule],
+  imports: [RouterLink, RouterLinkActive, TranslatePipe, UpperCasePipe],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
 export class HeaderComponent implements OnInit {
-  private router = inject(Router);
   cartService = inject(CartService);
   wishlistService = inject(WishlistService);
   ts = inject(TranslateService);
   pagesService = inject(PagesService);
   mobileMenuOpen = false;
   langOpen = false;
-  searchQuery = '';
 
   ngOnInit(): void {
     this.pagesService.ensureLoaded().subscribe();
-  }
-
-  onSearch(event: Event): void {
-    event.preventDefault();
-    const q = this.searchQuery.trim();
-    this.router.navigate(['/products'], { queryParams: q ? { search: q } : {} });
-    this.closeMenu();
   }
 
   toggleMenu(): void {
@@ -66,6 +56,7 @@ export class HeaderComponent implements OnInit {
     return this.pagesService.isEnabled(slug);
   }
 
+  /** Prefer i18n key for API page labels (API stores French only). */
   pageLabel(slug: string, fallback: string): string {
     return this.ts.pageKey(slug) || fallback;
   }

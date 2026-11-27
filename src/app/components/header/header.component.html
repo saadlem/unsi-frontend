@@ -1,14 +1,24 @@
 <header class="header" [class.is-open]="mobileMenuOpen">
-  <div class="header-top">
-    <form class="search" (submit)="onSearch($event)">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" name="q" [(ngModel)]="searchQuery" placeholder="Rechercher" aria-label="Rechercher" />
-    </form>
-
+  <div class="header-bar">
     <a routerLink="/" class="logo" aria-label="UNSI home" (click)="closeMenu()">
-      <span class="logo-word">UNSI</span>
-      <span class="logo-ar" lang="ar">أنس</span>
+      <img
+        class="logo-img"
+        src="assets/brand/unsi-logo-mark.png"
+        width="120"
+        height="54"
+        alt="UNSI"
+      />
     </a>
+
+    <nav class="nav-links" aria-label="Navigation principale">
+      @for (page of pagesService.navPages(); track page.slug) {
+        <a
+          [routerLink]="page.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: page.path === '/' }"
+        >{{ pageLabel(page.slug, page.label) | t }}</a>
+      }
+    </nav>
 
     <div class="nav-tools">
       <div class="lang" (click)="$event.stopPropagation()">
@@ -32,9 +42,18 @@
         </a>
       }
 
+      @if (isOn('wishlist')) {
+        <a routerLink="/wishlist" class="icon-link desktop-only" [attr.title]="'nav.wishlist' | t" aria-label="Wishlist">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          @if (wishlistService.count() > 0) {
+            <span class="dot">{{ wishlistService.count() }}</span>
+          }
+        </a>
+      }
+
       @if (isOn('cart')) {
         <a routerLink="/cart" class="icon-link" [attr.title]="'nav.cart' | t" aria-label="Cart" (click)="closeMenu()">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           @if (cartService.itemCount() > 0) {
             <span class="dot">{{ cartService.itemCount() }}</span>
           }
@@ -49,28 +68,23 @@
     </div>
   </div>
 
-  <nav class="nav-links desktop-nav" aria-label="Navigation principale">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
-    <a routerLink="/" fragment="collections">Collections</a>
-    <a routerLink="/infos" routerLinkActive="active">À propos</a>
-    <a routerLink="/blog" routerLinkActive="active">Journal</a>
-    <a routerLink="/infos" fragment="contact">Contact</a>
-  </nav>
-
   <div class="sheet" [class.open]="mobileMenuOpen" [attr.aria-hidden]="!mobileMenuOpen">
     <nav class="sheet-nav" aria-label="Menu mobile">
-      <a routerLink="/" (click)="closeMenu()">Accueil</a>
-      <a routerLink="/" fragment="collections" (click)="closeMenu()">Collections</a>
-      <a routerLink="/infos" (click)="closeMenu()">À propos</a>
-      <a routerLink="/blog" (click)="closeMenu()">Journal</a>
-      <a routerLink="/infos" fragment="contact" (click)="closeMenu()">Contact</a>
       @for (page of pagesService.navPages(); track page.slug) {
-        @if (page.slug !== 'home' && page.path !== '/' && page.path !== '/infos' && page.path !== '/blog') {
-          <a [routerLink]="page.path" (click)="closeMenu()">{{ pageLabel(page.slug, page.label) | t }}</a>
-        }
+        <a
+          [routerLink]="page.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: page.path === '/' }"
+          (click)="closeMenu()"
+        >{{ pageLabel(page.slug, page.label) | t }}</a>
       }
       @if (isOn('wishlist')) {
-        <a routerLink="/wishlist" (click)="closeMenu()">{{ 'nav.wishlist' | t }}</a>
+        <a routerLink="/wishlist" (click)="closeMenu()">
+          {{ 'nav.wishlist' | t }}
+          @if (wishlistService.count() > 0) {
+            <span class="count">{{ wishlistService.count() }}</span>
+          }
+        </a>
       }
       @if (isOn('account')) {
         <a routerLink="/account" (click)="closeMenu()">{{ 'nav.account' | t }}</a>
