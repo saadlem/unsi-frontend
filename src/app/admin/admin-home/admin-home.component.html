@@ -330,7 +330,7 @@
             <button type="button" class="btn-secondary" (click)="syncInstagram()" [disabled]="syncingIg">
               {{ syncingIg ? 'Sync en cours…' : 'Synchroniser les posts maintenant' }}
             </button>
-            <p class="hint">Le Pi synchronise aussi automatiquement toutes les 24 h (posts manquants uniquement). Nécessite les tokens Meta dans le `.env` du serveur.</p>
+            <p class="hint">Le Pi consulte la page Instagram publique toutes les 24 h et n’ajoute que les posts manquants (aucun token Meta).</p>
           </div>
         </section>
 
