@@ -23,6 +23,63 @@
   <section class="section">
     <h2>{{ 'livraison.frais' | t }}</h2>
     <p>{{ 'livraison.fraisDesc' | t }}</p>
+
+    <h3 class="subhead">{{ 'livraison.tiersTitle' | t }}</h3>
+    <div class="tiers">
+      @for (tier of tiers; track tier.price) {
+        <article class="tier-card">
+          <strong>{{ tier.price }} DH</strong>
+          <span>{{ tier.label }}</span>
+          <small>{{ tier.hint }}</small>
+        </article>
+      }
+    </div>
+
+    <div class="table-head">
+      <h3 class="subhead">{{ 'livraison.tableTitle' | t }}</h3>
+      <label class="search">
+        <span class="sr-only">{{ 'livraison.search' | t }}</span>
+        <input
+          type="search"
+          [placeholder]="'livraison.search' | t"
+          [ngModel]="query()"
+          (ngModelChange)="onSearch($event)"
+        />
+      </label>
+    </div>
+
+    <div class="rates-wrap">
+      <table class="rates-table">
+        <thead>
+          <tr>
+            <th>{{ 'livraison.colCity' | t }}</th>
+            <th>{{ 'livraison.colPrice' | t }}</th>
+            <th>{{ 'livraison.colDelay' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (rate of filteredRates(); track rate.city) {
+            <tr>
+              <td>
+                <strong>{{ rate.city }}</strong>
+                <span class="ar">{{ rate.cityAr }}</span>
+              </td>
+              <td>{{ rate.price }} DH</td>
+              <td>{{ rate.delay }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3">—</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">{{ 'livraison.note' | t }}</p>
+    <a class="sendit-link" [href]="sourceUrl" target="_blank" rel="noopener noreferrer">
+      {{ 'livraison.fullGrid' | t }} →
+    </a>
   </section>
 
   <section class="section">

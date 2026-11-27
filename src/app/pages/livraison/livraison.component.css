@@ -1,29 +1,51 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .page-container {
-  max-width: 800px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 60px 24px;
+  padding: 60px 24px 80px;
 }
 
 h1 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 36px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
   font-weight: 700;
-  color: var(--text, #1A1A1A);
-  margin-bottom: 40px;
+  color: var(--text, #4A2A35);
+  margin-bottom: 36px;
 }
 
 h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 22px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.35rem;
   font-weight: 600;
-  color: var(--text, #1A1A1A);
-  margin-bottom: 12px;
+  color: var(--text, #4A2A35);
+  margin: 0 0 12px;
+}
+
+.subhead {
+  margin: 22px 0 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #B83258;
 }
 
 .section {
-  border-top: 1px solid var(--border, #E8E8E8);
-  padding-top: 32px;
-  margin-bottom: 32px;
+  border-top: 1px solid rgba(184, 50, 88, 0.12);
+  padding-top: 28px;
+  margin-bottom: 28px;
 }
 
 .section:last-child {
@@ -32,16 +54,11 @@ h2 {
 
 .section p {
   font-size: 15px;
-  line-height: 1.8;
-  color: var(--text-light, #555);
+  line-height: 1.75;
+  color: var(--text-light, #7A4A58);
+  margin: 0;
 }
 
-.section strong {
-  color: var(--text, #1A1A1A);
-  font-weight: 600;
-}
-
-/* Info list */
 .info-list {
   display: flex;
   flex-direction: column;
@@ -56,10 +73,10 @@ h2 {
 
 .info-badge {
   display: inline-block;
-  padding: 4px 12px;
-  background: var(--blue-pale, #E3F2FD);
-  color: var(--blue, #1565C0);
-  border-radius: 6px;
+  padding: 6px 12px;
+  background: #FFF0F5;
+  color: #B83258;
+  border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
   min-width: 120px;
@@ -68,16 +85,138 @@ h2 {
 
 .info-text {
   font-size: 15px;
-  color: var(--text-light, #555);
+  color: var(--text-light, #7A4A58);
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #FFF7FB, #FFE8F1);
+  border: 1px solid rgba(245, 208, 220, 0.95);
+}
+
+.tier-card strong {
+  font-size: 1.15rem;
+  color: #B83258;
+}
+
+.tier-card span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4A2A35;
+}
+
+.tier-card small {
+  font-size: 12px;
+  color: #7A4A58;
+}
+
+.table-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search input {
+  min-width: min(260px, 100%);
+  height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid #F5D0DC;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  color: #4A2A35;
+  outline: none;
+}
+
+.search input:focus {
+  border-color: #E85A7A;
+  box-shadow: 0 0 0 3px rgba(232, 90, 122, 0.14);
+}
+
+.rates-wrap {
+  overflow: auto;
+  border: 1px solid rgba(245, 208, 220, 0.95);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.rates-table th,
+.rates-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #FFE8F1;
+  font-size: 14px;
+}
+
+.rates-table th {
+  background: #FFF7FB;
+  color: #7A4A58;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rates-table td strong {
+  display: block;
+  color: #4A2A35;
+}
+
+.rates-table .ar {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #B07A8A;
+}
+
+.rates-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.note {
+  margin: 14px 0 10px !important;
+  font-size: 13px !important;
+  color: #B07A8A !important;
+}
+
+.sendit-link {
+  display: inline-flex;
+  align-items: center;
+  color: #B83258;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sendit-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
   .page-container {
-    padding: 40px 20px;
-  }
-
-  h1 {
-    font-size: 28px;
+    padding: 40px 16px 64px;
   }
 
   .info-item {
@@ -88,5 +227,9 @@ h2 {
 
   .info-badge {
     min-width: auto;
+  }
+
+  .tiers {
+    grid-template-columns: 1fr;
   }
 }

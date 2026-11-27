@@ -23,46 +23,74 @@ export class AdminProductsComponent implements OnInit {
   searchTerm = '';
   uploading = false;
 
-  form: any = {
-    name: '', description: '', price: 0, image: '', category: 'Céramique', kind: 'unique', rating: 0, stock: 0
-  };
+  form: any = this.emptyForm();
 
   ngOnInit(): void {
     this.loadProducts();
     this.loadCategories();
   }
 
+  emptyForm() {
+    return {
+      name: '',
+      description: '',
+      details: '',
+      price: 0,
+      image: '',
+      images: [] as string[],
+      category: 'Céramique',
+      kind: 'unique',
+      rating: 0,
+      stock: 0
+    };
+  }
+
   loadProducts(): void {
     this.productService.invalidate();
-    this.api.adminGetProducts().subscribe(p => this.products = p);
+    this.api.adminGetProducts().subscribe((p) => (this.products = p));
   }
 
   loadCategories(): void {
-    this.api.adminGetCategories().subscribe(c => this.categories = c);
+    this.api.adminGetCategories().subscribe((c) => (this.categories = c));
   }
 
   get filteredProducts(): any[] {
     if (!this.searchTerm) return this.products;
     const term = this.searchTerm.toLowerCase();
-    return this.products.filter(p => p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term));
+    return this.products.filter(
+      (p) => p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)
+    );
+  }
+
+  galleryImages(): string[] {
+    const main = String(this.form.image || '').trim();
+    const extras = Array.isArray(this.form.images)
+      ? this.form.images.map((u: string) => String(u || '').trim()).filter(Boolean)
+      : [];
+    return [main, ...extras.filter((u: string) => u !== main)].filter(Boolean);
   }
 
   openAddModal(): void {
     this.editingProduct = null;
-    this.form = { name: '', description: '', price: 0, image: '', category: 'Céramique', kind: 'unique', rating: 0, stock: 0 };
+    this.form = this.emptyForm();
     this.showModal = true;
   }
 
   openEditModal(product: any): void {
     this.editingProduct = product;
+    const images = Array.isArray(product.images) ? [...product.images] : [];
+    const main = String(product.image || images[0] || '');
     this.form = {
       ...product,
+      details: product.details || '',
+      image: main,
+      images: images.filter((u: string) => u && u !== main),
       kind: product.kind === 'collection' ? 'collection' : 'unique'
     };
     this.showModal = true;
   }
 
-  onFileSelected(event: Event): void {
+  onFileSelected(event: Event, asGallery = false): void {
     const input = event.target as HTMLInputElement;
     if (!input.files?.length || this.uploading) return;
     const file = input.files[0];
@@ -70,7 +98,16 @@ export class AdminProductsComponent implements OnInit {
     this.toast.info('Upload en cours…');
     this.api.uploadImage(file).subscribe({
       next: (res) => {
-        this.form.image = res.url;
+        if (asGallery || this.form.image) {
+          const list = Array.isArray(this.form.images) ? [...this.form.images] : [];
+          if (res.url !== this.form.image && !list.includes(res.url)) {
+            list.push(res.url);
+          }
+          this.form.images = list;
+          if (!this.form.image) this.form.image = res.url;
+        } else {
+          this.form.image = res.url;
+        }
         this.uploading = false;
         input.value = '';
         this.toast.success('Image uploadée');
@@ -83,16 +120,48 @@ export class AdminProductsComponent implements OnInit {
     });
   }
 
+  setCover(url: string): void {
+    const current = String(this.form.image || '');
+    if (!url || url === current) return;
+    const extras = Array.isArray(this.form.images) ? [...this.form.images] : [];
+    const nextExtras = extras.filter((u) => u !== url);
+    if (current) nextExtras.unshift(current);
+    this.form.image = url;
+    this.form.images = nextExtras.filter((u, i, arr) => u && arr.indexOf(u) === i && u !== url);
+  }
+
+  removeImage(url: string): void {
+    if (this.form.image === url) {
+      const next = Array.isArray(this.form.images) ? [...this.form.images] : [];
+      this.form.image = next.shift() || '';
+      this.form.images = next;
+      return;
+    }
+    this.form.images = (this.form.images || []).filter((u: string) => u !== url);
+  }
+
   save(): void {
+    const payload = {
+      ...this.form,
+      images: this.galleryImages()
+    };
     if (this.editingProduct) {
-      this.api.adminUpdateProduct(this.editingProduct.id, this.form).subscribe(() => {
-        this.showModal = false;
-        this.loadProducts();
+      this.api.adminUpdateProduct(this.editingProduct.id, payload).subscribe({
+        next: () => {
+          this.showModal = false;
+          this.loadProducts();
+          this.toast.success('Produit enregistré');
+        },
+        error: () => this.toast.error('Enregistrement impossible')
       });
     } else {
-      this.api.adminCreateProduct(this.form).subscribe(() => {
-        this.showModal = false;
-        this.loadProducts();
+      this.api.adminCreateProduct(payload).subscribe({
+        next: () => {
+          this.showModal = false;
+          this.loadProducts();
+          this.toast.success('Produit ajouté');
+        },
+        error: () => this.toast.error('Création impossible')
       });
     }
   }

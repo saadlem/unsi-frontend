@@ -95,8 +95,18 @@
         </div>
 
         <div class="form-group">
-          <label>Description</label>
-          <textarea [(ngModel)]="form.description" name="description" rows="3" placeholder="Description du produit"></textarea>
+          <label>Description courte</label>
+          <textarea [(ngModel)]="form.description" name="description" rows="3" placeholder="Résumé affiché sous le titre"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Détails produit</label>
+          <textarea
+            [(ngModel)]="form.details"
+            name="details"
+            rows="5"
+            placeholder="Matière, dimensions, entretien, contenu du coffret…"
+          ></textarea>
         </div>
 
         <div class="form-row">
@@ -115,31 +125,34 @@
         </div>
 
         <div class="form-group">
-          <label>Image</label>
-          <div class="upload-area">
-            @if (form.image) {
-              <div class="image-preview-container">
-                <img [src]="form.image" alt="Aperçu" class="image-preview" />
-                <button type="button" class="remove-image" (click)="form.image = ''">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
+          <label>Photos (galerie)</label>
+          <div class="gallery-grid">
+            @for (url of galleryImages(); track url) {
+              <div class="gallery-item" [class.is-cover]="url === form.image">
+                <img [src]="url" alt="" />
+                <div class="gallery-actions">
+                  @if (url !== form.image) {
+                    <button type="button" (click)="setCover(url)">Couverture</button>
+                  } @else {
+                    <span class="cover-tag">Couverture</span>
+                  }
+                  <button type="button" class="danger" (click)="removeImage(url)">Retirer</button>
+                </div>
               </div>
-            } @else {
-              <label class="upload-label" [class.uploading]="uploading">
-                @if (uploading) {
-                  <div class="spinner"></div>
-                  <span>Upload en cours...</span>
-                } @else {
-                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                  <span>Cliquez pour uploader une image</span>
-                  <span class="upload-hint">JPG, PNG, WebP — Max 5 Mo</span>
-                }
-                <input type="file" accept="image/*" (change)="onFileSelected($event)" hidden [disabled]="uploading" />
-              </label>
             }
+            <label class="upload-label gallery-add" [class.uploading]="uploading">
+              @if (uploading) {
+                <div class="spinner"></div>
+                <span>Upload…</span>
+              } @else {
+                <span>+ Ajouter une photo</span>
+                <span class="upload-hint">JPG, PNG, WebP — Max 5 Mo</span>
+              }
+              <input type="file" accept="image/*" (change)="onFileSelected($event, true)" hidden [disabled]="uploading" />
+            </label>
           </div>
           <div class="form-group" style="margin-top: 10px;">
-            <label>Ou collez une URL</label>
+            <label>Ou collez une URL de couverture</label>
             <input type="text" [(ngModel)]="form.image" name="image" placeholder="https://..." />
           </div>
         </div>

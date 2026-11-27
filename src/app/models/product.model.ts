@@ -4,8 +4,12 @@ export interface Product {
   id: number;
   name: string;
   description: string;
+  /** Longer product details / specs shown on the product page. */
+  details?: string;
   price: number;
   image: string;
+  /** Cover + gallery images (cover first). */
+  images?: string[];
   category: string;
   /** Pièce seule vs ensemble / collection. */
   kind: ProductKind;

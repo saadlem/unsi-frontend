@@ -24,6 +24,7 @@ export class ProductDetailComponent implements OnInit {
   quantity = 1;
   added = false;
   loading = true;
+  activeImage = '';
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -32,37 +33,41 @@ export class ProductDetailComponent implements OnInit {
         this.product = p as any;
         this.loading = false;
         if (this.product) {
-          const p = this.product;
+          this.activeImage = this.gallery()[0] || this.product.image || '';
+          const prod = this.product;
+          const images = this.gallery().map((img) =>
+            img.startsWith('http') ? img : `https://unsi.ma${img.startsWith('/') ? '' : '/'}${img}`
+          );
           this.seo.updateTags({
-            title: `${p.name} — ${p.price} MAD`,
-            description: p.description,
-            image: p.image,
-            url: `/product/${p.id}`,
+            title: `${prod.name} — ${prod.price} MAD`,
+            description: prod.description || prod.details || '',
+            image: prod.image,
+            url: `/product/${prod.id}`,
             type: 'product',
-            keywords: `${p.name}, ${p.category}, UNSI, Maroc`,
+            keywords: `${prod.name}, ${prod.category}, UNSI, Maroc`,
             jsonLd: {
               '@context': 'https://schema.org',
               '@type': 'Product',
-              name: p.name,
-              description: p.description,
-              image: p.image?.startsWith('http') ? p.image : `https://unsi.ma/${p.image}`,
-              sku: String(p.id),
+              name: prod.name,
+              description: prod.description || prod.details,
+              image: images.length ? images : undefined,
+              sku: String(prod.id),
               brand: { '@type': 'Brand', name: 'UNSI' },
-              category: p.category,
+              category: prod.category,
               offers: {
                 '@type': 'Offer',
-                url: `https://unsi.ma/product/${p.id}`,
+                url: `https://unsi.ma/product/${prod.id}`,
                 priceCurrency: 'MAD',
-                price: p.price,
-                availability: p.inStock
+                price: prod.price,
+                availability: prod.inStock
                   ? 'https://schema.org/InStock'
                   : 'https://schema.org/OutOfStock',
                 itemCondition: 'https://schema.org/NewCondition'
               },
-              aggregateRating: p.rating
+              aggregateRating: prod.rating
                 ? {
                     '@type': 'AggregateRating',
-                    ratingValue: p.rating,
+                    ratingValue: prod.rating,
                     reviewCount: 1
                   }
                 : undefined
@@ -70,8 +75,25 @@ export class ProductDetailComponent implements OnInit {
           });
         }
       },
-      error: () => this.loading = false
+      error: () => (this.loading = false)
     });
+  }
+
+  gallery(): string[] {
+    if (!this.product) return [];
+    const list = Array.isArray(this.product.images) ? this.product.images : [];
+    const main = this.product.image || '';
+    return [main, ...list.filter((u) => u && u !== main)].filter(Boolean);
+  }
+
+  selectImage(url: string): void {
+    this.activeImage = url;
+  }
+
+  detailParagraphs(): string[] {
+    const raw = (this.product?.details || '').trim();
+    if (!raw) return [];
+    return raw.split(/\n+/).map((p) => p.trim()).filter(Boolean);
   }
 
   increaseQty(): void {
@@ -88,6 +110,6 @@ export class ProductDetailComponent implements OnInit {
       this.cartService.addToCart(this.product);
     }
     this.added = true;
-    setTimeout(() => this.added = false, 2000);
+    setTimeout(() => (this.added = false), 2000);
   }
 }
