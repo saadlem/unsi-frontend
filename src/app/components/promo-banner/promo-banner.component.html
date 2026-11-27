@@ -1,18 +1,26 @@
 @if (visible && banner.enabled && banner.message) {
   <div
     class="promo-banner"
+    [class.has-link]="!!banner.link"
     [style.--banner-bg]="banner.background"
     [style.--banner-fg]="banner.text_color"
+    role="region"
+    aria-label="Annonce"
   >
     @if (banner.link) {
       <a class="promo-link" [href]="banner.link" [attr.aria-label]="banner.message"></a>
     }
-    <p class="promo-message">{{ banner.message }}</p>
-    @if (banner.tagline) {
-      <span class="promo-tagline">{{ banner.tagline }}</span>
-    }
-    <button class="promo-close" (click)="dismiss($event)" aria-label="Fermer">
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+
+    <div class="promo-inner">
+      @if (banner.tagline) {
+        <span class="promo-tagline">{{ banner.tagline }}</span>
+        <span class="promo-sep" aria-hidden="true"></span>
+      }
+      <p class="promo-message">{{ banner.message }}</p>
+    </div>
+
+    <button class="promo-close" type="button" (click)="dismiss($event)" aria-label="Fermer l’annonce">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18"/>
         <line x1="6" y1="6" x2="18" y2="18"/>
       </svg>
