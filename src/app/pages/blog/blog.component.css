@@ -14,7 +14,7 @@
 
 .eyebrow {
   margin: 0 0 10px;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -24,7 +24,7 @@
 
 .blog-hero h1 {
   margin: 0 0 12px;
-  font-family: var(--font-serif);
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 700;
   color: var(--text);
@@ -32,7 +32,7 @@
 
 .lead {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 1.05rem;
   font-weight: 300;
   line-height: 1.6;
@@ -87,7 +87,7 @@
   border-radius: 999px;
   padding: 8px 16px;
   min-height: 40px;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
@@ -100,7 +100,7 @@
 }
 
 .filter-chip.active {
-  background: var(--dusty-rose);
+  background: linear-gradient(135deg, #E85A7A, #B83258);
   border-color: transparent;
   color: #fff;
 }
@@ -119,14 +119,14 @@
 
 .category-head h2 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.35rem, 2.5vw, 1.7rem);
   color: var(--text);
 }
 
 .category-head p {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 0.9rem;
   color: var(--text-muted);
 }
@@ -136,7 +136,7 @@
   border: 0;
   background: transparent;
   padding: 0;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--blue);
@@ -150,17 +150,17 @@
   margin-bottom: 36px;
   text-decoration: none;
   color: inherit;
-  background: rgba(252, 249, 245, 0.92);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid var(--border);
   border-radius: 28px;
   overflow: hidden;
-  box-shadow: 0 18px 48px rgba(109, 81, 66, 0.08);
+  box-shadow: 0 18px 48px rgba(184, 50, 88, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .featured:hover {
   transform: translateY(-3px);
-  box-shadow: 0 24px 56px rgba(109, 81, 66, 0.10);
+  box-shadow: 0 24px 56px rgba(184, 50, 88, 0.14);
 }
 
 .featured-media {
@@ -189,14 +189,14 @@
 
 .featured-body h2 {
   margin: 0 0 12px;
-  font-family: var(--font-serif);
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.4rem, 2.4vw, 1.9rem);
   line-height: 1.2;
 }
 
 .featured-body p {
   margin: 0 0 18px;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 0.98rem;
   font-weight: 300;
   line-height: 1.6;
@@ -211,7 +211,7 @@
   border-radius: 999px;
   background: var(--blue-pale);
   color: var(--blue-dark);
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -222,14 +222,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 12px;
   color: var(--text-muted);
 }
 
 .read-link {
   margin-top: 18px;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--blue);
@@ -246,17 +246,17 @@
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  background: rgba(252, 249, 245, 0.92);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid var(--border);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 14px 34px rgba(109, 81, 66, 0.06);
+  box-shadow: 0 14px 34px rgba(184, 50, 88, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .post-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 22px 44px rgba(109, 81, 66, 0.10);
+  box-shadow: 0 22px 44px rgba(184, 50, 88, 0.14);
 }
 
 .post-media {
@@ -287,14 +287,14 @@
 
 .post-body h3 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.2rem;
   line-height: 1.25;
 }
 
 .post-body p {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 300;
   line-height: 1.55;

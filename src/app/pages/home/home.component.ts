@@ -85,7 +85,7 @@ const MODE_CONFIG: Record<string, { title: string; subtitle: string; icon: strin
     .status-brand {
       font-size: 22px;
       font-weight: 700;
-      color: #A66D70;
+      color: #0D47A1;
       letter-spacing: 2px;
       margin-bottom: 16px;
     }

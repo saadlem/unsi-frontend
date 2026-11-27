@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap');
 
 *,
 *::before,
@@ -16,48 +16,71 @@ html {
 }
 
 :root {
-  /* Mediterranean boutique DA — aliases keep existing --blue* usages working */
-  --ivory: #F8F2EC;
-  --cream-white: #FCF9F5;
-  --sand: #EADFD3;
-  --powder: #EAD9D2;
-  --dusty-rose: #A66D70;
-  --natural-brown: #6D5142;
-
-  --blue-dark: #6D5142;
-  --blue: #A66D70;
-  --blue-light: #C49A9C;
-  --blue-pale: #EAD9D2;
-  --rose-glow: rgba(166, 109, 112, 0.18);
-  --clay: #D4B8B0;
-  --clay-light: #EAD9D2;
-  --clay-pale: #F8F2EC;
-  --cream: #FCF9F5;
-  --cream-dark: #EADFD3;
-  --brown: #6D5142;
-  --brown-dark: #4A382F;
-  --text: #6D5142;
-  --text-light: #8A7364;
-  --text-muted: #A89486;
+  /* Girly rose theme (aliases keep existing --blue* usages working) */
+  --blue-dark: #B83258;
+  --blue: #E85A7A;
+  --blue-light: #F08BA3;
+  --blue-pale: #FFE4EE;
+  --rose-glow: rgba(232, 90, 122, 0.22);
+  --clay: #E2B8C4;
+  --clay-light: #F3D6DF;
+  --clay-pale: #FFF0F5;
+  --cream: #FFF7FB;
+  --cream-dark: #FFE8F1;
+  --brown: #7A4454;
+  --brown-dark: #4A2A35;
+  --text: #4A2A35;
+  --text-light: #7A4A58;
+  --text-muted: #B07A8A;
   --white: #FFFFFF;
-  --border: #EADFD3;
-  --bg: var(--ivory);
-  --shadow-soft: 0 16px 40px rgba(109, 81, 66, 0.08);
-  --radius-soft: 14px;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Lato', system-ui, sans-serif;
+  --border: #F5D0DC;
+  --bg: var(--cream);
+  --shadow-soft: 0 18px 50px rgba(184, 50, 88, 0.12);
+  --radius-soft: 22px;
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--text);
-  background: var(--ivory);
-  line-height: 1.65;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 182, 204, 0.35), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(255, 214, 228, 0.55), transparent 32%),
+    radial-gradient(circle at 70% 85%, rgba(255, 192, 212, 0.28), transparent 30%),
+    var(--cream);
+  line-height: 1.6;
   overflow-x: hidden;
   min-height: 100svh;
   position: relative;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(2px);
+  animation: floatOrb 12s ease-in-out infinite;
+}
+
+body::before {
+  width: 280px;
+  height: 280px;
+  top: 18%;
+  left: -60px;
+  background: radial-gradient(circle, rgba(255, 170, 196, 0.35), transparent 68%);
+}
+
+body::after {
+  width: 340px;
+  height: 340px;
+  right: -80px;
+  bottom: 12%;
+  background: radial-gradient(circle, rgba(255, 200, 220, 0.4), transparent 68%);
+  animation-delay: -4s;
 }
 
 button,
@@ -73,13 +96,16 @@ textarea {
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
   }
+
+  body::before,
+  body::after {
+    opacity: 0.55;
+  }
 }
 
 h1, h2, h3, h4, h5 {
-  font-family: var(--font-serif);
+  font-family: 'Fraunces', Georgia, serif;
   color: var(--text);
-  font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
 img {
@@ -96,8 +122,8 @@ button {
 }
 
 ::selection {
-  background: rgba(166, 109, 112, 0.22);
-  color: var(--brown-dark);
+  background: rgba(232, 90, 122, 0.2);
+  color: var(--blue-dark);
 }
 
 ::-webkit-scrollbar {
@@ -105,16 +131,16 @@ button {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--ivory);
+  background: var(--cream);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--sand);
+  background: #f0b8c8;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--dusty-rose);
+  background: #e89aaf;
 }
 
 .modal-header {
@@ -127,7 +153,7 @@ button {
 
 .modal-header h2 {
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
   margin: 0;
 }
@@ -138,7 +164,7 @@ button {
   cursor: pointer;
   color: var(--text-muted);
   padding: 6px;
-  border-radius: 10px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -171,27 +197,27 @@ button {
 .form-group textarea {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
   font-size: 14px;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
   box-sizing: border-box;
-  background: var(--cream-white);
+  background: #fff;
   color: var(--text);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: var(--text-muted);
+  color: #c9a0ad;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: var(--dusty-rose);
-  box-shadow: 0 0 0 3px rgba(166, 109, 112, 0.12);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(232, 90, 122, 0.14);
 }
 
 .modal-actions {
@@ -200,42 +226,42 @@ button {
   gap: 10px;
   padding: 16px 24px;
   border-top: 1px solid var(--border);
-  background: var(--sand);
-  border-radius: 0 0 14px 14px;
+  background: var(--cream-dark);
+  border-radius: 0 0 16px 16px;
 }
 
 .btn-cancel {
   padding: 10px 20px;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: 999px;
-  background: var(--cream-white);
+  background: #fff;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   color: var(--text-light);
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   transition: all 0.15s ease;
 }
 
 .btn-cancel:hover {
-  background: var(--powder);
+  background: var(--cream-dark);
 }
 
 .btn-save {
   padding: 10px 20px;
-  background: var(--dusty-rose);
+  background: var(--blue);
   color: #fff;
   border: none;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', system-ui, sans-serif;
   transition: all 0.15s ease;
 }
 
 .btn-save:hover {
-  background: var(--natural-brown);
+  background: var(--blue-dark);
 }
 
 .btn-save:disabled {
@@ -243,15 +269,17 @@ button {
   cursor: not-allowed;
 }
 
-/* —— Soft motion system —— */
+/* —— Girly 3D motion system —— */
 .motion-reveal {
   opacity: 0;
-  transform: translateY(28px);
-  will-change: opacity, transform;
+  transform: translateY(36px) rotateX(10deg) scale(0.98);
+  transform-origin: center bottom;
+  filter: blur(4px);
+  will-change: opacity, transform, filter;
 }
 
 .motion-reveal.is-inview {
-  animation: motionRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: motionRise3d 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--motion-delay, 0ms);
 }
 
@@ -275,8 +303,8 @@ button {
   transition: opacity 0.35s ease;
   background: radial-gradient(
     460px circle at var(--tilt-glare-x, 50%) var(--tilt-glare-y, 50%),
-    rgba(255, 255, 255, 0.45),
-    rgba(234, 217, 210, 0.2) 35%,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 182, 204, 0.18) 35%,
     transparent 60%
   );
   mix-blend-mode: soft-light;
@@ -291,22 +319,26 @@ button {
 @keyframes motionRise3d {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.99);
+    transform: translateY(36px) rotateX(10deg) translateZ(-30px) scale(0.98);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0) rotateX(0deg) translateZ(0) scale(1);
+    filter: blur(0);
   }
 }
 
 @keyframes motionRise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(28px);
+    filter: blur(3px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
   }
 }
 
@@ -327,18 +359,24 @@ button {
 
 @keyframes motionPulseSoft {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.03); }
+  50% { transform: scale(1.04); }
 }
 
 @keyframes motionFloat {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -22px, 0) scale(1.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .motion-reveal {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 
   .motion-reveal.is-inview {
@@ -350,5 +388,10 @@ button {
     transform: none !important;
     transition: none !important;
     opacity: 0 !important;
+  }
+
+  body::before,
+  body::after {
+    animation: none;
   }
 }

@@ -26,7 +26,7 @@
 .confirmation-card h1 {
   font-size: 32px;
   font-weight: 800;
-  font-family: var(--font-serif);
+  font-family: 'Playfair Display', Georgia, serif;
   color: var(--brown-dark);
   margin: 0 0 12px;
 }
@@ -61,7 +61,7 @@
 .detail-row.total {
   font-size: 18px;
   font-weight: 800;
-  font-family: var(--font-serif);
+  font-family: 'Playfair Display', Georgia, serif;
   color: var(--brown-dark);
   padding-top: 16px;
 }

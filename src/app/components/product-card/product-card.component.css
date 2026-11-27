@@ -2,18 +2,18 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: rgba(252, 249, 245, 0.92);
-  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 24px;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  border: 1px solid var(--sand);
-  box-shadow: 0 14px 34px rgba(109, 81, 66, 0.06);
+  border: 1px solid rgba(245, 208, 220, 0.95);
+  box-shadow: 0 14px 34px rgba(184, 50, 88, 0.08);
   backdrop-filter: blur(8px);
 }
 
 .card.tilt-3d:hover {
-  box-shadow: 0 28px 54px rgba(109, 81, 66, 0.10);
+  box-shadow: 0 28px 54px rgba(184, 50, 88, 0.16);
 }
 
 .card-image {
@@ -28,7 +28,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 65%, rgba(109, 81, 66, 0.08) 100%);
+  background: linear-gradient(180deg, transparent 65%, rgba(184, 50, 88, 0.12) 100%);
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
@@ -53,12 +53,12 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(252, 249, 245, 0.94);
+  background: rgba(255, 247, 251, 0.92);
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 10px;
   font-weight: 600;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', sans-serif;
   color: var(--blue-dark);
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -75,14 +75,14 @@
   border-radius: 999px;
   font-size: 10px;
   font-weight: 700;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   backdrop-filter: blur(6px);
 }
 
 .kind-badge.is-collection {
-  background: rgba(166, 109, 112, 0.92);
+  background: rgba(184, 50, 88, 0.92);
 }
 
 .stock-badge {
@@ -90,12 +90,12 @@
   top: 48px;
   left: 12px;
   background: var(--blue);
-  color: var(--cream-white);
+  color: #FFF7FB;
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 10px;
   font-weight: 700;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   animation: motionPulseSoft 2.4s ease-in-out infinite;
@@ -111,7 +111,7 @@
 }
 
 .card-body h3 {
-  font-family: var(--font-serif);
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 17px;
   font-weight: 500;
   color: var(--text);
@@ -125,7 +125,7 @@
 
 .card-desc {
   font-size: 13px;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', sans-serif;
   color: var(--text-muted);
   line-height: 1.5;
   margin: 0;
@@ -146,7 +146,7 @@
   font-size: 16px;
   font-weight: 600;
   color: var(--blue-dark);
-  font-family: var(--font-sans);
+  font-family: 'Outfit', sans-serif;
 }
 
 .card-rating {
@@ -156,7 +156,7 @@
   font-size: 13px;
   color: var(--text-muted);
   font-weight: 500;
-  font-family: var(--font-sans);
+  font-family: 'Outfit', sans-serif;
 }
 
 .add-btn {
@@ -166,8 +166,8 @@
   gap: 6px;
   width: 100%;
   padding: 12px;
-  background: var(--dusty-rose);
-  color: var(--cream-white);
+  background: linear-gradient(135deg, #E85A7A, #B83258);
+  color: #FFF7FB;
   border: none;
   border-radius: 999px;
   font-size: 13px;
@@ -175,17 +175,17 @@
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   margin-top: 10px;
-  font-family: var(--font-sans);
-  box-shadow: 0 10px 22px rgba(166, 109, 112, 0.18);
+  font-family: 'Outfit', sans-serif;
+  box-shadow: 0 10px 22px rgba(232, 90, 122, 0.24);
 }
 
 .add-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(166, 109, 112, 0.22);
+  box-shadow: 0 14px 28px rgba(232, 90, 122, 0.3);
 }
 
 .add-btn.added {
-  background: linear-gradient(135deg, var(--blue-light), var(--dusty-rose));
+  background: linear-gradient(135deg, #F08BA3, #E85A7A);
 }
 
 .wishlist-btn {
@@ -196,7 +196,7 @@
   height: 36px;
   border-radius: 50%;
   border: none;
-  background: rgba(252, 249, 245, 0.92);
+  background: rgba(255, 247, 251, 0.88);
   color: var(--blue);
   backdrop-filter: blur(4px);
   cursor: pointer;
@@ -206,7 +206,7 @@
   transition: transform 0.25s ease, background 0.2s ease;
   z-index: 2;
   padding: 0;
-  box-shadow: 0 8px 18px rgba(109, 81, 66, 0.08);
+  box-shadow: 0 8px 18px rgba(184, 50, 88, 0.12);
 }
 
 .wishlist-btn:hover {

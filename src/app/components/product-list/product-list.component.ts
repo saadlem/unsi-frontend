@@ -1,4 +1,5 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProductService, Product, ProductKind } from '../../services/product.service';
 import { ProductCardComponent } from '../product-card/product-card.component';
@@ -20,6 +21,7 @@ export class ProductListComponent implements OnInit {
   private seo = inject(SeoService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private location = inject(Location);
 
   private allProducts = signal<Product[]>([]);
   categories = signal<string[]>(['All']);
@@ -38,6 +40,8 @@ export class ProductListComponent implements OnInit {
     const q = this.searchTerm().trim().toLowerCase();
     const cat = this.selectedCategory();
     const kind = this.selectedKind();
+    // Collections are coming soon — keep grid empty while banner shows
+    if (kind === 'collection') return [];
     return this.allProducts().filter((p) => {
       const matchKind = kind === 'all' || p.kind === kind;
       const matchCat = cat === 'All' || p.category === cat;
@@ -81,12 +85,12 @@ export class ProductListComponent implements OnInit {
 
   filterByKind(kind: KindFilter): void {
     this.selectedKind.set(kind);
-    const queryParams = kind === 'all' ? {} : { type: kind };
-    this.router.navigate([], {
+    // Update URL without triggering router scroll-to-top
+    const tree = this.router.createUrlTree([], {
       relativeTo: this.route,
-      queryParams,
-      replaceUrl: true
+      queryParams: kind === 'all' ? {} : { type: kind }
     });
+    this.location.replaceState(this.router.serializeUrl(tree));
   }
 
   filterByCategory(category: string): void {
