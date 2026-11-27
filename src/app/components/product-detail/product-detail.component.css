@@ -73,14 +73,14 @@
 }
 
 .detail-kind.is-collection {
-  background: rgba(184, 50, 88, 0.12);
-  color: #B83258;
+  background: rgba(109, 81, 66, 0.08);
+  color: var(--natural-brown);
 }
 
 .detail-info h1 {
   font-size: 32px;
   font-weight: 800;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-serif);
   color: var(--brown-dark);
   margin: 0 0 12px;
 }
@@ -197,7 +197,7 @@
 }
 
 .not-found h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-serif);
   color: var(--brown-dark);
   margin-bottom: 16px;
 }

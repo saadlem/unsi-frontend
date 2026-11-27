@@ -87,6 +87,7 @@ const ADMIN = {
 
 let siteStatus = { mode: 'live', title: '', message: '', icon: '', color: '' };
 let banner = { enabled: false, text: 'Welcome to UNSI', link: '/products' };
+let newsletterSubscribers = [];
 let customShapes = [
   { id: 'mug', label: 'Mug', price: 189 },
   { id: 'coffee', label: 'Tasse & soucoupe', price: 249 },
@@ -519,6 +520,29 @@ app.get('/api/banner', (_req, res) => res.json(banner));
 app.get('/api/instagram-posts', (_req, res) =>
   res.json(instagramPosts.filter((p) => p.active !== 0))
 );
+
+app.post('/api/newsletter', (req, res) => {
+  const email = String(req.body?.email || '')
+    .trim()
+    .toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Email invalide' });
+  }
+  if (!newsletterSubscribers.some((s) => s.email === email)) {
+    newsletterSubscribers.push({
+      email,
+      created_at: new Date().toISOString()
+    });
+  }
+  res.status(201).json({ ok: true });
+});
+
+app.get('/api/admin/newsletter', (req, res) => {
+  if (!req.user || req.user.role !== 'admin') {
+    return res.status(401).json({ error: 'Non autorisé' });
+  }
+  res.json(newsletterSubscribers);
+});
 
 app.post('/api/orders', (req, res) => {
   const order = {

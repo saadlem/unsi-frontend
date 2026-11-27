@@ -182,6 +182,15 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'footer.rights': 'Tous droits réservés.',
     'footer.codBadge': 'Paiement à la livraison',
 
+    'newsletter.title': 'Newsletter',
+    'newsletter.desc': 'Recevez nos nouveautés et inspirations pour un quotidien plus chaleureux.',
+    'newsletter.placeholder': 'Votre email',
+    'newsletter.cta': 'S’inscrire',
+    'newsletter.sending': 'Envoi…',
+    'newsletter.success': 'Merci — vous êtes bien inscrit(e).',
+    'newsletter.error': 'Inscription impossible pour le moment. Réessayez plus tard.',
+    'newsletter.invalid': 'Veuillez entrer une adresse email valide.',
+
     // Sur mesure
     'custom.tag': 'Personnalisation',
     'custom.title': 'Sur mesure',
@@ -497,6 +506,16 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'footer.b2b': 'B2B / Professionals',
     'footer.rights': 'All rights reserved.',
     'footer.codBadge': 'Cash on delivery',
+
+    'newsletter.title': 'Newsletter',
+    'newsletter.desc': 'Get our latest pieces and warm everyday inspiration.',
+    'newsletter.placeholder': 'Your email',
+    'newsletter.cta': 'Subscribe',
+    'newsletter.sending': 'Sending…',
+    'newsletter.success': 'Thank you — you’re subscribed.',
+    'newsletter.error': 'Couldn’t subscribe right now. Please try again later.',
+    'newsletter.invalid': 'Please enter a valid email address.',
+
     'custom.tag': 'Personalization',
     'custom.title': 'Made to order',
     'custom.subtitle': 'Pick a shape, upload a logo, then add your piece to the cart.',
@@ -845,6 +864,15 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'blog.articles': 'مقالات',
     'footer.codBadge': 'الدفع عند الاستلام',
 
+    'newsletter.title': 'النشرة',
+    'newsletter.desc': 'تصلكم إبداعاتنا وإلهامات ليوم أكثر دفئاً.',
+    'newsletter.placeholder': 'بريدكم الإلكتروني',
+    'newsletter.cta': 'اشترك',
+    'newsletter.sending': 'جارٍ الإرسال…',
+    'newsletter.success': 'شكراً — تم الاشتراك بنجاح.',
+    'newsletter.error': 'تعذر الاشتراك حالياً. حاول لاحقاً.',
+    'newsletter.invalid': 'يرجى إدخال بريد إلكتروني صالح.',
+
     // Infos
     'infos.title': 'عن UNSI',
     'infos.p1': 'UNSI تصنع أشياء ليوم أكثر دفئاً. تفاصيل مدروسة، حياة مليئة بالفرح — قريباً في المغرب.',
@@ -1157,6 +1185,15 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'blog.seeAll': 'Ver todo',
     'blog.articles': 'artículos',
     'footer.codBadge': 'Pago contra reembolso',
+
+    'newsletter.title': 'Newsletter',
+    'newsletter.desc': 'Recibe nuestras novedades e inspiración para un día a día más cálido.',
+    'newsletter.placeholder': 'Tu email',
+    'newsletter.cta': 'Suscribirme',
+    'newsletter.sending': 'Enviando…',
+    'newsletter.success': 'Gracias — ya estás suscrito/a.',
+    'newsletter.error': 'No se pudo suscribir ahora. Inténtalo más tarde.',
+    'newsletter.invalid': 'Introduce un email válido.',
 
     // Infos
     'infos.title': 'Sobre UNSI',

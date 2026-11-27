@@ -16,7 +16,7 @@ export class PromoBannerComponent implements OnInit {
     message: '',
     link: '',
     text_color: '#FFF7FB',
-    background: '#B83258'
+    background: '#A66D70'
   };
   visible = true;
 

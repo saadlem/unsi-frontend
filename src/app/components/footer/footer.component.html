@@ -1,4 +1,37 @@
 <footer class="footer">
+  <div class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-copy">
+        <h3>{{ 'newsletter.title' | t }}</h3>
+        <p>{{ 'newsletter.desc' | t }}</p>
+      </div>
+      @if (status === 'success') {
+        <p class="newsletter-msg success">{{ 'newsletter.success' | t }}</p>
+      } @else {
+        <form class="newsletter-form" (ngSubmit)="subscribe()">
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            [placeholder]="'newsletter.placeholder' | t"
+            [attr.aria-label]="'newsletter.placeholder' | t"
+            autocomplete="email"
+            [disabled]="status === 'loading'"
+          />
+          <button type="submit" [disabled]="status === 'loading'">
+            {{ status === 'loading' ? ('newsletter.sending' | t) : ('newsletter.cta' | t) }}
+          </button>
+        </form>
+        @if (status === 'invalid') {
+          <p class="newsletter-msg">{{ 'newsletter.invalid' | t }}</p>
+        }
+        @if (status === 'error') {
+          <p class="newsletter-msg">{{ 'newsletter.error' | t }}</p>
+        }
+      }
+    </div>
+  </div>
+
   <div class="footer-container">
     <div class="footer-brand">
       <a routerLink="/" class="footer-logo" aria-label="UNSI home">

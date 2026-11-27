@@ -7,10 +7,7 @@
   align-items: center;
   padding: 28px 24px 36px;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 18% 20%, rgba(255, 192, 212, 0.35), transparent 36%),
-    radial-gradient(circle at 82% 78%, rgba(255, 214, 228, 0.4), transparent 34%),
-    transparent;
+  background: transparent;
 }
 
 .scrapbook {
@@ -33,7 +30,7 @@
   padding: 8px 8px 22px;
   background: #fff;
   border-radius: 10px;
-  box-shadow: 0 16px 36px rgba(184, 50, 88, 0.16);
+  box-shadow: 0 16px 36px rgba(109, 81, 66, 0.10);
   cursor: pointer;
   pointer-events: auto;
   transition: box-shadow 0.35s ease, filter 0.35s ease;
@@ -50,7 +47,7 @@
 }
 
 .floater:hover {
-  box-shadow: 0 22px 44px rgba(184, 50, 88, 0.22);
+  box-shadow: 0 22px 44px rgba(109, 81, 66, 0.14);
   filter: brightness(1.03);
   z-index: 3;
 }
@@ -66,7 +63,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, #F08BA3 60%, transparent 70%);
+  background: radial-gradient(circle, #fff 0%, var(--blue-light) 60%, transparent 70%);
   animation: sparkle 3.4s ease-in-out infinite;
 }
 
@@ -86,7 +83,7 @@
   border-radius: 18px;
   padding: 16px 16px 18px;
   box-shadow:
-    0 28px 60px rgba(184, 50, 88, 0.18),
+    0 28px 60px rgba(109, 81, 66, 0.12),
     0 0 0 1px rgba(255, 255, 255, 0.7) inset;
   transform: rotate(-2deg);
 }
@@ -126,16 +123,16 @@
 }
 
 .polaroid-index {
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #E85A7A;
+  color: var(--dusty-rose);
 }
 
 .polaroid-caption p {
   margin: 0;
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--font-serif);
   font-style: italic;
   font-size: 1rem;
   color: #4A2A35;
@@ -148,7 +145,7 @@
   width: 78px;
   height: 28px;
   background: linear-gradient(180deg, rgba(255, 214, 228, 0.85), rgba(240, 139, 163, 0.55));
-  box-shadow: 0 6px 14px rgba(184, 50, 88, 0.12);
+  box-shadow: 0 6px 14px rgba(109, 81, 66, 0.08);
   z-index: 4;
 }
 
@@ -218,7 +215,7 @@
 }
 
 .stamp-year {
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.24em;
@@ -237,9 +234,9 @@
   max-width: 42ch;
   padding: 26px 24px;
   border-radius: 28px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(245, 208, 220, 0.95);
-  box-shadow: 0 20px 48px rgba(184, 50, 88, 0.1);
+  background: rgba(252, 249, 245, 0.92);
+  border: 1px solid var(--sand);
+  box-shadow: 0 20px 48px rgba(109, 81, 66, 0.08);
   backdrop-filter: blur(14px);
 }
 
@@ -248,17 +245,17 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 14px;
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #E85A7A;
+  color: var(--dusty-rose);
 }
 
 .diary-heart {
   width: 10px;
   height: 10px;
-  background: #E85A7A;
+  background: var(--dusty-rose);
   transform: rotate(-45deg);
   border-radius: 2px;
   position: relative;
@@ -270,7 +267,7 @@
   position: absolute;
   width: 10px;
   height: 10px;
-  background: #E85A7A;
+  background: var(--dusty-rose);
   border-radius: 50%;
 }
 
@@ -280,7 +277,7 @@
 .diary-sep {
   width: 16px;
   height: 1px;
-  background: rgba(232, 90, 122, 0.35);
+  background: rgba(166, 109, 112, 0.28);
 }
 
 .diary-block {
@@ -289,7 +286,7 @@
 
 .diary-title {
   margin: 0 0 12px;
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.4rem, 2.6vw, 1.85rem);
   font-weight: 600;
   line-height: 1.2;
@@ -299,7 +296,7 @@
 .diary-text {
   margin: 0 0 20px;
   min-height: 7em;
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(0.94rem, 1.3vw, 1.04rem);
   font-weight: 300;
   line-height: 1.65;
@@ -310,14 +307,14 @@
   width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: rgba(232, 90, 122, 0.12);
+  background: rgba(166, 109, 112, 0.12);
   overflow: hidden;
 }
 
 .diary-progress-bar {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #B83258, #F08BA3);
+  background: linear-gradient(90deg, var(--natural-brown), var(--blue-light));
   transition: width 0.5s ease;
 }
 
@@ -332,21 +329,21 @@
   min-height: 48px;
   padding: 0 28px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #E85A7A, #B83258);
-  color: #FFF7FB;
-  font-family: 'Outfit', system-ui, sans-serif;
+  background: var(--dusty-rose);
+  color: var(--cream-white);
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-decoration: none;
   border: none;
-  box-shadow: 0 14px 30px rgba(232, 90, 122, 0.28);
+  box-shadow: 0 14px 30px rgba(166, 109, 112, 0.2);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px rgba(232, 90, 122, 0.34);
+  box-shadow: 0 18px 36px rgba(166, 109, 112, 0.24);
 }
 
 .heart-nav {
@@ -362,7 +359,7 @@
   border: none;
   background: transparent;
   cursor: pointer;
-  color: rgba(232, 90, 122, 0.28);
+  color: rgba(166, 109, 112, 0.2);
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -374,7 +371,7 @@
 
 .heart-dot.is-active,
 .heart-dot:hover {
-  color: #E85A7A;
+  color: var(--dusty-rose);
   transform: scale(1.12);
 }
 
@@ -387,10 +384,10 @@
 .soft-nav {
   width: 42px;
   height: 42px;
-  border: 1px solid rgba(232, 90, 122, 0.2);
+  border: 1px solid rgba(166, 109, 112, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.8);
-  color: #B83258;
+  color: var(--natural-brown);
   cursor: pointer;
   font-size: 1rem;
   transition: background 0.2s ease, transform 0.2s ease;
