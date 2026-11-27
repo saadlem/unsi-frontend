@@ -50,12 +50,14 @@
                 }
               } @else if (section.type === 'categories') {
                 <div class="pv-cats">
-                  @for (cat of form.categories.slice(0, 5); track $index) {
+                  @for (cat of form.categories; track $index) {
                     <div class="pv-cat">
                       <div class="pv-thumb" [class.is-placeholder]="!cat.image" [style.background-image]="cat.image ? 'url(' + cat.image + ')' : null"></div>
                       <strong [style.color]="section.card_title">{{ cat.title || 'Catégorie' }}</strong>
                       <span [style.color]="section.card_link">Découvrir →</span>
                     </div>
+                  } @empty {
+                    <p class="pv-empty-inline">Aucune carte catégorie</p>
                   }
                 </div>
               } @else if (section.type === 'collections') {
@@ -207,14 +209,25 @@
 
         <section class="block">
           <div class="block-head">
-            <h2>Catégories</h2>
-            <button type="button" class="btn-ghost" (click)="addCategory()">+ Catégorie</button>
+            <div>
+              <h2>Cartes catégories</h2>
+              <p class="block-sub">Art de la table, Décoration, etc. — ajoutez ou supprimez librement.</p>
+            </div>
+            <button type="button" class="btn-ghost" (click)="addCategory()">+ Ajouter une carte</button>
           </div>
           @for (cat of form.categories; track $index; let i = $index) {
-            <div class="item compact">
+            <div class="item compact card-editor">
+              <div class="item-top">
+                <strong>{{ cat.title || ('Carte ' + (i + 1)) }}</strong>
+                <div class="item-actions">
+                  <button type="button" class="btn-mini" (click)="moveCategory(i, -1)" title="Monter" [disabled]="i === 0">↑</button>
+                  <button type="button" class="btn-mini" (click)="moveCategory(i, 1)" title="Descendre" [disabled]="i === form.categories.length - 1">↓</button>
+                  <button type="button" class="btn-danger" (click)="removeCategory(i)">Supprimer</button>
+                </div>
+              </div>
               <div class="grid-2">
-                <label>Titre <input [(ngModel)]="cat.title" [name]="'catTitle' + i" /></label>
-                <label>Lien <input [(ngModel)]="cat.link" [name]="'catLink' + i" /></label>
+                <label>Titre <input [(ngModel)]="cat.title" [name]="'catTitle' + i" placeholder="Ex. Art de la table" /></label>
+                <label>Lien <input [(ngModel)]="cat.link" [name]="'catLink' + i" placeholder="/products" /></label>
                 <label class="full">Image URL <input [(ngModel)]="cat.image" [name]="'catImg' + i" /></label>
               </div>
               <div class="upload-row">
@@ -227,19 +240,31 @@
                 } @else {
                   <div class="thumb placeholder">Placeholder</div>
                 }
-                <button type="button" class="btn-link" (click)="removeCategory(i)">Retirer</button>
               </div>
             </div>
+          } @empty {
+            <p class="empty-hint">Aucune carte. Cliquez sur « Ajouter une carte ».</p>
           }
         </section>
 
         <section class="block">
           <div class="block-head">
-            <h2>Collections</h2>
-            <button type="button" class="btn-ghost" (click)="addCollection()">+ Collection</button>
+            <div>
+              <h2>Collections</h2>
+              <p class="block-sub">Ajoutez ou supprimez les cartes collections de l’accueil.</p>
+            </div>
+            <button type="button" class="btn-ghost" (click)="addCollection()">+ Ajouter une collection</button>
           </div>
           @for (col of form.collections; track $index; let i = $index) {
-            <div class="item compact">
+            <div class="item compact card-editor">
+              <div class="item-top">
+                <strong>{{ col.title || ('Collection ' + (i + 1)) }}</strong>
+                <div class="item-actions">
+                  <button type="button" class="btn-mini" (click)="moveCollection(i, -1)" title="Monter" [disabled]="i === 0">↑</button>
+                  <button type="button" class="btn-mini" (click)="moveCollection(i, 1)" title="Descendre" [disabled]="i === form.collections.length - 1">↓</button>
+                  <button type="button" class="btn-danger" (click)="removeCollection(i)">Supprimer</button>
+                </div>
+              </div>
               <div class="grid-2">
                 <label>Titre <input [(ngModel)]="col.title" [name]="'colTitle' + i" /></label>
                 <label>Lien <input [(ngModel)]="col.link" [name]="'colLink' + i" /></label>
@@ -255,9 +280,10 @@
                 } @else {
                   <div class="thumb placeholder">Placeholder</div>
                 }
-                <button type="button" class="btn-link" (click)="removeCollection(i)">Retirer</button>
               </div>
             </div>
+          } @empty {
+            <p class="empty-hint">Aucune collection. Cliquez sur « Ajouter une collection ».</p>
           }
         </section>
 

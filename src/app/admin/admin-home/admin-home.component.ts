@@ -110,19 +110,49 @@ export class AdminHomeComponent implements OnInit {
   }
 
   addCategory(): void {
-    this.form.categories = [...this.form.categories, { image: '', title: '', link: '/products' }];
+    this.form.categories = [
+      ...this.form.categories,
+      { image: '', title: 'Nouvelle carte', link: '/products' }
+    ];
+    this.toast.success('Carte catégorie ajoutée — pensez à Enregistrer');
   }
 
   removeCategory(i: number): void {
+    const label = this.form.categories[i]?.title || `Carte ${i + 1}`;
+    if (!confirm(`Supprimer la carte « ${label} » ?`)) return;
     this.form.categories = this.form.categories.filter((_, idx) => idx !== i);
+    this.toast.success('Carte retirée — pensez à Enregistrer');
+  }
+
+  moveCategory(i: number, dir: -1 | 1): void {
+    const j = i + dir;
+    if (j < 0 || j >= this.form.categories.length) return;
+    const next = [...this.form.categories];
+    [next[i], next[j]] = [next[j], next[i]];
+    this.form.categories = next;
   }
 
   addCollection(): void {
-    this.form.collections = [...this.form.collections, { image: '', title: '', link: '/products' }];
+    this.form.collections = [
+      ...this.form.collections,
+      { image: '', title: 'Nouvelle collection', link: '/products' }
+    ];
+    this.toast.success('Collection ajoutée — pensez à Enregistrer');
   }
 
   removeCollection(i: number): void {
+    const label = this.form.collections[i]?.title || `Collection ${i + 1}`;
+    if (!confirm(`Supprimer « ${label} » ?`)) return;
     this.form.collections = this.form.collections.filter((_, idx) => idx !== i);
+    this.toast.success('Collection retirée — pensez à Enregistrer');
+  }
+
+  moveCollection(i: number, dir: -1 | 1): void {
+    const j = i + dir;
+    if (j < 0 || j >= this.form.collections.length) return;
+    const next = [...this.form.collections];
+    [next[i], next[j]] = [next[j], next[i]];
+    this.form.collections = next;
   }
 
   addSection(): void {

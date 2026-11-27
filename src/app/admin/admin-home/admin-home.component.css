@@ -563,6 +563,59 @@ input[type='color'] {
   font-size: 11px;
 }
 
+.block-sub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #7A4A58;
+  font-weight: 400;
+}
+
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.card-editor .item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.btn-danger {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  background: #FCE8E8;
+  color: #B83258;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.btn-danger:hover {
+  filter: brightness(0.97);
+}
+
+.btn-mini:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.empty-hint,
+.pv-empty-inline {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #FFF7FB;
+  color: #7A4A58;
+  font-size: 13px;
+}
+
 .btn-save,
 .btn-ghost,
 .btn-link,

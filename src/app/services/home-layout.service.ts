@@ -245,14 +245,20 @@ export class HomeLayoutService {
 
     return {
       hero_slides,
-      categories:
-        Array.isArray(data?.categories) && data!.categories!.length
-          ? data!.categories!
-          : DEFAULT_HOME_LAYOUT.categories,
-      collections:
-        Array.isArray(data?.collections) && data!.collections!.length
-          ? data!.collections!
-          : DEFAULT_HOME_LAYOUT.collections,
+      categories: Array.isArray(data?.categories)
+        ? data!.categories!.map((c) => ({
+            image: String(c?.image || ''),
+            title: String(c?.title || ''),
+            link: String(c?.link || '/products')
+          }))
+        : DEFAULT_HOME_LAYOUT.categories.map((c) => ({ ...c })),
+      collections: Array.isArray(data?.collections)
+        ? data!.collections!.map((c) => ({
+            image: String(c?.image || ''),
+            title: String(c?.title || ''),
+            link: String(c?.link || '/products')
+          }))
+        : DEFAULT_HOME_LAYOUT.collections.map((c) => ({ ...c })),
       story_left_image: data?.story_left_image || '',
       story_right_image: data?.story_right_image || '',
       story_title: data?.story_title || DEFAULT_HOME_LAYOUT.story_title,
