@@ -137,7 +137,10 @@
                   <label class="full">Texte <textarea [(ngModel)]="section.body" [name]="'secBody' + i" rows="2"></textarea></label>
                   <label class="full">Image URL <input [(ngModel)]="section.image" [name]="'secImg' + i" /></label>
                   <div class="upload-row full">
-                    <input type="file" accept="image/*" (change)="upload($event, section)" />
+                    <label class="file-pick">
+                      <input type="file" accept="image/*" (change)="upload($event, section)" hidden />
+                      <span class="file-pick-btn">Choisir une image</span>
+                    </label>
                   </div>
                 </div>
               }
@@ -176,7 +179,10 @@
                 <label>Image URL <input [(ngModel)]="slide.image" [name]="'slideImg' + i" /></label>
               </div>
               <div class="upload-row">
-                <input type="file" accept="image/*" (change)="upload($event, slide)" />
+                <label class="file-pick">
+                  <input type="file" accept="image/*" (change)="upload($event, slide)" hidden />
+                  <span class="file-pick-btn">Choisir une image</span>
+                </label>
                 @if (slide.image) {
                   <img [src]="slide.image" alt="" class="thumb" />
                 } @else {
@@ -212,7 +218,10 @@
                 <label class="full">Image URL <input [(ngModel)]="cat.image" [name]="'catImg' + i" /></label>
               </div>
               <div class="upload-row">
-                <input type="file" accept="image/*" (change)="upload($event, cat)" />
+                <label class="file-pick">
+                  <input type="file" accept="image/*" (change)="upload($event, cat)" hidden />
+                  <span class="file-pick-btn">Choisir une image</span>
+                </label>
                 @if (cat.image) {
                   <img [src]="cat.image" alt="" class="thumb" />
                 } @else {
@@ -237,7 +246,10 @@
                 <label class="full">Image URL <input [(ngModel)]="col.image" [name]="'colImg' + i" /></label>
               </div>
               <div class="upload-row">
-                <input type="file" accept="image/*" (change)="upload($event, col)" />
+                <label class="file-pick">
+                  <input type="file" accept="image/*" (change)="upload($event, col)" hidden />
+                  <span class="file-pick-btn">Choisir une image</span>
+                </label>
                 @if (col.image) {
                   <img [src]="col.image" alt="" class="thumb" />
                 } @else {
@@ -260,7 +272,10 @@
           <div class="story-uploads">
             <div>
               <p>Image gauche</p>
-              <input type="file" accept="image/*" (change)="upload($event, 'story_left')" />
+              <label class="file-pick">
+                <input type="file" accept="image/*" (change)="upload($event, 'story_left')" hidden />
+                <span class="file-pick-btn">Choisir une image</span>
+              </label>
               <input [(ngModel)]="form.story_left_image" name="storyLeft" placeholder="URL" />
               @if (form.story_left_image) {
                 <img [src]="form.story_left_image" alt="" class="thumb" />
@@ -270,7 +285,10 @@
             </div>
             <div>
               <p>Image droite</p>
-              <input type="file" accept="image/*" (change)="upload($event, 'story_right')" />
+              <label class="file-pick">
+                <input type="file" accept="image/*" (change)="upload($event, 'story_right')" hidden />
+                <span class="file-pick-btn">Choisir une image</span>
+              </label>
               <input [(ngModel)]="form.story_right_image" name="storyRight" placeholder="URL" />
               @if (form.story_right_image) {
                 <img [src]="form.story_right_image" alt="" class="thumb" />

@@ -398,6 +398,8 @@
   border-top: 1px solid #FFE8F1;
   padding-top: 12px;
   margin-top: 12px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .item-top {
@@ -411,6 +413,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  min-width: 0;
 }
 
 .grid-2.nested,
@@ -434,6 +437,7 @@
   font-size: 12px;
   font-weight: 600;
   color: #7A4A58;
+  min-width: 0;
 }
 
 .grid-2 label.full,
@@ -459,11 +463,51 @@
 
 input,
 textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   border: 1px solid #F5D0DC;
   border-radius: 10px;
   padding: 10px 12px;
   font: inherit;
   color: #4A2A35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+input[type='color'] {
+  width: 44px;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.file-pick {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.file-pick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #F5D0DC;
+  border-radius: 10px;
+  background: #FFF7FB;
+  color: #B83258;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.file-pick:hover .file-pick-btn {
+  background: #FFE8F1;
+  border-color: #E85A7A;
 }
 
 .mono {
@@ -478,6 +522,8 @@ textarea {
   align-items: center;
   margin-top: 10px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .story-uploads {
