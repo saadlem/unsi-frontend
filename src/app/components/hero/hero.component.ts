@@ -64,7 +64,7 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.seo.updateTags({
-      title: 'UNSI — L’âme d’UNSI',
+      title: 'UNSI',
       description: 'La vie est faite de petits moments. Rendons-les beaux. Objets pour un quotidien plus chaleureux, bientôt au Maroc.',
       url: '/',
       keywords: 'UNSI, objets déco, maison, Maroc, quotidien chaleureux',
