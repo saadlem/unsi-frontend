@@ -24,7 +24,7 @@ interface HistoireContent {
 @Component({
   selector: 'app-notre-histoire',
   standalone: true,
-  imports: [TranslatePipe, RouterLink, RevealDirective],
+  imports: [RouterLink, RevealDirective],
   templateUrl: './notre-histoire.component.html',
   styleUrls: ['./notre-histoire.component.css']
 })
@@ -35,6 +35,10 @@ export class NotreHistoireComponent implements OnInit {
 
   content = signal<HistoireContent | null>(null);
   loaded = signal(false);
+
+  isExternalLink(link: string | null | undefined): boolean {
+    return !!link && /^https?:\/\//i.test(link);
+  }
 
   ngOnInit(): void {
     this.seo.updateTags({

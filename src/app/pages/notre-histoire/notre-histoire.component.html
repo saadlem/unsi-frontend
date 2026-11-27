@@ -2,26 +2,26 @@
   <div class="histoire-page">
     <div class="histoire-skeleton" aria-hidden="true"></div>
   </div>
-} @else if (content(); as story) {
+} @else if (content()) {
   <article class="histoire-page">
-    <header class="histoire-hero" [class.has-image]="!!story.image" appReveal>
-      @if (story.image) {
+    <header class="histoire-hero" [class.has-image]="!!content()!.image" appReveal>
+      @if (content()!.image) {
         <div class="hero-media">
-          <img [src]="story.image" [alt]="story.title" />
+          <img [src]="content()!.image" [alt]="content()!.title" />
         </div>
       }
       <div class="hero-copy">
         <span class="eyebrow">UNSI</span>
-        <h1>{{ story.title }}</h1>
-        @if (story.lead) {
-          <p class="lead">{{ story.lead }}</p>
+        <h1>{{ content()!.title }}</h1>
+        @if (content()!.lead) {
+          <p class="lead">{{ content()!.lead }}</p>
         }
       </div>
     </header>
 
     <div class="histoire-body">
       <ol class="chapters">
-        @for (section of story.sections; track $index) {
+        @for (section of content()!.sections; track $index) {
           @if (section.title || section.body) {
             <li class="chapter" appReveal>
               <span class="chapter-index" aria-hidden="true">{{ $index + 1 }}</span>
@@ -38,18 +38,18 @@
         }
       </ol>
 
-      @if (story.closing) {
+      @if (content()!.closing) {
         <blockquote class="closing" appReveal>
-          <p>{{ story.closing }}</p>
+          <p>{{ content()!.closing }}</p>
         </blockquote>
       }
 
-      @if (story.cta_label) {
+      @if (content()!.cta_label) {
         <div class="cta-wrap" appReveal>
-          @if ((story.cta_link || '').startsWith('http')) {
-            <a class="cta" [href]="story.cta_link" target="_blank" rel="noopener">{{ story.cta_label }}</a>
+          @if (isExternalLink(content()!.cta_link)) {
+            <a class="cta" [href]="content()!.cta_link" target="_blank" rel="noopener">{{ content()!.cta_label }}</a>
           } @else {
-            <a class="cta" [routerLink]="story.cta_link || '/products'">{{ story.cta_label }}</a>
+            <a class="cta" [routerLink]="content()!.cta_link || '/products'">{{ content()!.cta_label }}</a>
           }
         </div>
       }
