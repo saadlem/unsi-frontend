@@ -43,6 +43,43 @@
   border-bottom: 1px solid var(--girl-line);
 }
 
+.view-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 12px 10px 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(160, 8, 18, 0.06);
+}
+
+.view-switch.collapsed {
+  grid-template-columns: 1fr;
+}
+
+.view-btn {
+  border: 0;
+  background: transparent;
+  color: var(--girl-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.view-btn.active {
+  background: #fff;
+  color: var(--girl-oxblood);
+  box-shadow: 0 2px 8px rgba(160, 8, 18, 0.08);
+}
+
+.view-btn:hover:not(.active) {
+  color: var(--girl-ink);
+}
+
 .sidebar-logo {
   display: flex;
   align-items: center;
