@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://unsi-backend.onrender.com/$1",
+      "destination": "http://bouncywillow229.mymediapc.net:3010/$1",
       "has": [
         {
           "type": "host",
@@ -16,11 +16,15 @@
     },
     {
       "source": "/api/:path*",
-      "destination": "https://unsi-backend.onrender.com/api/:path*"
+      "destination": "http://bouncywillow229.mymediapc.net:3010/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://unsi-backend.onrender.com/uploads/:path*"
+      "destination": "http://bouncywillow229.mymediapc.net:3010/uploads/:path*"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "http://bouncywillow229.mymediapc.net:3010/sitemap.xml"
     },
     {
       "source": "/((?!api/|uploads/).*)",

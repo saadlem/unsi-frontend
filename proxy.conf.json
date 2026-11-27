@@ -1,18 +1,18 @@
 {
   "/api": {
-    "target": "https://unsi-backend.onrender.com",
-    "secure": true,
+    "target": "http://bouncywillow229.mymediapc.net:3010",
+    "secure": false,
     "changeOrigin": true,
     "logLevel": "debug"
   },
   "/uploads": {
-    "target": "https://unsi-backend.onrender.com",
-    "secure": true,
+    "target": "http://bouncywillow229.mymediapc.net:3010",
+    "secure": false,
     "changeOrigin": true
   },
   "/sitemap.xml": {
-    "target": "https://unsi-backend.onrender.com",
-    "secure": true,
+    "target": "http://bouncywillow229.mymediapc.net:3010",
+    "secure": false,
     "changeOrigin": true
   }
 }
