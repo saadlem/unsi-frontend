@@ -51,9 +51,9 @@ export class FooterComponent implements OnInit {
     ]
       .map((u) => String(u || '').trim())
       .filter(Boolean);
-    const unique = [...new Set(urls)].slice(0, 6);
-    while (unique.length < 6) unique.push('');
-    return unique.slice(0, 6);
+    const unique = [...new Set(urls)].slice(0, 7);
+    while (unique.length < 7) unique.push('');
+    return unique.slice(0, 7);
   });
 
   ngOnInit(): void {
