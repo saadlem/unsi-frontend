@@ -1,10 +1,12 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { DomSanitizer, SafeHtml, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { PagesService } from '../../services/pages.service';
 import { TranslateService } from '../../services/translate.service';
+import { DEFAULT_INSTAGRAM, HomeLayoutService } from '../../services/home-layout.service';
 
 @Component({
   selector: 'app-footer',
@@ -17,12 +19,37 @@ export class FooterComponent implements OnInit {
   pagesService = inject(PagesService);
   private ts = inject(TranslateService);
   private http = inject(HttpClient);
+  private home = inject(HomeLayoutService);
+  private sanitizer = inject(DomSanitizer);
 
   email = '';
   status: 'idle' | 'loading' | 'success' | 'error' | 'invalid' = 'idle';
 
+  readonly instagram = computed(() => this.home.layout().instagram || DEFAULT_INSTAGRAM);
+
+  readonly instagramUrl = computed(() => {
+    const handle = (this.instagram().handle || 'unsi.home').replace(/^@+/, '');
+    return `https://www.instagram.com/${handle}/`;
+  });
+
+  readonly embedUrl = computed((): SafeResourceUrl => {
+    const handle = (this.instagram().handle || 'unsi.home').replace(/^@+/, '');
+    return this.sanitizer.bypassSecurityTrustResourceUrl(
+      `https://www.instagram.com/${handle}/embed`
+    );
+  });
+
+  readonly customEmbed = computed((): SafeHtml | null => {
+    const html = (this.instagram().embed_html || '').trim();
+    if (!html) return null;
+    return this.sanitizer.bypassSecurityTrustHtml(html);
+  });
+
   ngOnInit(): void {
     this.pagesService.ensureLoaded().subscribe();
+    if (!this.home.loaded()) {
+      this.home.load().subscribe();
+    }
   }
 
   isOn(slug: string): boolean {

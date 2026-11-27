@@ -319,6 +319,21 @@
   font-size: 1.05rem;
 }
 
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #7A4A58;
+  cursor: pointer;
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #B07A8A;
+}
+
 .section-row {
   border-top: 1px solid #FFE8F1;
   padding-top: 12px;

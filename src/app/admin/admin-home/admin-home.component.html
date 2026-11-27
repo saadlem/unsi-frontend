@@ -281,6 +281,36 @@
           </div>
         </section>
 
+        <section class="block">
+          <div class="block-head">
+            <h2>Instagram (avant newsletter)</h2>
+            <label class="check">
+              <input type="checkbox" [(ngModel)]="form.instagram.enabled" name="igEnabled" />
+              Afficher
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>Compte
+              <input [(ngModel)]="form.instagram.handle" name="igHandle" placeholder="unsi.home" />
+            </label>
+            <label>Sous-titre
+              <input [(ngModel)]="form.instagram.subtitle" name="igSub" placeholder="@unsi.home" />
+            </label>
+            <label class="full">Titre
+              <input [(ngModel)]="form.instagram.title" name="igTitle" placeholder="Suivez-nous sur Instagram" />
+            </label>
+            <label class="full">Embed HTML (optionnel — SnapWidget, Behold, Elfsight…)
+              <textarea
+                [(ngModel)]="form.instagram.embed_html"
+                name="igEmbed"
+                rows="4"
+                placeholder="Laissez vide pour l’embed Instagram officiel du profil"
+              ></textarea>
+            </label>
+          </div>
+          <p class="hint">Ce bloc apparaît juste avant la newsletter sur toutes les pages.</p>
+        </section>
+
         <div class="footer-actions">
           <button class="btn-save" type="button" (click)="save()" [disabled]="saving">
             {{ saving ? 'Enregistrement…' : 'Enregistrer' }}

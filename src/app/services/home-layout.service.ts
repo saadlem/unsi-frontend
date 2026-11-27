@@ -62,6 +62,14 @@ export interface HomeSection extends SectionColors {
   link?: string;
 }
 
+export interface InstagramSettings {
+  enabled: boolean;
+  handle: string;
+  title: string;
+  subtitle: string;
+  embed_html: string;
+}
+
 export interface HomeLayout {
   hero_slides: HomeSlide[];
   categories: HomeLinkCard[];
@@ -72,6 +80,7 @@ export interface HomeLayout {
   story_body: string;
   colors: HomeColors;
   sections: HomeSection[];
+  instagram: InstagramSettings;
 }
 
 export const DEFAULT_SLIDE_COLORS: SlideColors = {
@@ -102,6 +111,14 @@ export const DEFAULT_HOME_COLORS: HomeColors = {
   story_title: '#B83258',
   story_text: '#7A4A58',
   accent: '#B83258'
+};
+
+export const DEFAULT_INSTAGRAM: InstagramSettings = {
+  enabled: true,
+  handle: 'unsi.home',
+  title: 'Suivez-nous sur Instagram',
+  subtitle: '@unsi.home',
+  embed_html: ''
 };
 
 export const DEFAULT_HOME_SECTIONS: HomeSection[] = [
@@ -151,7 +168,8 @@ export const DEFAULT_HOME_LAYOUT: HomeLayout = {
   story_body:
     'Chez UNSI, nous croyons que le quotidien mérite d’être célébré. Des objets choisis avec amour pour une maison plus chaleureuse, plus personnelle.',
   colors: { ...DEFAULT_HOME_COLORS },
-  sections: DEFAULT_HOME_SECTIONS.map((s) => ({ ...s }))
+  sections: DEFAULT_HOME_SECTIONS.map((s) => ({ ...s })),
+  instagram: { ...DEFAULT_INSTAGRAM }
 };
 
 @Injectable({ providedIn: 'root' })
@@ -240,7 +258,15 @@ export class HomeLayoutService {
       story_title: data?.story_title || DEFAULT_HOME_LAYOUT.story_title,
       story_body: data?.story_body || DEFAULT_HOME_LAYOUT.story_body,
       colors: { ...DEFAULT_HOME_COLORS, ...(data?.colors || {}) },
-      sections
+      sections,
+      instagram: {
+        ...DEFAULT_INSTAGRAM,
+        ...(data?.instagram || {}),
+        handle: String(data?.instagram?.handle || DEFAULT_INSTAGRAM.handle)
+          .replace(/^@+/, '')
+          .trim() || DEFAULT_INSTAGRAM.handle,
+        enabled: data?.instagram?.enabled !== false
+      }
     };
   }
 }

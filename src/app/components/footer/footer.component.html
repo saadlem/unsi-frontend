@@ -1,4 +1,36 @@
 <footer class="footer">
+  @if (instagram().enabled) {
+    <section class="instagram-block" aria-label="Instagram UNSI">
+      <div class="instagram-inner">
+        <div class="instagram-head">
+          <div class="instagram-copy">
+            <h3>{{ instagram().title || ('instagram.title' | t) }}</h3>
+            <a class="instagram-handle" [href]="instagramUrl()" target="_blank" rel="noopener">
+              {{ instagram().subtitle || ('instagram.subtitle' | t) }}
+            </a>
+          </div>
+          <a class="instagram-cta" [href]="instagramUrl()" target="_blank" rel="noopener">
+            Voir sur Instagram →
+          </a>
+        </div>
+
+        @if (customEmbed(); as embed) {
+          <div class="instagram-embed custom" [innerHTML]="embed"></div>
+        } @else {
+          <div class="instagram-embed">
+            <iframe
+              [src]="embedUrl()"
+              title="Instagram UNSI"
+              loading="lazy"
+              allowtransparency="true"
+              allow="encrypted-media"
+            ></iframe>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
   <div class="newsletter">
     <div class="newsletter-inner">
       <div class="newsletter-copy">
@@ -65,7 +97,7 @@
         <h4>{{ 'footer.contact' | t }}</h4>
         <a href="mailto:hello&#64;unsi.ma">hello&#64;unsi.ma</a>
         <a href="tel:+212708871937">+212 7 08 87 19 37</a>
-        <a href="https://instagram.com/unsi.home" target="_blank" rel="noopener">Instagram</a>
+        <a [href]="instagramUrl()" target="_blank" rel="noopener">Instagram</a>
         <span class="address">Rabat, Maroc</span>
       </div>
     </div>
