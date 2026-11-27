@@ -115,6 +115,14 @@ export class ApiService {
     return this.http.get(`${this.apiUrl}/admin/orders/stats`, { headers: this.getAuthHeaders() });
   }
 
+  trackVisit(path: string): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/visits`, { path });
+  }
+
+  adminGetVisitStats(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/admin/visits/stats`, { headers: this.getAuthHeaders() });
+  }
+
   adminGetOrder(id: string): Observable<any> {
     return this.http.get(`${this.apiUrl}/admin/orders/${id}`, { headers: this.getAuthHeaders() });
   }

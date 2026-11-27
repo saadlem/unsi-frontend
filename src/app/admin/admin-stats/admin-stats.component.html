@@ -1,0 +1,149 @@
+<div class="stats-page">
+  <header class="stats-hero">
+    <div>
+      <p class="stats-kicker">Audience</p>
+      <h1>Statistiques de visite</h1>
+      <p class="stats-lead">Visites, visiteurs uniques et engagement par récurrence d’IP.</p>
+    </div>
+  </header>
+
+  <section class="period-grid" aria-label="Périodes">
+    <article class="period-card">
+      <span class="period-label">Dernières 24 h</span>
+      <strong class="period-value">{{ stats().last24h.visits | number }}</strong>
+      <span class="period-meta">visites</span>
+      <div class="period-sub">
+        <span>{{ stats().last24h.unique_visitors | number }} uniques</span>
+        <span>{{ stats().last24h.engagement_rate | number:'1.0-1' }}% engagement</span>
+      </div>
+    </article>
+
+    <article class="period-card">
+      <span class="period-label">30 derniers jours</span>
+      <strong class="period-value">{{ stats().lastMonth.visits | number }}</strong>
+      <span class="period-meta">visites</span>
+      <div class="period-sub">
+        <span>{{ stats().lastMonth.unique_visitors | number }} uniques</span>
+        <span>{{ stats().lastMonth.engagement_rate | number:'1.0-1' }}% engagement</span>
+      </div>
+    </article>
+
+    <article class="period-card">
+      <span class="period-label">12 derniers mois</span>
+      <strong class="period-value">{{ stats().lastYear.visits | number }}</strong>
+      <span class="period-meta">visites</span>
+      <div class="period-sub">
+        <span>{{ stats().lastYear.unique_visitors | number }} uniques</span>
+        <span>{{ stats().lastYear.engagement_rate | number:'1.0-1' }}% engagement</span>
+      </div>
+    </article>
+
+    <article class="period-card period-total">
+      <span class="period-label">Total</span>
+      <strong class="period-value">{{ stats().total.visits | number }}</strong>
+      <span class="period-meta">visites</span>
+      <div class="period-sub">
+        <span>{{ stats().total.unique_visitors | number }} uniques</span>
+        <span>{{ stats().total.engagement_rate | number:'1.0-1' }}% engagement</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="engage-grid" aria-label="Engagement">
+    <article class="engage-card">
+      <span class="engage-label">Visiteurs récurrents</span>
+      <strong class="engage-value">{{ stats().total.returning_visitors | number }}</strong>
+      <span class="engage-meta">IP avec plus d’une visite</span>
+    </article>
+    <article class="engage-card">
+      <span class="engage-label">Taux d’engagement</span>
+      <strong class="engage-value">{{ stats().total.engagement_rate | number:'1.0-1' }}%</strong>
+      <span class="engage-meta">récurrents / uniques</span>
+    </article>
+    <article class="engage-card">
+      <span class="engage-label">Moyenne / visiteur</span>
+      <strong class="engage-value">{{ stats().total.avg_visits_per_visitor | number:'1.0-2' }}</strong>
+      <span class="engage-meta">visites par IP</span>
+    </article>
+  </section>
+
+  <section class="atelier-row">
+    <div class="atelier-panel">
+      <div class="panel-head">
+        <h2>7 derniers jours</h2>
+        <p>Visites quotidiennes</p>
+      </div>
+      <div class="soft-chart">
+        @for (day of stats().last7Days; track day.date) {
+          <div class="soft-col">
+            <span class="soft-tip">{{ day.visits }}</span>
+            <div class="soft-stem">
+              <div class="soft-fill" [style.height.%]="getBarHeight(day.visits)"></div>
+            </div>
+            <span class="soft-day">{{ day.date | date:'EE' }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="atelier-panel">
+      <div class="panel-head">
+        <h2>Pages populaires</h2>
+        <p>30 derniers jours</p>
+      </div>
+      @if (stats().topPages.length) {
+        <ul class="rank-list">
+          @for (p of stats().topPages; track p.path; let i = $index) {
+            <li class="rank-item">
+              <span class="rank-n">{{ i + 1 }}</span>
+              <div class="rank-body">
+                <div class="rank-top">
+                  <span class="rank-name">{{ p.path }}</span>
+                  <span class="rank-count">{{ p.visits }} · {{ p.unique_visitors }} IP</span>
+                </div>
+                <div class="rank-track">
+                  <div class="rank-fill" [style.width.%]="(p.visits / getMaxPageVisits()) * 100"></div>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="empty-soft">
+          <p class="empty-title">Pas encore de données</p>
+          <p class="empty-text">Les pages les plus vues apparaîtront ici.</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="atelier-panel full">
+    <div class="panel-head">
+      <h2>Engagement par IP</h2>
+      <p>Récurrence des visiteurs — 30 derniers jours</p>
+    </div>
+    @if (stats().topIps.length) {
+      <ul class="rank-list">
+        @for (row of stats().topIps; track row.ip; let i = $index) {
+          <li class="rank-item">
+            <span class="rank-n">{{ i + 1 }}</span>
+            <div class="rank-body">
+              <div class="rank-top">
+                <span class="rank-name mono">{{ row.ip }}</span>
+                <span class="rank-count">{{ row.visits }} visites · {{ row.last_seen | date:'dd MMM HH:mm' }}</span>
+              </div>
+              <div class="rank-track">
+                <div class="rank-fill" [style.width.%]="(row.visits / getMaxIpVisits()) * 100"></div>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="empty-soft">
+        <p class="empty-title">Aucune IP enregistrée</p>
+        <p class="empty-text">Les visiteurs récurrents s’afficheront ici.</p>
+      </div>
+    }
+  </section>
+</div>

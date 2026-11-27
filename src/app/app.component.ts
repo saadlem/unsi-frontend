@@ -6,6 +6,7 @@ import { FooterComponent } from './components/footer/footer.component';
 import { PromoBannerComponent } from './components/promo-banner/promo-banner.component';
 import { filter, map } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { ApiService } from './services/api.service';
 
 declare global {
   interface Window {
@@ -24,6 +25,7 @@ export class AppComponent implements OnInit {
   title = 'unsi-shop';
   private router = inject(Router);
   private viewport = inject(ViewportScroller);
+  private api = inject(ApiService);
 
   hideLayout = toSignal(
     this.router.events.pipe(
@@ -58,6 +60,11 @@ export class AppComponent implements OnInit {
           setTimeout(() => this.viewport.scrollToAnchor(fragment), 50);
         } else {
           this.viewport.scrollToPosition([0, 0]);
+        }
+
+        const path = e.urlAfterRedirects.split('?')[0].split('#')[0] || '/';
+        if (!path.startsWith('/admin')) {
+          this.api.trackVisit(path).subscribe({ error: () => {} });
         }
       });
   }

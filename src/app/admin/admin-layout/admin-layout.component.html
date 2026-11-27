@@ -25,6 +25,12 @@
           <span class="nav-label">Tableau de bord</span>
         }
       </a>
+      <a routerLink="/admin/stats" routerLinkActive="active" (click)="sidebarOpen = false" title="Statistiques">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        @if (!sidebarCollapsed) {
+          <span class="nav-label">Statistiques</span>
+        }
+      </a>
       <a routerLink="/admin/products" routerLinkActive="active" (click)="sidebarOpen = false" title="Produits">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         @if (!sidebarCollapsed) {
