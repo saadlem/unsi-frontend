@@ -9,26 +9,13 @@
   </div>
 }
 
-<div
-  class="home-page"
-  [style.--c-hero-title]="home.layout().colors.hero_title"
-  [style.--c-hero-text]="home.layout().colors.hero_text"
-  [style.--c-hero-cta-bg]="home.layout().colors.hero_cta_bg"
-  [style.--c-hero-cta-text]="home.layout().colors.hero_cta_text"
-  [style.--c-section-title]="home.layout().colors.section_title"
-  [style.--c-section-text]="home.layout().colors.section_text"
-  [style.--c-card-title]="home.layout().colors.card_title"
-  [style.--c-card-link]="home.layout().colors.card_link"
-  [style.--c-story-title]="home.layout().colors.story_title"
-  [style.--c-story-text]="home.layout().colors.story_text"
-  [style.--c-accent]="home.layout().colors.accent"
->
+<div class="home-page">
   @for (section of home.layout().sections; track section.id) {
     @if (section.enabled) {
       @if (section.comingSoon) {
-        <section class="home-soon" appReveal>
-          <strong>{{ section.label || section.title || 'Section' }}</strong>
-          <span>Coming soon</span>
+        <section class="home-soon" appReveal [style.border-color]="section.accent">
+          <strong [style.color]="section.title_color">{{ section.label || section.title || 'Section' }}</strong>
+          <span [style.color]="section.accent">Coming soon</span>
         </section>
       } @else if (section.type === 'hero') {
         <section class="home-hero" aria-label="Hero">
@@ -40,9 +27,9 @@
             ></div>
             <div class="hero-overlay"></div>
             <div class="hero-copy" appReveal>
-              <h1 [style.color]="home.layout().colors.hero_title">{{ slide.title }}</h1>
+              <h1 [style.color]="slide.title_color">{{ slide.title }}</h1>
               @if (slide.subtitle) {
-                <p [style.color]="home.layout().colors.hero_text">{{ slide.subtitle }}</p>
+                <p [style.color]="slide.text_color">{{ slide.subtitle }}</p>
               }
               @if (slide.cta_label) {
                 @if (isExternal(slide.cta_link)) {
@@ -51,15 +38,15 @@
                     [href]="slide.cta_link"
                     target="_blank"
                     rel="noopener"
-                    [style.background]="home.layout().colors.hero_cta_bg"
-                    [style.color]="home.layout().colors.hero_cta_text"
+                    [style.background]="slide.cta_bg"
+                    [style.color]="slide.cta_text"
                   >{{ slide.cta_label }} →</a>
                 } @else {
                   <a
                     class="hero-cta"
                     [routerLink]="slide.cta_link || '/products'"
-                    [style.background]="home.layout().colors.hero_cta_bg"
-                    [style.color]="home.layout().colors.hero_cta_text"
+                    [style.background]="slide.cta_bg"
+                    [style.color]="slide.cta_text"
                   >{{ slide.cta_label }} →</a>
                 }
               }
@@ -94,8 +81,8 @@
                       <img [src]="cat.image" [alt]="cat.title" />
                     }
                   </div>
-                  <h3 [style.color]="home.layout().colors.card_title">{{ cat.title }}</h3>
-                  <span [style.color]="home.layout().colors.card_link">Découvrir →</span>
+                  <h3 [style.color]="section.card_title">{{ cat.title }}</h3>
+                  <span [style.color]="section.card_link">Découvrir →</span>
                 </a>
               } @else {
                 <a class="cat-card" [routerLink]="cat.link || '/products'">
@@ -104,8 +91,8 @@
                       <img [src]="cat.image" [alt]="cat.title" />
                     }
                   </div>
-                  <h3 [style.color]="home.layout().colors.card_title">{{ cat.title }}</h3>
-                  <span [style.color]="home.layout().colors.card_link">Découvrir →</span>
+                  <h3 [style.color]="section.card_title">{{ cat.title }}</h3>
+                  <span [style.color]="section.card_link">Découvrir →</span>
                 </a>
               }
             }
@@ -114,11 +101,11 @@
       } @else if (section.type === 'collections') {
         <section class="home-collections" id="collections" appReveal>
           <div class="section-rule">
-            <span class="rule" [style.background]="home.layout().colors.accent"></span>
-            <h2 [style.color]="home.layout().colors.section_title">Nos collections</h2>
-            <span class="rule" [style.background]="home.layout().colors.accent"></span>
+            <span class="rule" [style.background]="section.accent"></span>
+            <h2 [style.color]="section.title_color">Nos collections</h2>
+            <span class="rule" [style.background]="section.accent"></span>
           </div>
-          <p class="section-lead" [style.color]="home.layout().colors.section_text">Des univers de couleurs pour habiller votre table et votre intérieur.</p>
+          <p class="section-lead" [style.color]="section.text_color">Des univers de couleurs pour habiller votre table et votre intérieur.</p>
           <div class="collections-row">
             @for (col of visibleCollections(); track $index) {
               @if (isExternal(col.link)) {
@@ -150,10 +137,10 @@
         <section class="home-features" appReveal>
           @for (f of features; track f.title) {
             <div class="feature-item">
-              <div class="feature-icon" [attr.data-icon]="f.icon" aria-hidden="true"></div>
+              <div class="feature-icon" [attr.data-icon]="f.icon" [style.border-color]="section.accent" aria-hidden="true"></div>
               <div>
-                <strong>{{ f.title }}</strong>
-                <span>{{ f.desc }}</span>
+                <strong [style.color]="section.title_color">{{ f.title }}</strong>
+                <span [style.color]="section.text_color">{{ f.desc }}</span>
               </div>
             </div>
           }
@@ -166,9 +153,9 @@
             }
           </div>
           <div class="story-copy">
-            <h2 [style.color]="home.layout().colors.story_title">{{ home.layout().story_title }}</h2>
-            <p [style.color]="home.layout().colors.story_text">{{ home.layout().story_body }}</p>
-            <span class="story-heart" aria-hidden="true" [style.color]="home.layout().colors.accent">♡</span>
+            <h2 [style.color]="section.title_color">{{ home.layout().story_title }}</h2>
+            <p [style.color]="section.text_color">{{ home.layout().story_body }}</p>
+            <span class="story-heart" aria-hidden="true" [style.color]="section.accent">♡</span>
           </div>
           <div class="story-media right" [class.is-placeholder]="!home.layout().story_right_image">
             @if (home.layout().story_right_image) {
@@ -182,15 +169,15 @@
             <div class="custom-media" [style.background-image]="'url(' + section.image + ')'"></div>
           }
           <div class="custom-copy">
-            <h2 [style.color]="home.layout().colors.section_title">{{ section.title || section.label }}</h2>
+            <h2 [style.color]="section.title_color">{{ section.title || section.label }}</h2>
             @if (section.body) {
-              <p [style.color]="home.layout().colors.section_text">{{ section.body }}</p>
+              <p [style.color]="section.text_color">{{ section.body }}</p>
             }
             @if (section.link) {
               @if (isExternal(section.link)) {
-                <a class="custom-link" [href]="section.link" target="_blank" rel="noopener" [style.color]="home.layout().colors.accent">Découvrir →</a>
+                <a class="custom-link" [href]="section.link" target="_blank" rel="noopener" [style.color]="section.link_color">Découvrir →</a>
               } @else {
-                <a class="custom-link" [routerLink]="section.link" [style.color]="home.layout().colors.accent">Découvrir →</a>
+                <a class="custom-link" [routerLink]="section.link" [style.color]="section.link_color">Découvrir →</a>
               }
             }
           </div>

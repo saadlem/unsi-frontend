@@ -27,25 +27,12 @@
             <strong>Aperçu live</strong>
             <span>non enregistré inclus</span>
           </div>
-          <div
-            class="preview-frame"
-            [style.--c-hero-title]="form.colors.hero_title"
-            [style.--c-hero-text]="form.colors.hero_text"
-            [style.--c-hero-cta-bg]="form.colors.hero_cta_bg"
-            [style.--c-hero-cta-text]="form.colors.hero_cta_text"
-            [style.--c-section-title]="form.colors.section_title"
-            [style.--c-section-text]="form.colors.section_text"
-            [style.--c-card-title]="form.colors.card_title"
-            [style.--c-card-link]="form.colors.card_link"
-            [style.--c-story-title]="form.colors.story_title"
-            [style.--c-story-text]="form.colors.story_text"
-            [style.--c-accent]="form.colors.accent"
-          >
+          <div class="preview-frame">
             @for (section of visibleSections(); track section.id) {
               @if (section.comingSoon) {
-                <div class="pv-soon">
-                  <strong>{{ section.label || section.title || 'Section' }}</strong>
-                  <span>Coming soon</span>
+                <div class="pv-soon" [style.border-color]="section.accent">
+                  <strong [style.color]="section.title_color">{{ section.label || section.title || 'Section' }}</strong>
+                  <span [style.color]="section.accent">Coming soon</span>
                 </div>
               } @else if (section.type === 'hero') {
                 @if (activeSlide(); as slide) {
@@ -55,13 +42,9 @@
                     [style.background-image]="slide.image ? 'url(' + slide.image + ')' : null"
                   >
                     <div class="pv-hero-copy">
-                      <h2 [style.color]="form.colors.hero_title">{{ slide.title || 'Titre hero' }}</h2>
-                      <p [style.color]="form.colors.hero_text">{{ slide.subtitle || 'Sous-titre…' }}</p>
-                      <span
-                        class="pv-cta"
-                        [style.background]="form.colors.hero_cta_bg"
-                        [style.color]="form.colors.hero_cta_text"
-                      >{{ slide.cta_label || 'CTA' }} →</span>
+                      <h2 [style.color]="slide.title_color">{{ slide.title || 'Titre hero' }}</h2>
+                      <p [style.color]="slide.text_color">{{ slide.subtitle || 'Sous-titre…' }}</p>
+                      <span class="pv-cta" [style.background]="slide.cta_bg" [style.color]="slide.cta_text">{{ slide.cta_label || 'CTA' }} →</span>
                     </div>
                   </div>
                 }
@@ -70,14 +53,14 @@
                   @for (cat of form.categories.slice(0, 5); track $index) {
                     <div class="pv-cat">
                       <div class="pv-thumb" [class.is-placeholder]="!cat.image" [style.background-image]="cat.image ? 'url(' + cat.image + ')' : null"></div>
-                      <strong [style.color]="form.colors.card_title">{{ cat.title || 'Catégorie' }}</strong>
-                      <span [style.color]="form.colors.card_link">Découvrir →</span>
+                      <strong [style.color]="section.card_title">{{ cat.title || 'Catégorie' }}</strong>
+                      <span [style.color]="section.card_link">Découvrir →</span>
                     </div>
                   }
                 </div>
               } @else if (section.type === 'collections') {
                 <div class="pv-block">
-                  <h3 [style.color]="form.colors.section_title">Nos collections</h3>
+                  <h3 [style.color]="section.title_color">Nos collections</h3>
                   <div class="pv-cols">
                     @for (col of form.collections.slice(0, 4); track $index) {
                       <div class="pv-col" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
@@ -90,8 +73,8 @@
                 <div class="pv-features">
                   @for (f of features; track f.title) {
                     <div>
-                      <strong>{{ f.title }}</strong>
-                      <span>{{ f.desc }}</span>
+                      <strong [style.color]="section.title_color">{{ f.title }}</strong>
+                      <span [style.color]="section.text_color">{{ f.desc }}</span>
                     </div>
                   }
                 </div>
@@ -99,8 +82,8 @@
                 <div class="pv-story">
                   <div class="pv-story-img" [class.is-placeholder]="!form.story_left_image" [style.background-image]="form.story_left_image ? 'url(' + form.story_left_image + ')' : null"></div>
                   <div class="pv-story-copy">
-                    <h3 [style.color]="form.colors.story_title">{{ form.story_title }}</h3>
-                    <p [style.color]="form.colors.story_text">{{ form.story_body }}</p>
+                    <h3 [style.color]="section.title_color">{{ form.story_title }}</h3>
+                    <p [style.color]="section.text_color">{{ form.story_body }}</p>
                   </div>
                   <div class="pv-story-img" [class.is-placeholder]="!form.story_right_image" [style.background-image]="form.story_right_image ? 'url(' + form.story_right_image + ')' : null"></div>
                 </div>
@@ -109,8 +92,8 @@
                   @if (section.image) {
                     <div class="pv-custom-img" [style.background-image]="'url(' + section.image + ')'"></div>
                   }
-                  <h3 [style.color]="form.colors.section_title">{{ section.title || section.label }}</h3>
-                  <p [style.color]="form.colors.section_text">{{ section.body }}</p>
+                  <h3 [style.color]="section.title_color">{{ section.title || section.label }}</h3>
+                  <p [style.color]="section.text_color">{{ section.body }}</p>
                 </div>
               }
             } @empty {
@@ -158,25 +141,20 @@
                   </div>
                 </div>
               }
+              <div class="color-grid nested">
+                <p class="color-caption">Couleurs de cette section</p>
+                @for (field of sectionColorFields; track field.key) {
+                  <label class="color-field">
+                    <span>{{ field.label }}</span>
+                    <div class="color-row">
+                      <input type="color" [(ngModel)]="section[field.key]" [name]="'secColor_' + i + '_' + field.key" />
+                      <input type="text" [(ngModel)]="section[field.key]" [name]="'secColorHex_' + i + '_' + field.key" class="mono" />
+                    </div>
+                  </label>
+                }
+              </div>
             </div>
           }
-        </section>
-
-        <section class="block">
-          <div class="block-head">
-            <h2>Couleurs des textes</h2>
-          </div>
-          <div class="color-grid">
-            @for (field of colorFields; track field.key) {
-              <label class="color-field">
-                <span>{{ field.label }}</span>
-                <div class="color-row">
-                  <input type="color" [(ngModel)]="form.colors[field.key]" [name]="'color_' + field.key" />
-                  <input type="text" [(ngModel)]="form.colors[field.key]" [name]="'colorHex_' + field.key" class="mono" />
-                </div>
-              </label>
-            }
-          </div>
         </section>
 
         <section class="block">
@@ -203,6 +181,18 @@
                   <img [src]="slide.image" alt="" class="thumb" />
                 } @else {
                   <div class="thumb placeholder">Placeholder</div>
+                }
+              </div>
+              <div class="color-grid nested">
+                <p class="color-caption">Couleurs de ce slide</p>
+                @for (field of slideColorFields; track field.key) {
+                  <label class="color-field">
+                    <span>{{ field.label }}</span>
+                    <div class="color-row">
+                      <input type="color" [(ngModel)]="slide[field.key]" [name]="'slideColor_' + i + '_' + field.key" (ngModelChange)="previewSlide = i" />
+                      <input type="text" [(ngModel)]="slide[field.key]" [name]="'slideColorHex_' + i + '_' + field.key" class="mono" (ngModelChange)="previewSlide = i" />
+                    </div>
+                  </label>
                 }
               </div>
             </div>

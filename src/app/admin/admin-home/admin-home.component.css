@@ -398,8 +398,17 @@
   gap: 12px;
 }
 
-.grid-2.nested {
-  margin-top: 8px;
+.grid-2.nested,
+.color-grid.nested {
+  margin-top: 10px;
+}
+
+.color-caption {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #B83258;
 }
 
 .grid-2 label,

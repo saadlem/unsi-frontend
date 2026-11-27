@@ -4,7 +4,23 @@ import { Observable, catchError, of, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
 
-export interface HomeSlide {
+export interface SlideColors {
+  title_color: string;
+  text_color: string;
+  cta_bg: string;
+  cta_text: string;
+}
+
+export interface SectionColors {
+  title_color: string;
+  text_color: string;
+  link_color: string;
+  accent: string;
+  card_title: string;
+  card_link: string;
+}
+
+export interface HomeSlide extends SlideColors {
   image: string;
   title: string;
   subtitle: string;
@@ -34,7 +50,7 @@ export interface HomeColors {
 
 export type HomeSectionType = 'hero' | 'categories' | 'collections' | 'features' | 'story' | 'custom';
 
-export interface HomeSection {
+export interface HomeSection extends SectionColors {
   id: string;
   type: HomeSectionType;
   label: string;
@@ -58,6 +74,22 @@ export interface HomeLayout {
   sections: HomeSection[];
 }
 
+export const DEFAULT_SLIDE_COLORS: SlideColors = {
+  title_color: '#FFFFFF',
+  text_color: '#FFFFFF',
+  cta_bg: '#FFF7FB',
+  cta_text: '#B83258'
+};
+
+export const DEFAULT_SECTION_COLORS: SectionColors = {
+  title_color: '#4A2A35',
+  text_color: '#7A4A58',
+  link_color: '#B83258',
+  accent: '#B83258',
+  card_title: '#4A2A35',
+  card_link: '#B83258'
+};
+
 export const DEFAULT_HOME_COLORS: HomeColors = {
   hero_title: '#FFFFFF',
   hero_text: '#FFFFFF',
@@ -73,11 +105,19 @@ export const DEFAULT_HOME_COLORS: HomeColors = {
 };
 
 export const DEFAULT_HOME_SECTIONS: HomeSection[] = [
-  { id: 'hero', type: 'hero', label: 'Hero', enabled: true, comingSoon: false },
-  { id: 'categories', type: 'categories', label: 'Catégories', enabled: true, comingSoon: false },
-  { id: 'collections', type: 'collections', label: 'Collections', enabled: true, comingSoon: false },
-  { id: 'features', type: 'features', label: 'Avantages', enabled: true, comingSoon: false },
-  { id: 'story', type: 'story', label: 'Univers', enabled: true, comingSoon: false }
+  { id: 'hero', type: 'hero', label: 'Hero', enabled: true, comingSoon: false, ...DEFAULT_SECTION_COLORS },
+  { id: 'categories', type: 'categories', label: 'Catégories', enabled: true, comingSoon: false, ...DEFAULT_SECTION_COLORS },
+  { id: 'collections', type: 'collections', label: 'Collections', enabled: true, comingSoon: false, ...DEFAULT_SECTION_COLORS },
+  { id: 'features', type: 'features', label: 'Avantages', enabled: true, comingSoon: false, ...DEFAULT_SECTION_COLORS },
+  {
+    id: 'story',
+    type: 'story',
+    label: 'Univers',
+    enabled: true,
+    comingSoon: false,
+    ...DEFAULT_SECTION_COLORS,
+    title_color: '#B83258'
+  }
 ];
 
 export const DEFAULT_HOME_LAYOUT: HomeLayout = {
@@ -87,7 +127,8 @@ export const DEFAULT_HOME_LAYOUT: HomeLayout = {
       title: "L'art de recevoir commence ici",
       subtitle: 'Des pièces uniques pour une table élégante et une maison qui vous ressemble.',
       cta_label: 'Découvrir la collection',
-      cta_link: '/products'
+      cta_link: '/products',
+      ...DEFAULT_SLIDE_COLORS
     }
   ],
   categories: [
@@ -157,15 +198,35 @@ export class HomeLayoutService {
             title: String(s?.title || ''),
             body: String(s?.body || ''),
             image: String(s?.image || ''),
-            link: String(s?.link || '')
+            link: String(s?.link || ''),
+            ...DEFAULT_SECTION_COLORS,
+            title_color: s?.title_color || DEFAULT_SECTION_COLORS.title_color,
+            text_color: s?.text_color || DEFAULT_SECTION_COLORS.text_color,
+            link_color: s?.link_color || DEFAULT_SECTION_COLORS.link_color,
+            accent: s?.accent || DEFAULT_SECTION_COLORS.accent,
+            card_title: s?.card_title || DEFAULT_SECTION_COLORS.card_title,
+            card_link: s?.card_link || DEFAULT_SECTION_COLORS.card_link
           }))
         : DEFAULT_HOME_SECTIONS.map((s) => ({ ...s }));
 
+    const hero_slides =
+      Array.isArray(data?.hero_slides) && data!.hero_slides!.length
+        ? data!.hero_slides!.map((s) => ({
+            image: String(s?.image || ''),
+            title: String(s?.title || ''),
+            subtitle: String(s?.subtitle || ''),
+            cta_label: String(s?.cta_label || ''),
+            cta_link: String(s?.cta_link || '/products'),
+            ...DEFAULT_SLIDE_COLORS,
+            title_color: s?.title_color || DEFAULT_SLIDE_COLORS.title_color,
+            text_color: s?.text_color || DEFAULT_SLIDE_COLORS.text_color,
+            cta_bg: s?.cta_bg || DEFAULT_SLIDE_COLORS.cta_bg,
+            cta_text: s?.cta_text || DEFAULT_SLIDE_COLORS.cta_text
+          }))
+        : DEFAULT_HOME_LAYOUT.hero_slides.map((s) => ({ ...s }));
+
     return {
-      hero_slides:
-        Array.isArray(data?.hero_slides) && data!.hero_slides!.length
-          ? data!.hero_slides!
-          : DEFAULT_HOME_LAYOUT.hero_slides,
+      hero_slides,
       categories:
         Array.isArray(data?.categories) && data!.categories!.length
           ? data!.categories!

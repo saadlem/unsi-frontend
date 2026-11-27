@@ -2,11 +2,14 @@ import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   DEFAULT_HOME_LAYOUT,
-  HomeColors,
+  DEFAULT_SECTION_COLORS,
+  DEFAULT_SLIDE_COLORS,
   HomeLayout,
   HomeLayoutService,
   HomeLinkCard,
   HomeSection,
+  SectionColors,
+  SlideColors,
   HomeSlide
 } from '../../services/home-layout.service';
 import { ApiService } from '../../services/api.service';
@@ -29,18 +32,20 @@ export class AdminHomeComponent implements OnInit {
   error = '';
   previewSlide = 0;
 
-  colorFields: { key: keyof HomeColors; label: string }[] = [
-    { key: 'hero_title', label: 'Hero — titre' },
-    { key: 'hero_text', label: 'Hero — texte' },
-    { key: 'hero_cta_bg', label: 'Hero — fond bouton' },
-    { key: 'hero_cta_text', label: 'Hero — texte bouton' },
-    { key: 'section_title', label: 'Sections — titres' },
-    { key: 'section_text', label: 'Sections — textes' },
-    { key: 'card_title', label: 'Cartes — titres' },
-    { key: 'card_link', label: 'Cartes — liens' },
-    { key: 'story_title', label: 'Univers — titre' },
-    { key: 'story_text', label: 'Univers — texte' },
-    { key: 'accent', label: 'Accent' }
+  slideColorFields: { key: keyof SlideColors; label: string }[] = [
+    { key: 'title_color', label: 'Titre' },
+    { key: 'text_color', label: 'Texte' },
+    { key: 'cta_bg', label: 'Fond CTA' },
+    { key: 'cta_text', label: 'Texte CTA' }
+  ];
+
+  sectionColorFields: { key: keyof SectionColors; label: string }[] = [
+    { key: 'title_color', label: 'Titre' },
+    { key: 'text_color', label: 'Texte' },
+    { key: 'link_color', label: 'Lien' },
+    { key: 'accent', label: 'Accent' },
+    { key: 'card_title', label: 'Titre carte' },
+    { key: 'card_link', label: 'Lien carte' }
   ];
 
   features = [
@@ -83,7 +88,14 @@ export class AdminHomeComponent implements OnInit {
   addSlide(): void {
     this.form.hero_slides = [
       ...this.form.hero_slides,
-      { image: '', title: '', subtitle: '', cta_label: 'Découvrir', cta_link: '/products' }
+      {
+        image: '',
+        title: '',
+        subtitle: '',
+        cta_label: 'Découvrir',
+        cta_link: '/products',
+        ...DEFAULT_SLIDE_COLORS
+      }
     ];
   }
 
@@ -122,7 +134,8 @@ export class AdminHomeComponent implements OnInit {
         title: 'Nouvelle section',
         body: 'Texte de la section…',
         image: '',
-        link: ''
+        link: '',
+        ...DEFAULT_SECTION_COLORS
       }
     ];
   }
