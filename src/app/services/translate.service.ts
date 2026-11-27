@@ -183,7 +183,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'footer.custom': 'Sur mesure',
     'footer.b2b': 'B2B / Professionnels',
     'footer.rights': 'Tous droits réservés.',
-    'footer.codBadge': 'Paiement à la livraison',
+    'footer.codBadge': 'Stylé sur mesure par SHAF IT',
 
     'newsletter.title': 'Newsletter',
     'newsletter.desc': 'Recevez nos nouveautés et inspirations pour un quotidien plus chaleureux.',
@@ -517,7 +517,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'footer.custom': 'Custom',
     'footer.b2b': 'B2B / Professionals',
     'footer.rights': 'All rights reserved.',
-    'footer.codBadge': 'Cash on delivery',
+    'footer.codBadge': 'Stylé sur mesure par SHAF IT',
 
     'newsletter.title': 'Newsletter',
     'newsletter.desc': 'Get our latest pieces and warm everyday inspiration.',
@@ -883,7 +883,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'blog.categories': 'التصنيفات',
     'blog.seeAll': 'عرض الكل',
     'blog.articles': 'مقالات',
-    'footer.codBadge': 'الدفع عند الاستلام',
+    'footer.codBadge': 'Stylé sur mesure par SHAF IT',
 
     'newsletter.title': 'النشرة',
     'newsletter.desc': 'تصلكم إبداعاتنا وإلهامات ليوم أكثر دفئاً.',
@@ -1214,7 +1214,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'blog.categories': 'Categorías',
     'blog.seeAll': 'Ver todo',
     'blog.articles': 'artículos',
-    'footer.codBadge': 'Pago contra reembolso',
+    'footer.codBadge': 'Stylé sur mesure par SHAF IT',
 
     'newsletter.title': 'Newsletter',
     'newsletter.desc': 'Recibe nuestras novedades e inspiración para un día a día más cálido.',
