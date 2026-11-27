@@ -12,7 +12,7 @@ import { HttpClient } from '@angular/common/http';
 export class AdminBannerComponent implements OnInit {
   private http = inject(HttpClient);
 
-  banner: any = { enabled: 1, message: '', link: '', text_color: '#FFFFFF', background: '#A00812' };
+  banner: any = { enabled: 1, message: '', tagline: '', link: '', text_color: '#FFFFFF', background: '#8E3E43' };
   saving = false;
   saved = false;
 

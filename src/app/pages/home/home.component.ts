@@ -1,9 +1,9 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HeroComponent } from '../../components/hero/hero.component';
-import { ProductListComponent } from '../../components/product-list/product-list.component';
-import { TestimonialsComponent } from '../../components/testimonials/testimonials.component';
+import { RouterLink } from '@angular/router';
 import { ApiService } from '../../services/api.service';
+import { HomeLayoutService } from '../../services/home-layout.service';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 interface SiteStatus {
   mode: string;
@@ -15,94 +15,36 @@ interface SiteStatus {
 
 const MODE_CONFIG: Record<string, { title: string; subtitle: string; icon: string; color: string; bg: string }> = {
   maintenance: { title: 'Site en maintenance', subtitle: 'Nous revenons très bientôt', icon: '🔧', color: '#F57F17', bg: '#FFF8E1' },
-  coming_soon: { title: 'Bientôt disponible', subtitle: 'Quelque chose d\'incroyable arrive', icon: '🚀', color: '#1565C0', bg: '#E3F2FD' },
-  vacation: { title: 'En vacances', subtitle: 'Nous serons de retour bientôt', icon: '🏖️', color: '#C4A265', bg: '#F5EFE0' },
+  coming_soon: { title: 'Bientôt disponible', subtitle: 'Quelque chose d\'incroyable arrive', icon: '🚀', color: '#8E3E43', bg: '#F5EFE0' },
+  vacation: { title: 'En vacances', subtitle: 'Nous serons de retour bientôt', icon: '🏖️', color: '#8E3E43', bg: '#F5EFE0' }
 };
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, HeroComponent, ProductListComponent, TestimonialsComponent],
-  template: `
-    @if (status()) {
-      <div class="status-overlay" [style.background]="getStatusBg()">
-        <div class="status-content">
-          <div class="status-icon">{{ status()!.icon }}</div>
-          <h1 class="status-title" [style.color]="status()!.color">{{ status()!.title }}</h1>
-          <p class="status-message">{{ status()!.message }}</p>
-          <div class="status-brand">UNSI</div>
-          <div class="status-social">Suivez-nous : <a href="https://instagram.com/unsi.home" [style.color]="status()!.color">&#64;unsi.home</a></div>
-        </div>
-      </div>
-    }
-    <app-hero />
-    <section id="creations">
-      <app-product-list />
-    </section>
-    <section id="avis">
-      <app-testimonials />
-    </section>
-`,
-  styles: [`
-    .status-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: fadeIn 0.5s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    .status-content {
-      text-align: center;
-      padding: 40px;
-      max-width: 500px;
-    }
-    .status-icon {
-      font-size: 72px;
-      margin-bottom: 24px;
-      animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-    .status-title {
-      font-size: 36px;
-      font-weight: 800;
-      margin: 0 0 12px;
-    }
-    .status-message {
-      font-size: 18px;
-      color: #5E5A54;
-      line-height: 1.6;
-      margin: 0 0 32px;
-    }
-    .status-brand {
-      font-size: 22px;
-      font-weight: 700;
-      color: #0D47A1;
-      letter-spacing: 2px;
-      margin-bottom: 16px;
-    }
-    .status-social {
-      font-size: 13px;
-      color: #9C978F;
-    }
-    .status-social a { text-decoration: none; }
-  `]
+  imports: [CommonModule, RouterLink, RevealDirective],
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit {
+  private api = inject(ApiService);
+  home = inject(HomeLayoutService);
+
   status = signal<SiteStatus | null>(null);
-  private bg = signal<string>('#FAF6F0');
+  private bg = signal('#F9F6F3');
+  slideIndex = signal(0);
+  collectionIndex = signal(0);
 
-  constructor(private api: ApiService) {}
+  features = [
+    { title: 'Livraison rapide', desc: 'Partout au Maroc', icon: 'truck' },
+    { title: 'Paiement sécurisé', desc: 'En ligne ou à la livraison', icon: 'shield' },
+    { title: 'Produits sélectionnés', desc: 'Avec soin', icon: 'leaf' },
+    { title: 'Service client', desc: 'À votre écoute', icon: 'heart' }
+  ];
 
-  ngOnInit() {
+  ngOnInit(): void {
+    this.home.load().subscribe();
+
     if (typeof window !== 'undefined') {
       const w = window as any;
       if (w.__SITE_STATUS) {
@@ -132,5 +74,52 @@ export class HomeComponent implements OnInit {
 
   getStatusBg(): string {
     return this.bg();
+  }
+
+  slides() {
+    return this.home.layout().hero_slides;
+  }
+
+  activeSlide() {
+    const list = this.slides();
+    if (!list.length) return null;
+    return list[this.slideIndex() % list.length];
+  }
+
+  prevSlide(): void {
+    const n = this.slides().length;
+    if (!n) return;
+    this.slideIndex.set((this.slideIndex() - 1 + n) % n);
+  }
+
+  nextSlide(): void {
+    const n = this.slides().length;
+    if (!n) return;
+    this.slideIndex.set((this.slideIndex() + 1) % n);
+  }
+
+  goSlide(i: number): void {
+    this.slideIndex.set(i);
+  }
+
+  collections() {
+    return this.home.layout().collections;
+  }
+
+  visibleCollections() {
+    const all = this.collections();
+    if (all.length <= 4) return all;
+    const start = this.collectionIndex() % all.length;
+    return Array.from({ length: 4 }, (_, i) => all[(start + i) % all.length]);
+  }
+
+  nextCollections(): void {
+    const n = this.collections().length;
+    if (!n) return;
+    this.collectionIndex.set((this.collectionIndex() + 1) % n);
+  }
+
+  isExternal(link: string): boolean {
+    return /^https?:\/\//i.test(link || '');
   }
 }

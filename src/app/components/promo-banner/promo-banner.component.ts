@@ -14,9 +14,10 @@ export class PromoBannerComponent implements OnInit {
   banner: any = {
     enabled: false,
     message: '',
+    tagline: '',
     link: '',
-    text_color: '#FFF7FB',
-    background: '#B83258'
+    text_color: '#FFFFFF',
+    background: '#8E3E43'
   };
   visible = true;
 

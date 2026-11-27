@@ -14,6 +14,7 @@ import { AdminB2bComponent } from './admin/admin-b2b/admin-b2b.component';
 import { AdminPagesComponent } from './admin/admin-pages/admin-pages.component';
 import { AdminHistoireComponent } from './admin/admin-histoire/admin-histoire.component';
 import { AdminStatsComponent } from './admin/admin-stats/admin-stats.component';
+import { AdminHomeComponent } from './admin/admin-home/admin-home.component';
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 import { siteStatusGuard } from './guards/site-status.guard';
@@ -49,6 +50,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: AdminDashboardComponent },
       { path: 'stats', component: AdminStatsComponent },
+      { path: 'home', component: AdminHomeComponent },
       { path: 'products', component: AdminProductsComponent },
       { path: 'categories', component: AdminCategoriesComponent },
       { path: 'blog', component: AdminBlogComponent },
