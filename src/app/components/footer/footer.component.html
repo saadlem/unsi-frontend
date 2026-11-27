@@ -45,12 +45,12 @@
               <a
                 class="ig-tile"
                 role="listitem"
-                [href]="instagramUrl()"
+                [href]="tile.permalink || instagramUrl()"
                 target="_blank"
                 rel="noopener noreferrer"
                 [attr.data-tone]="$index % 7"
-                [style.background-image]="tile ? 'url(' + tile + ')' : null"
-                [class.has-image]="!!tile"
+                [style.background-image]="tile.image ? 'url(' + tile.image + ')' : null"
+                [class.has-image]="!!tile.image"
                 [attr.aria-label]="(instagram().subtitle || '@unsi.home') + ' — ' + ($index + 1)"
               >
                 <span class="ig-tile-shine" aria-hidden="true"></span>
