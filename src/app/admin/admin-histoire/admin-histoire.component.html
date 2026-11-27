@@ -1,0 +1,95 @@
+<div class="admin-histoire">
+  <div class="page-header">
+    <div>
+      <h1>Notre Histoire</h1>
+      <p class="subtitle">Modifiez le texte et l’image de la page Notre Histoire</p>
+    </div>
+    <a class="btn-link" href="/notre-histoire" target="_blank" rel="noopener">Voir la page</a>
+  </div>
+
+  @if (loading) {
+    <p class="muted">Chargement…</p>
+  } @else {
+    <div class="form-card">
+      <div class="form-group">
+        <label>Titre</label>
+        <input type="text" [(ngModel)]="form.title" name="title" />
+      </div>
+
+      <div class="form-group">
+        <label>Chapô / accroche</label>
+        <textarea [(ngModel)]="form.lead" name="lead" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Image (optionnelle)</label>
+        <div class="image-row">
+          @if (form.image) {
+            <img [src]="form.image" alt="Aperçu" class="preview" />
+            <button type="button" class="btn-ghost" (click)="form.image = ''">Retirer</button>
+          }
+          <label class="upload-btn" [class.busy]="uploading">
+            {{ uploading ? 'Upload…' : 'Uploader une image' }}
+            <input type="file" accept="image/*" hidden (change)="onFileSelected($event)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="sections-head">
+        <h2>Chapitres</h2>
+        <button type="button" class="btn-ghost" (click)="addSection()">+ Ajouter</button>
+      </div>
+
+      @for (section of form.sections; track $index) {
+        <div class="section-card">
+          <div class="section-top">
+            <span class="section-num">{{ $index + 1 }}</span>
+            <button
+              type="button"
+              class="btn-ghost danger"
+              (click)="removeSection($index)"
+              [disabled]="form.sections.length <= 1"
+            >Supprimer</button>
+          </div>
+          <div class="form-group">
+            <label>Titre du chapitre</label>
+            <input type="text" [(ngModel)]="section.title" [name]="'st' + $index" />
+          </div>
+          <div class="form-group">
+            <label>Texte</label>
+            <textarea [(ngModel)]="section.body" [name]="'sb' + $index" rows="4"></textarea>
+          </div>
+        </div>
+      }
+
+      <div class="form-group">
+        <label>Phrase de clôture</label>
+        <textarea [(ngModel)]="form.closing" name="closing" rows="3"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Libellé du bouton</label>
+          <input type="text" [(ngModel)]="form.cta_label" name="cta_label" />
+        </div>
+        <div class="form-group">
+          <label>Lien du bouton</label>
+          <input type="text" [(ngModel)]="form.cta_link" name="cta_link" placeholder="/products" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-save" (click)="save()" [disabled]="saving">
+          {{ saving ? 'Enregistrement…' : 'Enregistrer' }}
+        </button>
+      </div>
+
+      @if (saved) {
+        <div class="save-success">Enregistré avec succès</div>
+      }
+      @if (error) {
+        <div class="save-error">{{ error }}</div>
+      }
+    </div>
+  }
+</div>

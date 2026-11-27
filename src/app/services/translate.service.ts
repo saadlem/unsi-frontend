@@ -256,6 +256,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'histoire.s4Title': 'Une invitation',
     'histoire.s4': 'Nous ne cherchons pas à créer des maisons parfaites. Nous voulons donner envie de créer des maisons dans lesquelles on se sent bien — où les couleurs se mélangent, où les objets ont du caractère, et où les petits moments trouvent naturellement leur place.',
     'histoire.closing': 'UNSI, c’est une invitation à mettre un peu plus de beauté, de chaleur et de joie dans la vie de tous les jours.',
+    'histoire.cta': 'Découvrir nos produits',
 
     // Livraison
     'livraison.title': 'Politique de Livraison',
@@ -581,6 +582,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'histoire.s4Title': 'An invitation',
     'histoire.s4': 'We aren’t trying to create perfect homes. We want to inspire homes where you feel good — where colors mix, objects have character, and small moments find their natural place.',
     'histoire.closing': 'UNSI is an invitation to bring a little more beauty, warmth, and joy into everyday life.',
+    'histoire.cta': 'Discover our products',
 
     // Livraison
     'livraison.title': 'Shipping Policy',
@@ -906,6 +908,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'histoire.s4Title': 'دعوة',
     'histoire.s4': 'نحن لا نسعى لخلق منازل مثالية. نريد أن نلهم منازل نشعر فيها بالراحة — حيث تمتزج الألوان، وللأشياء طابعها، وتجد اللحظات الصغيرة مكانها الطبيعي.',
     'histoire.closing': 'أونسي هي دعوة لوضع المزيد من الجمال والدفء والفرح في حياة كل يوم.',
+    'histoire.cta': 'اكتشف منتجاتنا',
 
     // Livraison
     'livraison.title': 'سياسة التوصيل',
@@ -1231,6 +1234,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'histoire.s4Title': 'Una invitación',
     'histoire.s4': 'No buscamos crear casas perfectas. Queremos inspirar casas en las que uno se sienta bien — donde los colores se mezclan, los objetos tienen carácter y los pequeños momentos encuentran su lugar natural.',
     'histoire.closing': 'UNSI es una invitación a poner un poco más de belleza, calor y alegría en la vida de todos los días.',
+    'histoire.cta': 'Descubrir nuestros productos',
 
     // Livraison
     'livraison.title': 'Política de Envío',

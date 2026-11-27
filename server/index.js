@@ -521,6 +521,47 @@ app.get('/api/instagram-posts', (_req, res) =>
   res.json(instagramPosts.filter((p) => p.active !== 0))
 );
 
+let histoireContent = {
+  title: 'Notre Histoire',
+  lead: 'La vie est faite de petits moments. Rendons-les beaux.',
+  sections: [
+    {
+      title: 'Les petits moments',
+      body: 'Il y a ces matins où l’on prend enfin le temps de savourer son petit-déjeuner. Ces déjeuners qui s’éternisent autour d’une table, les discussions qui n’en finissent pas, les dîners improvisés, les fleurs qu’on achète sans raison particulière et les petits objets qui nous font sourire chaque fois qu’on les regarde.'
+    },
+    {
+      title: 'Ce qu’on garde',
+      body: 'Ce sont des moments simples. Rien d’extraordinaire, en apparence. Et pourtant, ce sont souvent eux que l’on garde en mémoire.'
+    },
+    {
+      title: 'Célébrer le quotidien',
+      body: 'Chez UNSI, nous croyons que le quotidien mérite lui aussi d’être célébré. Que les belles assiettes ne sont pas réservées aux grandes occasions, que les couleurs ont le pouvoir de changer une ambiance et qu’un objet choisi avec amour peut rendre un espace plus vivant, plus chaleureux, plus personnel.'
+    },
+    {
+      title: 'Une invitation',
+      body: 'Nous ne cherchons pas à créer des maisons parfaites. Nous voulons donner envie de créer des maisons dans lesquelles on se sent bien — où les couleurs se mélangent, où les objets ont du caractère, et où les petits moments trouvent naturellement leur place.'
+    }
+  ],
+  closing:
+    'UNSI, c’est une invitation à mettre un peu plus de beauté, de chaleur et de joie dans la vie de tous les jours.',
+  image: '',
+  cta_label: 'Découvrir nos produits',
+  cta_link: '/products'
+};
+
+app.get('/api/histoire', (_req, res) => res.json(histoireContent));
+app.put('/api/admin/histoire', (req, res) => {
+  if (!req.user || req.user.role !== 'admin') {
+    return res.status(401).json({ error: 'Non autorisé' });
+  }
+  histoireContent = {
+    ...histoireContent,
+    ...req.body,
+    sections: Array.isArray(req.body?.sections) ? req.body.sections : histoireContent.sections
+  };
+  res.json(histoireContent);
+});
+
 app.post('/api/newsletter', (req, res) => {
   const email = String(req.body?.email || '')
     .trim()

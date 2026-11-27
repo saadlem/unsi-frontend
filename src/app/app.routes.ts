@@ -12,6 +12,7 @@ import { AdminBlogComponent } from './admin/admin-blog/admin-blog.component';
 import { AdminSurMesureComponent } from './admin/admin-sur-mesure/admin-sur-mesure.component';
 import { AdminB2bComponent } from './admin/admin-b2b/admin-b2b.component';
 import { AdminPagesComponent } from './admin/admin-pages/admin-pages.component';
+import { AdminHistoireComponent } from './admin/admin-histoire/admin-histoire.component';
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 import { siteStatusGuard } from './guards/site-status.guard';
@@ -55,6 +56,7 @@ export const routes: Routes = [
       { path: 'site-status', component: AdminSiteStatusComponent },
       { path: 'banner', component: AdminBannerComponent },
       { path: 'pages', component: AdminPagesComponent },
+      { path: 'histoire', component: AdminHistoireComponent },
       { path: 'sur-mesure', component: AdminSurMesureComponent },
       { path: 'b2b', component: AdminB2bComponent },
     ]
