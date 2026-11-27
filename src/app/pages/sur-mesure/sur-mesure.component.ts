@@ -228,6 +228,7 @@ export class SurMesureComponent implements OnInit, AfterViewInit, OnDestroy {
       price: shape.price,
       image: preview,
       category: 'Sur mesure',
+      kind: 'unique',
       rating: 5,
       stock: 1,
       inStock: true
