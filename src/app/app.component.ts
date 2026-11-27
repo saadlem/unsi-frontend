@@ -7,6 +7,7 @@ import { PromoBannerComponent } from './components/promo-banner/promo-banner.com
 import { filter, map } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ApiService } from './services/api.service';
+import { BackgroundMusicService } from './services/background-music.service';
 
 declare global {
   interface Window {
@@ -26,6 +27,7 @@ export class AppComponent implements OnInit {
   private router = inject(Router);
   private viewport = inject(ViewportScroller);
   private api = inject(ApiService);
+  readonly music = inject(BackgroundMusicService);
 
   hideLayout = toSignal(
     this.router.events.pipe(
@@ -37,7 +39,9 @@ export class AppComponent implements OnInit {
 
   constructor() {
     effect(() => {
-      if (this.hideLayout()) return;
+      const hidden = this.hideLayout();
+      this.music.setStorefrontActive(!hidden);
+      if (hidden) return;
       // Angular strips <script> in templates; push after the <ins> is in the DOM.
       setTimeout(() => {
         try {
@@ -50,6 +54,8 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.music.init();
+
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((e) => {
@@ -67,5 +73,9 @@ export class AppComponent implements OnInit {
           this.api.trackVisit(path).subscribe({ error: () => {} });
         }
       });
+  }
+
+  toggleMusic(): void {
+    this.music.toggleMute();
   }
 }

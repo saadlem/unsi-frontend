@@ -15,3 +15,53 @@ main {
   margin: 2rem auto 0;
   min-height: 100px;
 }
+
+.music-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1200;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(184, 50, 88, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 247, 251, 0.92);
+  color: #B83258;
+  box-shadow: 0 12px 30px rgba(184, 50, 88, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(184, 50, 88, 0.2);
+}
+
+.music-toggle:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.music-toggle.is-muted,
+.music-toggle.is-blocked {
+  color: #7A4A58;
+  opacity: 0.92;
+}
+
+@media (max-width: 560px) {
+  .music-toggle {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle {
+    transition: none;
+  }
+}
