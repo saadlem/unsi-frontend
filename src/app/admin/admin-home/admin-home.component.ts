@@ -6,6 +6,7 @@ import {
   HomeLayout,
   HomeLayoutService,
   HomeLinkCard,
+  HomeSection,
   HomeSlide
 } from '../../services/home-layout.service';
 import { ApiService } from '../../services/api.service';
@@ -26,7 +27,7 @@ export class AdminHomeComponent implements OnInit {
   saving = false;
   saved = false;
   error = '';
-  uploadingKey = '';
+  previewSlide = 0;
 
   colorFields: { key: keyof HomeColors; label: string }[] = [
     { key: 'hero_title', label: 'Hero — titre' },
@@ -42,6 +43,13 @@ export class AdminHomeComponent implements OnInit {
     { key: 'accent', label: 'Accent' }
   ];
 
+  features = [
+    { title: 'Livraison rapide', desc: 'Partout au Maroc' },
+    { title: 'Paiement sécurisé', desc: 'En ligne ou à la livraison' },
+    { title: 'Produits sélectionnés', desc: 'Avec soin' },
+    { title: 'Service client', desc: 'À votre écoute' }
+  ];
+
   ngOnInit(): void {
     this.load();
   }
@@ -52,6 +60,7 @@ export class AdminHomeComponent implements OnInit {
     this.home.load().subscribe({
       next: (data) => {
         this.form = structuredClone(data);
+        this.previewSlide = 0;
         this.loading = false;
       },
       error: () => {
@@ -59,6 +68,16 @@ export class AdminHomeComponent implements OnInit {
         this.error = 'Impossible de charger le layout.';
       }
     });
+  }
+
+  activeSlide(): HomeSlide | null {
+    const list = this.form.hero_slides || [];
+    if (!list.length) return null;
+    return list[Math.min(this.previewSlide, list.length - 1)];
+  }
+
+  visibleSections(): HomeSection[] {
+    return (this.form.sections || []).filter((s) => s.enabled);
   }
 
   addSlide(): void {
@@ -71,6 +90,7 @@ export class AdminHomeComponent implements OnInit {
   removeSlide(i: number): void {
     if (this.form.hero_slides.length <= 1) return;
     this.form.hero_slides = this.form.hero_slides.filter((_, idx) => idx !== i);
+    this.previewSlide = Math.min(this.previewSlide, this.form.hero_slides.length - 1);
   }
 
   addCategory(): void {
@@ -89,22 +109,53 @@ export class AdminHomeComponent implements OnInit {
     this.form.collections = this.form.collections.filter((_, idx) => idx !== i);
   }
 
-  upload(event: Event, target: 'story_left' | 'story_right' | HomeSlide | HomeLinkCard, field: 'image' = 'image'): void {
+  addSection(): void {
+    const id = `custom_${Date.now()}`;
+    this.form.sections = [
+      ...this.form.sections,
+      {
+        id,
+        type: 'custom',
+        label: 'Nouvelle section',
+        enabled: true,
+        comingSoon: false,
+        title: 'Nouvelle section',
+        body: 'Texte de la section…',
+        image: '',
+        link: ''
+      }
+    ];
+  }
+
+  removeSection(i: number): void {
+    this.form.sections = this.form.sections.filter((_, idx) => idx !== i);
+  }
+
+  moveSection(i: number, dir: -1 | 1): void {
+    const j = i + dir;
+    if (j < 0 || j >= this.form.sections.length) return;
+    const copy = [...this.form.sections];
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+    this.form.sections = copy;
+  }
+
+  toggleSection(section: HomeSection, key: 'enabled' | 'comingSoon'): void {
+    section[key] = !section[key];
+  }
+
+  upload(event: Event, target: 'story_left' | 'story_right' | HomeSlide | HomeLinkCard | HomeSection, field: 'image' = 'image'): void {
     const input = event.target as HTMLInputElement;
     if (!input.files?.length) return;
-    this.uploadingKey = String(Math.random());
     this.api.uploadImage(input.files[0]).subscribe({
       next: (res) => {
         if (target === 'story_left') this.form.story_left_image = res.url;
         else if (target === 'story_right') this.form.story_right_image = res.url;
         else (target as any)[field] = res.url;
-        this.uploadingKey = '';
         input.value = '';
       },
-      error: () => {
-        this.uploadingKey = '';
-        alert('Erreur lors de l’upload');
-      }
+      error: () => alert('Erreur lors de l’upload')
     });
   }
 

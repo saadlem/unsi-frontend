@@ -23,155 +23,179 @@
   [style.--c-story-text]="home.layout().colors.story_text"
   [style.--c-accent]="home.layout().colors.accent"
 >
-  <!-- Hero -->
-  <section class="home-hero" aria-label="Hero">
-    @if (activeSlide(); as slide) {
-      <div
-        class="hero-media"
-        [class.is-placeholder]="!slide.image"
-        [style.background-image]="slide.image ? 'url(' + slide.image + ')' : null"
-      ></div>
-      <div class="hero-overlay"></div>
-      <div class="hero-copy" appReveal>
-        <h1 [style.color]="home.layout().colors.hero_title">{{ slide.title }}</h1>
-        @if (slide.subtitle) {
-          <p [style.color]="home.layout().colors.hero_text">{{ slide.subtitle }}</p>
-        }
-        @if (slide.cta_label) {
-          @if (isExternal(slide.cta_link)) {
-            <a
-              class="hero-cta"
-              [href]="slide.cta_link"
-              target="_blank"
-              rel="noopener"
-              [style.background]="home.layout().colors.hero_cta_bg"
-              [style.color]="home.layout().colors.hero_cta_text"
-            >{{ slide.cta_label }} →</a>
-          } @else {
-            <a
-              class="hero-cta"
-              [routerLink]="slide.cta_link || '/products'"
-              [style.background]="home.layout().colors.hero_cta_bg"
-              [style.color]="home.layout().colors.hero_cta_text"
-            >{{ slide.cta_label }} →</a>
+  @for (section of home.layout().sections; track section.id) {
+    @if (section.enabled) {
+      @if (section.comingSoon) {
+        <section class="home-soon" appReveal>
+          <strong>{{ section.label || section.title || 'Section' }}</strong>
+          <span>Coming soon</span>
+        </section>
+      } @else if (section.type === 'hero') {
+        <section class="home-hero" aria-label="Hero">
+          @if (activeSlide(); as slide) {
+            <div
+              class="hero-media"
+              [class.is-placeholder]="!slide.image"
+              [style.background-image]="slide.image ? 'url(' + slide.image + ')' : null"
+            ></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-copy" appReveal>
+              <h1 [style.color]="home.layout().colors.hero_title">{{ slide.title }}</h1>
+              @if (slide.subtitle) {
+                <p [style.color]="home.layout().colors.hero_text">{{ slide.subtitle }}</p>
+              }
+              @if (slide.cta_label) {
+                @if (isExternal(slide.cta_link)) {
+                  <a
+                    class="hero-cta"
+                    [href]="slide.cta_link"
+                    target="_blank"
+                    rel="noopener"
+                    [style.background]="home.layout().colors.hero_cta_bg"
+                    [style.color]="home.layout().colors.hero_cta_text"
+                  >{{ slide.cta_label }} →</a>
+                } @else {
+                  <a
+                    class="hero-cta"
+                    [routerLink]="slide.cta_link || '/products'"
+                    [style.background]="home.layout().colors.hero_cta_bg"
+                    [style.color]="home.layout().colors.hero_cta_text"
+                  >{{ slide.cta_label }} →</a>
+                }
+              }
+            </div>
+            @if (slides().length > 1) {
+              <div class="hero-nav">
+                <button type="button" class="hero-arrow" (click)="prevSlide()" aria-label="Précédent">‹</button>
+                <div class="hero-dots">
+                  @for (s of slides(); track $index) {
+                    <button
+                      type="button"
+                      class="hero-dot"
+                      [class.active]="slideIndex() === $index"
+                      (click)="goSlide($index)"
+                      [attr.aria-label]="'Slide ' + ($index + 1)"
+                    ></button>
+                  }
+                </div>
+                <button type="button" class="hero-arrow" (click)="nextSlide()" aria-label="Suivant">›</button>
+              </div>
+            }
           }
-        }
-      </div>
-      @if (slides().length > 1) {
-        <div class="hero-nav">
-          <button type="button" class="hero-arrow" (click)="prevSlide()" aria-label="Précédent">‹</button>
-          <div class="hero-dots">
-            @for (s of slides(); track $index) {
-              <button
-                type="button"
-                class="hero-dot"
-                [class.active]="slideIndex() === $index"
-                (click)="goSlide($index)"
-                [attr.aria-label]="'Slide ' + ($index + 1)"
-              ></button>
+        </section>
+      } @else if (section.type === 'categories') {
+        <section class="home-categories" appReveal>
+          <div class="cat-grid">
+            @for (cat of home.layout().categories; track $index) {
+              @if (isExternal(cat.link)) {
+                <a class="cat-card" [href]="cat.link" target="_blank" rel="noopener">
+                  <div class="cat-media" [class.is-placeholder]="!cat.image">
+                    @if (cat.image) {
+                      <img [src]="cat.image" [alt]="cat.title" />
+                    }
+                  </div>
+                  <h3 [style.color]="home.layout().colors.card_title">{{ cat.title }}</h3>
+                  <span [style.color]="home.layout().colors.card_link">Découvrir →</span>
+                </a>
+              } @else {
+                <a class="cat-card" [routerLink]="cat.link || '/products'">
+                  <div class="cat-media" [class.is-placeholder]="!cat.image">
+                    @if (cat.image) {
+                      <img [src]="cat.image" [alt]="cat.title" />
+                    }
+                  </div>
+                  <h3 [style.color]="home.layout().colors.card_title">{{ cat.title }}</h3>
+                  <span [style.color]="home.layout().colors.card_link">Découvrir →</span>
+                </a>
+              }
             }
           </div>
-          <button type="button" class="hero-arrow" (click)="nextSlide()" aria-label="Suivant">›</button>
-        </div>
-      }
-    }
-  </section>
-
-  <!-- Categories -->
-  <section class="home-categories" appReveal>
-    <div class="cat-grid">
-      @for (cat of home.layout().categories; track $index) {
-        @if (isExternal(cat.link)) {
-          <a class="cat-card" [href]="cat.link" target="_blank" rel="noopener">
-            <div class="cat-media" [class.is-placeholder]="!cat.image">
-              @if (cat.image) {
-                <img [src]="cat.image" [alt]="cat.title" />
+        </section>
+      } @else if (section.type === 'collections') {
+        <section class="home-collections" id="collections" appReveal>
+          <div class="section-rule">
+            <span class="rule" [style.background]="home.layout().colors.accent"></span>
+            <h2 [style.color]="home.layout().colors.section_title">Nos collections</h2>
+            <span class="rule" [style.background]="home.layout().colors.accent"></span>
+          </div>
+          <p class="section-lead" [style.color]="home.layout().colors.section_text">Des univers de couleurs pour habiller votre table et votre intérieur.</p>
+          <div class="collections-row">
+            @for (col of visibleCollections(); track $index) {
+              @if (isExternal(col.link)) {
+                <a class="collection-card" [href]="col.link" target="_blank" rel="noopener">
+                  <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
+                    <div class="collection-copy">
+                      <h3>{{ col.title }}</h3>
+                      <span>Découvrir →</span>
+                    </div>
+                  </div>
+                </a>
+              } @else {
+                <a class="collection-card" [routerLink]="col.link || '/products'">
+                  <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
+                    <div class="collection-copy">
+                      <h3>{{ col.title }}</h3>
+                      <span>Découvrir →</span>
+                    </div>
+                  </div>
+                </a>
               }
-            </div>
-            <h3 [style.color]="home.layout().colors.card_title">{{ cat.title }}</h3>
-            <span [style.color]="home.layout().colors.card_link">Découvrir →</span>
-          </a>
-        } @else {
-          <a class="cat-card" [routerLink]="cat.link || '/products'">
-            <div class="cat-media" [class.is-placeholder]="!cat.image">
-              @if (cat.image) {
-                <img [src]="cat.image" [alt]="cat.title" />
-              }
-            </div>
-            <h3 [style.color]="home.layout().colors.card_title">{{ cat.title }}</h3>
-            <span [style.color]="home.layout().colors.card_link">Découvrir →</span>
-          </a>
-        }
-      }
-    </div>
-  </section>
-
-  <!-- Collections -->
-  <section class="home-collections" id="collections" appReveal>
-    <div class="section-rule">
-      <span class="rule" [style.background]="home.layout().colors.accent"></span>
-      <h2 [style.color]="home.layout().colors.section_title">Nos collections</h2>
-      <span class="rule" [style.background]="home.layout().colors.accent"></span>
-    </div>
-    <p class="section-lead" [style.color]="home.layout().colors.section_text">Des univers de couleurs pour habiller votre table et votre intérieur.</p>
-
-    <div class="collections-row">
-      @for (col of visibleCollections(); track $index) {
-        @if (isExternal(col.link)) {
-          <a class="collection-card" [href]="col.link" target="_blank" rel="noopener">
-            <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
-              <div class="collection-copy">
-                <h3>{{ col.title }}</h3>
-                <span>Découvrir →</span>
+            }
+            @if (collections().length > 4) {
+              <button type="button" class="collections-next" (click)="nextCollections()" aria-label="Collections suivantes">›</button>
+            }
+          </div>
+        </section>
+      } @else if (section.type === 'features') {
+        <section class="home-features" appReveal>
+          @for (f of features; track f.title) {
+            <div class="feature-item">
+              <div class="feature-icon" [attr.data-icon]="f.icon" aria-hidden="true"></div>
+              <div>
+                <strong>{{ f.title }}</strong>
+                <span>{{ f.desc }}</span>
               </div>
             </div>
-          </a>
-        } @else {
-          <a class="collection-card" [routerLink]="col.link || '/products'">
-            <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
-              <div class="collection-copy">
-                <h3>{{ col.title }}</h3>
-                <span>Découvrir →</span>
-              </div>
-            </div>
-          </a>
-        }
+          }
+        </section>
+      } @else if (section.type === 'story') {
+        <section class="home-story" appReveal>
+          <div class="story-media left" [class.is-placeholder]="!home.layout().story_left_image">
+            @if (home.layout().story_left_image) {
+              <img [src]="home.layout().story_left_image" alt="" />
+            }
+          </div>
+          <div class="story-copy">
+            <h2 [style.color]="home.layout().colors.story_title">{{ home.layout().story_title }}</h2>
+            <p [style.color]="home.layout().colors.story_text">{{ home.layout().story_body }}</p>
+            <span class="story-heart" aria-hidden="true" [style.color]="home.layout().colors.accent">♡</span>
+          </div>
+          <div class="story-media right" [class.is-placeholder]="!home.layout().story_right_image">
+            @if (home.layout().story_right_image) {
+              <img [src]="home.layout().story_right_image" alt="" />
+            }
+          </div>
+        </section>
+      } @else if (section.type === 'custom') {
+        <section class="home-custom" appReveal>
+          @if (section.image) {
+            <div class="custom-media" [style.background-image]="'url(' + section.image + ')'"></div>
+          }
+          <div class="custom-copy">
+            <h2 [style.color]="home.layout().colors.section_title">{{ section.title || section.label }}</h2>
+            @if (section.body) {
+              <p [style.color]="home.layout().colors.section_text">{{ section.body }}</p>
+            }
+            @if (section.link) {
+              @if (isExternal(section.link)) {
+                <a class="custom-link" [href]="section.link" target="_blank" rel="noopener" [style.color]="home.layout().colors.accent">Découvrir →</a>
+              } @else {
+                <a class="custom-link" [routerLink]="section.link" [style.color]="home.layout().colors.accent">Découvrir →</a>
+              }
+            }
+          </div>
+        </section>
       }
-      @if (collections().length > 4) {
-        <button type="button" class="collections-next" (click)="nextCollections()" aria-label="Collections suivantes">›</button>
-      }
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="home-features" appReveal>
-    @for (f of features; track f.title) {
-      <div class="feature-item">
-        <div class="feature-icon" [attr.data-icon]="f.icon" aria-hidden="true"></div>
-        <div>
-          <strong>{{ f.title }}</strong>
-          <span>{{ f.desc }}</span>
-        </div>
-      </div>
     }
-  </section>
-
-  <!-- Story -->
-  <section class="home-story" appReveal>
-    <div class="story-media left" [class.is-placeholder]="!home.layout().story_left_image">
-      @if (home.layout().story_left_image) {
-        <img [src]="home.layout().story_left_image" alt="" />
-      }
-    </div>
-    <div class="story-copy">
-      <h2 [style.color]="home.layout().colors.story_title">{{ home.layout().story_title }}</h2>
-      <p [style.color]="home.layout().colors.story_text">{{ home.layout().story_body }}</p>
-      <span class="story-heart" aria-hidden="true" [style.color]="home.layout().colors.accent">♡</span>
-    </div>
-    <div class="story-media right" [class.is-placeholder]="!home.layout().story_right_image">
-      @if (home.layout().story_right_image) {
-        <img [src]="home.layout().story_right_image" alt="" />
-      }
-    </div>
-  </section>
+  }
 </div>

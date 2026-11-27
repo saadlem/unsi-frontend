@@ -32,6 +32,20 @@ export interface HomeColors {
   accent: string;
 }
 
+export type HomeSectionType = 'hero' | 'categories' | 'collections' | 'features' | 'story' | 'custom';
+
+export interface HomeSection {
+  id: string;
+  type: HomeSectionType;
+  label: string;
+  enabled: boolean;
+  comingSoon: boolean;
+  title?: string;
+  body?: string;
+  image?: string;
+  link?: string;
+}
+
 export interface HomeLayout {
   hero_slides: HomeSlide[];
   categories: HomeLinkCard[];
@@ -41,6 +55,7 @@ export interface HomeLayout {
   story_title: string;
   story_body: string;
   colors: HomeColors;
+  sections: HomeSection[];
 }
 
 export const DEFAULT_HOME_COLORS: HomeColors = {
@@ -56,6 +71,14 @@ export const DEFAULT_HOME_COLORS: HomeColors = {
   story_text: '#7A4A58',
   accent: '#B83258'
 };
+
+export const DEFAULT_HOME_SECTIONS: HomeSection[] = [
+  { id: 'hero', type: 'hero', label: 'Hero', enabled: true, comingSoon: false },
+  { id: 'categories', type: 'categories', label: 'Catégories', enabled: true, comingSoon: false },
+  { id: 'collections', type: 'collections', label: 'Collections', enabled: true, comingSoon: false },
+  { id: 'features', type: 'features', label: 'Avantages', enabled: true, comingSoon: false },
+  { id: 'story', type: 'story', label: 'Univers', enabled: true, comingSoon: false }
+];
 
 export const DEFAULT_HOME_LAYOUT: HomeLayout = {
   hero_slides: [
@@ -86,7 +109,8 @@ export const DEFAULT_HOME_LAYOUT: HomeLayout = {
   story_title: 'Un univers à votre image',
   story_body:
     'Chez UNSI, nous croyons que le quotidien mérite d’être célébré. Des objets choisis avec amour pour une maison plus chaleureuse, plus personnelle.',
-  colors: { ...DEFAULT_HOME_COLORS }
+  colors: { ...DEFAULT_HOME_COLORS },
+  sections: DEFAULT_HOME_SECTIONS.map((s) => ({ ...s }))
 };
 
 @Injectable({ providedIn: 'root' })
@@ -122,6 +146,21 @@ export class HomeLayoutService {
   }
 
   private normalize(data: Partial<HomeLayout> | null | undefined): HomeLayout {
+    const sections =
+      Array.isArray(data?.sections) && data!.sections!.length
+        ? data!.sections!.map((s, i) => ({
+            id: String(s?.id || `section_${i + 1}`),
+            type: (s?.type || 'custom') as HomeSectionType,
+            label: String(s?.label || s?.type || 'Section'),
+            enabled: s?.enabled !== false,
+            comingSoon: !!s?.comingSoon,
+            title: String(s?.title || ''),
+            body: String(s?.body || ''),
+            image: String(s?.image || ''),
+            link: String(s?.link || '')
+          }))
+        : DEFAULT_HOME_SECTIONS.map((s) => ({ ...s }));
+
     return {
       hero_slides:
         Array.isArray(data?.hero_slides) && data!.hero_slides!.length
@@ -139,7 +178,8 @@ export class HomeLayoutService {
       story_right_image: data?.story_right_image || '',
       story_title: data?.story_title || DEFAULT_HOME_LAYOUT.story_title,
       story_body: data?.story_body || DEFAULT_HOME_LAYOUT.story_body,
-      colors: { ...DEFAULT_HOME_COLORS, ...(data?.colors || {}) }
+      colors: { ...DEFAULT_HOME_COLORS, ...(data?.colors || {}) },
+      sections
     };
   }
 }
