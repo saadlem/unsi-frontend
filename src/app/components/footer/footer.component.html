@@ -40,8 +40,8 @@
         @if (customEmbed(); as embed) {
           <div class="instagram-embed custom" [innerHTML]="embed"></div>
         } @else {
-          <div class="ig-mosaic" role="list">
-            @for (tile of igTiles(); track $index) {
+          <div class="ig-mosaic" role="list" [class.is-loading]="!igFeedLoaded()">
+            @for (tile of igTiles(); track tile.permalink + tile.image) {
               <a
                 class="ig-tile"
                 role="listitem"
@@ -49,10 +49,12 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 [attr.data-tone]="$index % 7"
-                [style.background-image]="tile.image ? 'url(' + tile.image + ')' : null"
                 [class.has-image]="!!tile.image"
                 [attr.aria-label]="(instagram().subtitle || '@unsi.home') + ' — ' + ($index + 1)"
               >
+                @if (tile.image) {
+                  <img class="ig-tile-img" [src]="tile.image" alt="" loading="lazy" decoding="async" />
+                }
                 <span class="ig-tile-shine" aria-hidden="true"></span>
                 <span class="ig-tile-hover" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">

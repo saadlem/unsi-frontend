@@ -28,8 +28,9 @@ export class FooterComponent implements OnInit {
   status: 'idle' | 'loading' | 'success' | 'error' | 'invalid' = 'idle';
   readonly year = new Date().getFullYear();
 
-  /** Live Instagram Graph posts when API is configured; empty → Accueil fallback. */
+  /** Real Instagram posts from /api/instagram/feed (scraped on the Pi). */
   private readonly igFeed = signal<IgTile[]>([]);
+  readonly igFeedLoaded = signal(false);
 
   readonly instagram = computed(() => this.home.layout().instagram || DEFAULT_INSTAGRAM);
 
@@ -44,31 +45,16 @@ export class FooterComponent implements OnInit {
     return this.sanitizer.bypassSecurityTrustHtml(html);
   });
 
+  /** Only real IG posts — never Accueil CMS photos (they look similar and confuse the section). */
   readonly igTiles = computed((): IgTile[] => {
     const profile = this.instagramUrl();
     const feed = this.igFeed();
-    if (feed.length) {
-      const tiles = feed.slice(0, 7).map((t) => ({
-        image: t.image,
-        permalink: t.permalink || profile
-      }));
-      while (tiles.length < 7) tiles.push({ image: '', permalink: profile });
-      return tiles;
-    }
-
-    const layout = this.home.layout();
-    const urls = [
-      ...layout.categories.map((c) => c.image),
-      ...layout.collections.map((c) => c.image),
-      layout.story_left_image,
-      layout.story_right_image,
-      ...layout.hero_slides.map((s) => s.image)
-    ]
-      .map((u) => String(u || '').trim())
-      .filter(Boolean);
-    const unique = [...new Set(urls)].slice(0, 7);
-    while (unique.length < 7) unique.push('');
-    return unique.slice(0, 7).map((image) => ({ image, permalink: profile }));
+    const tiles = feed.slice(0, 7).map((t) => ({
+      image: t.image,
+      permalink: t.permalink || profile
+    }));
+    while (tiles.length < 7) tiles.push({ image: '', permalink: profile });
+    return tiles;
   });
 
   ngOnInit(): void {
@@ -84,10 +70,11 @@ export class FooterComponent implements OnInit {
             permalink: String(i.permalink || '').trim()
           }))
           .filter((i) => !!i.image);
-        if (items.length) this.igFeed.set(items);
+        this.igFeed.set(items);
+        this.igFeedLoaded.set(true);
       },
       error: () => {
-        /* keep Accueil fallback */
+        this.igFeedLoaded.set(true);
       }
     });
   }
