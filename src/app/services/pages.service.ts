@@ -28,7 +28,7 @@ const LOCAL_PAGES: SitePage[] = [
 
 function mergePages(apiPages: SitePage[]): SitePage[] {
   const list = (Array.isArray(apiPages) ? [...apiPages] : [])
-    .filter((p) => p?.slug !== 'livraison' && p?.path !== '/livraison');
+    .filter((p) => !['livraison','paiement'].includes(p?.slug) && !['/livraison','/paiement'].includes(p?.path));
   const slugs = new Set(list.map((p) => p.slug));
   for (const page of LOCAL_PAGES) {
     if (!slugs.has(page.slug)) list.push(page);

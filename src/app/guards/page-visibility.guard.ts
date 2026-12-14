@@ -13,7 +13,6 @@ function slugForRoute(routePath: string | undefined): string | null {
   if (path === 'blog' || path === 'blog/:slug') return 'blog';
   if (path === 'infos') return 'infos';
   if (path === 'notre-histoire') return 'notre-histoire';
-  if (path === 'paiement') return 'paiement';
   if (path === 'faq') return 'faq';
   if (path === 'suivi') return 'suivi';
   if (path === 'wishlist') return 'wishlist';
