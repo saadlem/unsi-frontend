@@ -50,8 +50,8 @@ export class SkinService {
     const path = this.router.url.split('?')[0];
     const studio = path.startsWith('/admin') || path.startsWith('/account');
     const active = !studio && this.skin() !== 'none' ? this.skin() : '';
-    if (active) document.documentElement.dataset.skin = active;
-    else delete document.documentElement.dataset.skin;
+    if (active) document.documentElement.dataset['skin'] = active;
+    else delete document.documentElement.dataset['skin'];
   }
 }
 
