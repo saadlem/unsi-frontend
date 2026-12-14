@@ -115,11 +115,12 @@
           @if (!sidebarCollapsed) { <span class="nav-label">État du site</span> }
         </a>
 
-        <a routerLink="/admin/settings" routerLinkActive="active" (click)="sidebarOpen = false" title="Identifiants">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          @if (!sidebarCollapsed) { <span class="nav-label">Identifiants</span> }
-        </a>
       }
+
+      <a routerLink="/admin/settings" routerLinkActive="active" (click)="sidebarOpen = false" title="Identifiants / Mot de passe" class="nav-settings-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        @if (!sidebarCollapsed) { <span class="nav-label">Identifiants</span> }
+      </a>
 
       <a routerLink="/" class="nav-link-bottom" title="Voir la boutique">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
