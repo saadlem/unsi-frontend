@@ -10,6 +10,7 @@ import { ApiService } from './services/api.service';
 import { BackgroundMusicService } from './services/background-music.service';
 import { SkinService } from './services/skin.service';
 import { SkinAtmosphereComponent } from './components/skin-atmosphere/skin-atmosphere.component';
+import { ChristmasDecorComponent } from './components/christmas-decor/christmas-decor.component';
 
 declare global {
   interface Window {
@@ -20,7 +21,7 @@ declare global {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, PromoBannerComponent, CommonModule, SkinAtmosphereComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, PromoBannerComponent, CommonModule, SkinAtmosphereComponent, ChristmasDecorComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

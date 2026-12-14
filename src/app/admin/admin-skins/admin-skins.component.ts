@@ -30,7 +30,7 @@ export class AdminSkinsComponent implements OnInit {
 
   options: SkinOption[] = [
     { value: 'none', label: 'Aucun', desc: 'Le thème UNSI habituel', icon: '✦', color: '#A00812', bg: '#FCE4EC' },
-    { value: 'christmas', label: 'Noël', desc: 'Neige et Jingle Bells', icon: '🎄', color: '#1B4D3E', bg: '#E5F2EA' },
+    { value: 'christmas', label: 'Noël', desc: 'Neige, sapin, Père Noël et Jingle Bells', icon: '🎄', color: '#1B4D3E', bg: '#E5F2EA' },
     { value: 'ramadan', label: 'Ramadan', desc: 'Lanternes suspendues et étoiles', icon: '🌙', color: '#1B2A4A', bg: '#E8EEF8' },
     { value: 'eid_fitr', label: 'Aïd el-Fitr', desc: 'Étincelles de fête', icon: '✨', color: '#1F7A4D', bg: '#E7F6EE' },
     { value: 'eid_adha', label: 'Aïd el-Adha', desc: 'Lanternes qui s’élèvent', icon: '🏮', color: '#8C3A2F', bg: '#F8EBE6' }

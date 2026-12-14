@@ -1,6 +1,9 @@
 @if (!hideLayout() && skins.skin() !== 'none') {
   <app-skin-atmosphere [skin]="skins.skin()" />
 }
+@if (!hideLayout() && skins.skin() === 'christmas') {
+  <app-christmas-decor />
+}
 @if (!hideLayout()) {
   @if (skins.skin() !== 'none') {
     <div class="skin-ribbon" [attr.data-skin]="skins.skin()">{{ skins.label() }}</div>

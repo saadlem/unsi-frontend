@@ -1,0 +1,127 @@
+.xmas-decor {
+  pointer-events: none;
+}
+
+.tree {
+  position: fixed;
+  left: 16px;
+  bottom: 18px;
+  z-index: 40;
+  width: 92px;
+  height: 128px;
+  transform-origin: 50% 100%;
+  animation: treeSway 3.4s ease-in-out infinite;
+}
+
+.star {
+  position: absolute;
+  left: 38px;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  background: #F6E27A;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 100%, 50% 75%, 21% 100%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 6px rgba(246, 226, 122, 0.8));
+  animation: twinkle 1.4s ease-in-out infinite;
+}
+
+.tier {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 34px solid transparent;
+  border-right: 34px solid transparent;
+  border-bottom: 36px solid #1B4D3E;
+}
+
+.tier-1 { top: 16px; border-left-width: 22px; border-right-width: 22px; border-bottom-width: 30px; }
+.tier-2 { top: 38px; border-left-width: 30px; border-right-width: 30px; border-bottom-color: #166347; }
+.tier-3 { top: 62px; border-bottom-color: #0F3D2E; }
+
+.trunk {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 14px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: #6B3E26;
+  border-radius: 2px;
+}
+
+.light {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+.l1 { left: 40px; top: 34px; background: #E74C3C; }
+.l2 { left: 54px; top: 48px; background: #F6E27A; animation-delay: 0.2s; }
+.l3 { left: 28px; top: 56px; background: #5DADE2; animation-delay: 0.45s; }
+.l4 { left: 62px; top: 70px; background: #E74C3C; animation-delay: 0.15s; }
+.l5 { left: 22px; top: 78px; background: #F6E27A; animation-delay: 0.6s; }
+.l6 { left: 48px; top: 84px; background: #5DADE2; animation-delay: 0.35s; }
+
+.santa-lane {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 86px;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.santa {
+  position: absolute;
+  bottom: 0;
+  animation: santaWalk 18s linear infinite;
+}
+
+@keyframes treeSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.86); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes santaWalk {
+  from { transform: translateX(-110px); }
+  to { transform: translateX(100vw); }
+}
+
+@media (max-width: 700px) {
+  .tree {
+    width: 68px;
+    height: 96px;
+    left: 8px;
+    bottom: 10px;
+  }
+
+  .santa svg {
+    width: 64px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree,
+  .star,
+  .light,
+  .santa {
+    animation: none;
+  }
+}

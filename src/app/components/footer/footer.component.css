@@ -797,3 +797,86 @@
     display: none;
   }
 }
+
+html[data-skin='christmas'] .instagram-block {
+  color: #1C2B24;
+  border-bottom-color: rgba(15, 61, 46, 0.12);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(27, 77, 62, 0.16), transparent 36%),
+    radial-gradient(circle at 90% 20%, rgba(196, 165, 116, 0.28), transparent 34%),
+    linear-gradient(180deg, #F7F3EA 0%, #E7F2EA 100%);
+}
+
+html[data-skin='christmas'] .instagram-glow {
+  background: radial-gradient(circle, rgba(140, 29, 24, 0.16), transparent 70%);
+}
+
+html[data-skin='christmas'] .ig-avatar-ring {
+  background: linear-gradient(135deg, #C4A574, #1B4D3E 55%, #8C1D18);
+}
+
+html[data-skin='christmas'] .ig-avatar-core {
+  background: #F7F3EA;
+  color: #8C1D18;
+  border-color: #F7F3EA;
+}
+
+html[data-skin='christmas'] .instagram-eyebrow,
+html[data-skin='christmas'] .instagram-handle,
+html[data-skin='christmas'] .instagram-cta.ghost {
+  color: #8C1D18;
+  border-color: rgba(15, 61, 46, 0.2);
+}
+
+html[data-skin='christmas'] .instagram-title {
+  color: #0F3D2E;
+}
+
+html[data-skin='christmas'] .instagram-cta.primary,
+html[data-skin='christmas'] .newsletter-form button {
+  background: linear-gradient(135deg, #8C1D18, #0F3D2E);
+  box-shadow: 0 10px 24px rgba(15, 61, 46, 0.22);
+}
+
+html[data-skin='christmas'] .ig-tile {
+  border-color: rgba(196, 165, 116, 0.7);
+  box-shadow: 0 12px 28px rgba(15, 61, 46, 0.1);
+}
+
+html[data-skin='christmas'] .ig-tile:not(.has-image)[data-tone='0'],
+html[data-skin='christmas'] .ig-tile:not(.has-image)[data-tone='3'],
+html[data-skin='christmas'] .ig-tile:not(.has-image)[data-tone='6'] {
+  background: linear-gradient(145deg, #1B4D3E, #0F3D2E);
+}
+
+html[data-skin='christmas'] .ig-tile:not(.has-image)[data-tone='1'],
+html[data-skin='christmas'] .ig-tile:not(.has-image)[data-tone='4'] {
+  background: linear-gradient(145deg, #C4A574, #8C1D18);
+}
+
+html[data-skin='christmas'] .ig-tile:not(.has-image)[data-tone='2'],
+html[data-skin='christmas'] .ig-tile:not(.has-image)[data-tone='5'] {
+  background: linear-gradient(145deg, #F7F3EA, #1B4D3E);
+}
+
+html[data-skin='christmas'] .newsletter {
+  color: #1C2B24;
+  border-bottom-color: rgba(15, 61, 46, 0.12);
+  background: linear-gradient(160deg, #E7F2EA 0%, #F7F3EA 100%);
+}
+
+html[data-skin='christmas'] .newsletter-form input {
+  border-color: rgba(27, 77, 62, 0.28);
+}
+
+html[data-skin='christmas'] .newsletter-form input:focus {
+  border-color: #1B4D3E;
+  box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.16);
+}
+
+html[data-skin='christmas'] .footer-main {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(196, 165, 116, 0.28), transparent 34%),
+    radial-gradient(circle at 92% 18%, rgba(140, 29, 24, 0.32), transparent 30%),
+    linear-gradient(165deg, #1B4D3E 0%, #0F3D2E 46%, #6E241C 100%);
+}
