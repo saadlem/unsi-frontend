@@ -21,15 +21,17 @@
         <div class="product-card">
           <div class="product-image">
             <img [src]="product.image" [alt]="product.name" loading="lazy" />
-            @if (product.stock <= 0) {
-              <span class="outofstock-badge">Rupture</span>
-            } @else if (product.stock < 10) {
-              <span class="lowstock-badge">Stock faible</span>
-            }
           </div>
           <div class="product-info">
-            <span class="category-chip">{{ product.category }}</span>
-            <span class="category-chip kind-chip">{{ product.kind === 'collection' ? 'Collection' : 'Pièce' }}</span>
+            <div class="product-chips">
+              <span class="category-chip">{{ product.category }}</span>
+              <span class="category-chip kind-chip">{{ product.kind === 'collection' ? 'Collection' : 'Pièce' }}</span>
+              @if (product.stock <= 0) {
+                <span class="category-chip stock-chip is-out">Rupture</span>
+              } @else if (product.stock < 10) {
+                <span class="category-chip stock-chip">Stock faible</span>
+              }
+            </div>
             <p class="product-name">{{ product.name }}</p>
             <p class="product-desc">{{ product.description | slice:0:60 }}</p>
             <div class="price-stock">

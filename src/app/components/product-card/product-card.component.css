@@ -49,57 +49,61 @@
   transform: scale(1.07);
 }
 
-.card-category {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(255, 247, 251, 0.92);
-  padding: 5px 12px;
+.card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 9px 0 8px;
   border-radius: 999px;
-  font-size: 10px;
+  border: 1px solid rgba(74, 42, 53, 0.14);
+  background: #fff;
+  color: #4A2A35;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
   font-weight: 600;
-  font-family: 'Outfit', sans-serif;
-  color: var(--blue-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  backdrop-filter: blur(6px);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.kind-badge {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  z-index: 1;
-  background: rgba(21, 101, 192, 0.92);
-  color: #fff;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
-  font-family: 'Outfit', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  backdrop-filter: blur(6px);
+.chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue, #B83258);
+  flex: 0 0 auto;
 }
 
-.kind-badge.is-collection {
-  background: rgba(184, 50, 88, 0.92);
+.chip-kind {
+  border-color: rgba(184, 50, 88, 0.28);
+  color: var(--blue-dark, #8E2746);
 }
 
-.stock-badge {
-  position: absolute;
-  top: 48px;
-  left: 12px;
-  background: var(--blue);
-  color: #FFF7FB;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
-  font-family: 'Outfit', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  animation: motionPulseSoft 2.4s ease-in-out infinite;
+.chip-kind.is-collection {
+  border-color: rgba(166, 124, 62, 0.4);
+  color: #6B4E32;
+}
+
+.chip-kind.is-collection::before {
+  background: #C4A574;
+}
+
+.chip-stock {
+  border-color: rgba(166, 124, 62, 0.4);
+  background: #FBF8F3;
+  color: #8A5A2B;
+}
+
+.chip-stock::before {
+  background: #C4893A;
 }
 
 .card-body {
@@ -234,17 +238,12 @@
     min-height: 42px;
     font-size: 12px;
   }
-
-  .stock-badge {
-    animation: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card-image img,
   .add-btn,
-  .wishlist-btn,
-  .stock-badge {
+  .wishlist-btn {
     transition: none !important;
     animation: none !important;
   }

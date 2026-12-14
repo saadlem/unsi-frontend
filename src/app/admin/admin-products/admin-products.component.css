@@ -85,41 +85,65 @@
   object-fit: cover;
 }
 
-.outofstock-badge,
-.lowstock-badge {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
+.product-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
 }
-
-.outofstock-badge { background: #C62828; }
-.lowstock-badge { background: #E65100; }
 
 .product-info {
   padding: 14px;
 }
 
 .category-chip {
-  display: inline-block;
-  background: #f0f0f0;
-  padding: 3px 10px;
-  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 9px 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 42, 53, 0.14);
+  background: #fff;
   font-size: 11px;
   font-weight: 600;
-  color: #666;
-  margin: 0 6px 8px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+  color: #4A2A35;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.category-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #B83258;
+  flex: 0 0 auto;
 }
 
 .kind-chip {
-  background: #E3F2FD;
-  color: #1565C0;
+  border-color: rgba(184, 50, 88, 0.28);
+  color: #8E2746;
+}
+
+.stock-chip {
+  border-color: rgba(166, 124, 62, 0.4);
+  background: #FBF8F3;
+  color: #8A5A2B;
+}
+
+.stock-chip::before {
+  background: #C4893A;
+}
+
+.stock-chip.is-out {
+  border-color: rgba(198, 40, 40, 0.28);
+  background: #FDF6F6;
+  color: #8E2746;
+}
+
+.stock-chip.is-out::before {
+  background: #C62828;
 }
 
 .product-name {

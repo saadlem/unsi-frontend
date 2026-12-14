@@ -110,27 +110,54 @@
   margin-bottom: 16px;
 }
 
-.detail-category,
-.detail-kind {
-  display: inline-block;
-  background: var(--cream-dark);
-  padding: 6px 16px;
-  border-radius: 50px;
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 42, 53, 0.14);
+  background: #fff;
+  color: #4A2A35;
+  font-family: 'Outfit', sans-serif;
   font-size: 12px;
   font-weight: 600;
-  color: var(--text-light);
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.01em;
+  line-height: 1;
 }
 
-.detail-kind {
-  background: rgba(21, 101, 192, 0.12);
-  color: var(--blue, #1565C0);
+.chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue, #B83258);
+  flex: 0 0 auto;
 }
 
-.detail-kind.is-collection {
-  background: rgba(184, 50, 88, 0.12);
-  color: #B83258;
+.chip-kind {
+  border-color: rgba(184, 50, 88, 0.28);
+  color: var(--blue-dark, #8E2746);
+}
+
+.chip-kind.is-collection {
+  border-color: rgba(166, 124, 62, 0.4);
+  color: #6B4E32;
+}
+
+.chip-kind.is-collection::before {
+  background: #C4A574;
+}
+
+.chip-stock {
+  border-color: rgba(166, 124, 62, 0.4);
+  background: #FBF8F3;
+  color: #8A5A2B;
+}
+
+.chip-stock::before {
+  background: #C4893A;
 }
 
 .detail-info h1 {

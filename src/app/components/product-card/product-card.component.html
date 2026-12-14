@@ -1,13 +1,6 @@
 <a [routerLink]="['/product', product.id]" class="card" appTilt3d [appTilt3dMax]="9">
   <div class="card-image">
     <img [src]="product.image" [alt]="product.name" loading="lazy" />
-    <span class="card-category">{{ product.category }}</span>
-    <span class="kind-badge" [class.is-collection]="product.kind === 'collection'">
-      {{ (product.kind === 'collection' ? 'products.collectionBadge' : 'products.uniqueBadge') | t }}
-    </span>
-    @if (product.stock < 10 && product.stock > 0) {
-      <span class="stock-badge">Stock limité</span>
-    }
     <button class="wishlist-btn" (click)="toggleWishlist($event)" [class.wishlisted]="wishlistService.isWishlisted(product.id)">
       @if (wishlistService.isWishlisted(product.id)) {
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#e53e3e" stroke="#e53e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -17,6 +10,15 @@
     </button>
   </div>
   <div class="card-body">
+    <div class="card-chips">
+      <span class="chip">{{ product.category }}</span>
+      <span class="chip chip-kind" [class.is-collection]="product.kind === 'collection'">
+        {{ (product.kind === 'collection' ? 'products.collectionBadge' : 'products.uniqueBadge') | t }}
+      </span>
+      @if (product.stock < 10 && product.stock > 0) {
+        <span class="chip chip-stock">Stock limité</span>
+      }
+    </div>
     <h3>{{ product.name }}</h3>
     <p class="card-desc">{{ product.description }}</p>
     <div class="card-footer">
