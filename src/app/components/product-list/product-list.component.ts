@@ -58,15 +58,15 @@ export class ProductListComponent implements OnInit {
     if (typeof window !== 'undefined' && window.location.pathname.includes('/products')) {
       this.seo.updateTags({
         title: 'Nos produits',
-        description: 'Découvrez les produits UNSI — pièces uniques et collections pour un quotidien plus chaleureux.',
+        description: 'Découvrez les produits UNSI — pièces et collections pour un quotidien plus chaleureux.',
         url: '/products',
-        keywords: 'produits UNSI, pièces uniques, collections, céramique, déco maison, Maroc',
+        keywords: 'produits UNSI, pièces, collections, céramique, déco maison, Maroc',
         jsonLd: {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
           name: 'Nos produits — UNSI',
           url: 'https://unsi.ma/products',
-          description: 'Pièces uniques et collections UNSI pour un quotidien plus chaleureux.'
+          description: 'Pièces et collections UNSI pour un quotidien plus chaleureux.'
         }
       });
     }

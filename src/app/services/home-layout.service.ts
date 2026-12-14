@@ -142,7 +142,7 @@ export const DEFAULT_HOME_LAYOUT: HomeLayout = {
     {
       image: '',
       title: "L'art de recevoir commence ici",
-      subtitle: 'Des pièces uniques pour une table élégante et une maison qui vous ressemble.',
+      subtitle: 'Des pièces pour une table élégante et une maison qui vous ressemble.',
       cta_label: 'Découvrir la collection',
       cta_link: '/products',
       ...DEFAULT_SLIDE_COLORS

@@ -29,7 +29,7 @@
           </div>
           <div class="product-info">
             <span class="category-chip">{{ product.category }}</span>
-            <span class="category-chip kind-chip">{{ product.kind === 'collection' ? 'Collection' : 'Unique' }}</span>
+            <span class="category-chip kind-chip">{{ product.kind === 'collection' ? 'Collection' : 'Pièce' }}</span>
             <p class="product-name">{{ product.name }}</p>
             <p class="product-desc">{{ product.description | slice:0:60 }}</p>
             <div class="price-stock">
@@ -88,7 +88,7 @@
           <div class="form-group">
             <label>Type</label>
             <select [(ngModel)]="form.kind" name="kind">
-              <option value="unique">Produit unique</option>
+              <option value="unique">Pièce</option>
               <option value="collection">Collection</option>
             </select>
           </div>
