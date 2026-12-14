@@ -86,4 +86,10 @@ export class AuthService {
       })
     );
   }
+
+  updateCredentials(payload: { currentPassword: string; username: string; name: string; newPassword?: string }) {
+    return this.http.put<{ token: string; admin: Admin }>(`/api/admin/credentials`, payload).pipe(
+      tap(res => this.setSession(res.token, res.admin))
+    );
+  }
 }
