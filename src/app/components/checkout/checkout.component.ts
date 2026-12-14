@@ -8,11 +8,13 @@ import { OrderService } from '../../services/order.service';
 import { DiscountService } from '../../services/discount.service';
 import { CustomerInfo } from '../../models/product.model';
 import {
-  SENDIT_ALL_RATES,
   FREE_SHIPPING_THRESHOLD,
   calcShipping,
-  findSenditRate
+  findSenditRate,
+  SENDIT_ALL_RATES,
+  type SenditRate
 } from '../../data/sendit-tarifs';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-checkout',
@@ -26,9 +28,12 @@ export class CheckoutComponent {
   private orderService = inject(OrderService);
   private discountService = inject(DiscountService);
   private router = inject(Router);
+  private api = inject(ApiService);
 
-  readonly cities = SENDIT_ALL_RATES;
+  cities: SenditRate[] = [...SENDIT_ALL_RATES];
   readonly freeShippingFrom = FREE_SHIPPING_THRESHOLD;
+  cityQuery = '';
+  cityOpen = false;
 
   customer: CustomerInfo = {
     firstName: '',
@@ -47,6 +52,64 @@ export class CheckoutComponent {
   submitted = false;
   submitting = false;
 
+  constructor() {
+    this.api.getShippingRates().subscribe({
+      next: (rows: any[]) => {
+        if (Array.isArray(rows) && rows.length) {
+          this.cities = rows
+            .map((r: any) => ({
+              city: String(r.city || ''),
+              cityAr: String(r.cityAr || r.city_ar || ''),
+              price: Number(r.price) || 35,
+              delay: String(r.delay || r.delay_label || '24h – 96h')
+            }))
+            .filter((r: SenditRate) => r.city);
+        }
+      },
+      error: () => {}
+    });
+  }
+
+  get filteredCities(): SenditRate[] {
+    const q = this.normalize(this.cityQuery || this.customer.city);
+    if (!q) return this.cities.slice(0, 80);
+    return this.cities
+      .filter((r) => {
+        const hay = this.normalize(r.city + ' ' + (r.cityAr || ''));
+        return hay.includes(q);
+      })
+      .slice(0, 80);
+  }
+
+  private normalize(value: string): string {
+    return String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  onCityInput(value: string): void {
+    this.cityQuery = value;
+    this.customer.city = value;
+    this.cityOpen = true;
+  }
+
+  selectCity(rate: SenditRate): void {
+    this.customer.city = rate.city;
+    this.cityQuery = rate.city;
+    this.cityOpen = false;
+  }
+
+  onCityFocus(): void {
+    this.cityOpen = true;
+    if (!this.cityQuery) this.cityQuery = this.customer.city || '';
+  }
+
+  closeCityDropdownLater(): void {
+    setTimeout(() => (this.cityOpen = false), 150);
+  }
+
   get subtotal(): number {
     return this.cartService.total();
   }
@@ -56,12 +119,12 @@ export class CheckoutComponent {
   }
 
   get selectedRate() {
-    return findSenditRate(this.customer.city);
+    return findSenditRate(this.customer.city, this.cities);
   }
 
   get shipping(): number {
     const afterDiscount = Math.max(0, this.subtotal - this.discountAmount);
-    return calcShipping(this.customer.city, afterDiscount);
+    return calcShipping(this.customer.city, afterDiscount, this.cities);
   }
 
   get shippingIsFree(): boolean {
@@ -136,7 +199,7 @@ export class CheckoutComponent {
       this.customer.phone.trim() &&
       this.customer.address.trim() &&
       this.customer.city.trim() &&
-      findSenditRate(this.customer.city) &&
+      findSenditRate(this.customer.city, this.cities) &&
       this.customer.zipCode.trim()
     );
   }

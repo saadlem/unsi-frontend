@@ -7,18 +7,16 @@ export const SENDIT_SOURCE_URL = 'https://www.sendit.ma/tarifs/';
 export const FREE_SHIPPING_THRESHOLD = 600;
 
 export const SENDIT_TIERS = [
-  { price: 19, label: 'Casablanca', hint: '24h' },
-  { price: 29, label: 'Périphérie Casa', hint: '24h – 48h' },
-  { price: 35, label: 'Grandes villes', hint: '24h – 72h' },
-  { price: 39, label: 'Villes moyennes', hint: '24h – 96h' },
+  { price: 35, label: 'Livraison standard', hint: '24h – 96h' },
+  { price: 39, label: 'Certaines villes', hint: '24h – 96h' },
   { price: 45, label: 'Autres destinations', hint: '24h – 96h' }
 ] as const;
 
 /** Principales villes pour la page Livraison. */
 export const SENDIT_MAIN_RATES: SenditRate[] = [
-  { city: 'Casablanca', cityAr: 'الدار البيضاء', price: 19, delay: '24h' },
-  { city: 'Mohammedia', cityAr: 'المحمدية', price: 29, delay: '24h – 48h' },
-  { city: 'Bouskoura', cityAr: 'بوسكورة', price: 29, delay: '24h' },
+  { city: 'Casablanca', cityAr: 'الدار البيضاء', price: 35, delay: '24h' },
+  { city: 'Mohammedia', cityAr: 'المحمدية', price: 35, delay: '24h – 48h' },
+  { city: 'Bouskoura', cityAr: 'بوسكورة', price: 35, delay: '24h' },
   { city: 'Rabat', cityAr: 'الرباط', price: 35, delay: '24h – 48h' },
   { city: 'Salé', cityAr: 'سلا', price: 35, delay: '24h – 48h' },
   { city: 'Témara', cityAr: 'تمارة', price: 35, delay: '24h – 48h' },
@@ -57,20 +55,21 @@ function normalizeCity(value: string): string {
     .trim();
 }
 
-export function findSenditRate(city: string): SenditRate | null {
+export function findSenditRate(city: string, rates: SenditRate[] = SENDIT_ALL_RATES): SenditRate | null {
   const key = normalizeCity(city);
   if (!key) return null;
+  const list = Array.isArray(rates) && rates.length ? rates : SENDIT_ALL_RATES;
   return (
-    SENDIT_ALL_RATES.find((r) => normalizeCity(r.city) === key) ||
-    SENDIT_ALL_RATES.find((r) => normalizeCity(r.cityAr) === key) ||
-    SENDIT_ALL_RATES.find((r) => normalizeCity(r.city).includes(key) || key.includes(normalizeCity(r.city))) ||
+    list.find((r) => normalizeCity(r.city) === key) ||
+    list.find((r) => normalizeCity(r.cityAr) === key) ||
+    list.find((r) => normalizeCity(r.city).includes(key) || key.includes(normalizeCity(r.city))) ||
     null
   );
 }
 
 /** Shipping fee for a cart subtotal + destination city. Free from 600 MAD. */
-export function calcShipping(city: string, subtotal: number): number {
+export function calcShipping(city: string, subtotal: number, rates: SenditRate[] = SENDIT_ALL_RATES): number {
   if (subtotal >= FREE_SHIPPING_THRESHOLD) return 0;
-  const rate = findSenditRate(city);
+  const rate = findSenditRate(city, rates);
   return rate ? rate.price : 0;
 }

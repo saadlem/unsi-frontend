@@ -46,20 +46,31 @@
           <input type="text" [(ngModel)]="customer.address" placeholder="123 Avenue Mohammed V, Appartement 4" [class.error]="submitted && !customer.address.trim()" />
         </div>
         <div class="form-row">
-          <div class="form-group">
+          <div class="form-group city-picker">
             <label>{{ 'checkout.city' | t }} *</label>
-            <select
-              [(ngModel)]="customer.city"
-              [class.error]="submitted && (!customer.city.trim() || !selectedRate)"
-              required
-            >
-              <option value="" disabled>{{ 'checkout.cityPlaceholder' | t }}</option>
-              @for (rate of cities; track rate.city) {
-                <option [value]="rate.city">{{ rate.city }} — {{ rate.price }} DH</option>
+            <div class="city-combobox">
+              <input
+                type="text"
+                [ngModel]="cityQuery || customer.city"
+                (ngModelChange)="onCityInput($event)"
+                (focus)="onCityFocus()"
+                (blur)="closeCityDropdownLater()"
+                [placeholder]="'checkout.cityPlaceholder' | t"
+                [class.error]="submitted && (!customer.city.trim() || !selectedRate)"
+                autocomplete="off"
+              />
+              @if (cityOpen && filteredCities.length) {
+                <div class="city-dropdown">
+                  @for (rate of filteredCities; track rate.city) {
+                    <button type="button" class="city-option" (mousedown)="selectCity(rate)">
+                      <span class="city-name">{{ rate.city }}</span>
+                    </button>
+                  }
+                </div>
               }
-            </select>
-            @if (selectedRate) {
-              <p class="city-hint">{{ selectedRate.delay }} · Sendit</p>
+            </div>
+            @if (submitted && customer.city.trim() && !selectedRate) {
+              <p class="city-hint error-text">Ville non reconnue. Choisissez une ville dans la liste.</p>
             }
           </div>
           <div class="form-group">

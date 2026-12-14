@@ -1,0 +1,21 @@
+.shipping-admin { padding: 8px; }
+.page-header { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:16px; flex-wrap:wrap; }
+.page-header h1 { margin:0; font-size:28px; color:#5a2a3a; }
+.subtitle { margin:6px 0 0; color:#7a6a72; }
+.header-actions { display:flex; gap:10px; }
+.btn-primary, .btn-secondary { border:0; border-radius:10px; padding:10px 14px; cursor:pointer; font-weight:600; }
+.btn-primary { background:#b24a6a; color:#fff; }
+.btn-primary:disabled { opacity:.6; cursor:default; }
+.btn-secondary { background:#f6eef1; color:#5a2a3a; }
+.toolbar { display:flex; gap:12px; align-items:center; margin: 12px 0 16px; flex-wrap:wrap; }
+.search { flex:1; min-width:220px; padding:10px 12px; border:1px solid #eadbe3; border-radius:10px; }
+.count { color:#7a6a72; font-size:13px; }
+.table-wrap { overflow:auto; background:#fff; border:1px solid #f0e6ea; border-radius:14px; }
+.rates-table { width:100%; border-collapse:collapse; min-width:720px; }
+.rates-table th, .rates-table td { padding:10px 12px; border-bottom:1px solid #f3eaee; text-align:left; vertical-align:middle; }
+.rates-table th { font-size:13px; color:#7a6a72; font-weight:600; background:#fffafb; position:sticky; top:0; }
+.cell-input { width:100%; padding:8px 10px; border:1px solid #eadbe3; border-radius:8px; font:inherit; background:#fff; }
+.cell-input.price { width:90px; }
+.actions { width:50px; text-align:center; }
+.btn-icon.danger { border:0; background:#fff1f3; color:#c0392b; width:32px; height:32px; border-radius:8px; cursor:pointer; }
+.loading { padding:24px; color:#7a6a72; }

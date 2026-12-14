@@ -1,0 +1,52 @@
+<div class="shipping-admin">
+  <div class="page-header">
+    <div>
+      <h1>Tarifs de livraison</h1>
+      <p class="subtitle">Grille par ville (35 DH par défaut, sauf villes à 39/45 DH). Le calcul est automatique au checkout.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" type="button" (click)="addRate()">+ Ajouter une ville</button>
+      <button class="btn-primary" type="button" (click)="save()" [disabled]="saving">{{ saving ? 'Enregistrement…' : 'Enregistrer' }}</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input class="search" type="text" [(ngModel)]="query" placeholder="Rechercher une ville..." />
+    <span class="count">{{ filtered.length }} / {{ rates.length }} villes</span>
+  </div>
+
+  @if (loading) {
+    <div class="loading">Chargement...</div>
+  } @else {
+    <div class="table-wrap">
+      <table class="rates-table">
+        <thead>
+          <tr>
+            <th>Ville</th>
+            <th>Ville (AR)</th>
+            <th>Prix (DH)</th>
+            <th>Délai</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of filtered; track $index; let i = $index) {
+            <tr>
+              <td><input type="text" [(ngModel)]="r.city" class="cell-input" placeholder="Ville" /></td>
+              <td><input type="text" [(ngModel)]="r.cityAr" class="cell-input" placeholder="المدينة" /></td>
+              <td>
+                <select [(ngModel)]="r.price" class="cell-input price">
+                  <option [ngValue]="35">35</option>
+                  <option [ngValue]="39">39</option>
+                  <option [ngValue]="45">45</option>
+                </select>
+              </td>
+              <td><input type="text" [(ngModel)]="r.delay" class="cell-input" placeholder="24h – 96h" /></td>
+              <td class="actions"><button type="button" class="btn-icon danger" (click)="removeRate(i)" title="Supprimer">✕</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

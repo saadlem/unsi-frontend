@@ -15,6 +15,7 @@ import { AdminPagesComponent } from './admin/admin-pages/admin-pages.component';
 import { AdminHistoireComponent } from './admin/admin-histoire/admin-histoire.component';
 import { AdminStatsComponent } from './admin/admin-stats/admin-stats.component';
 import { AdminHomeComponent } from './admin/admin-home/admin-home.component';
+import { AdminShippingComponent } from './admin/admin-shipping/admin-shipping.component';
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 import { siteStatusGuard } from './guards/site-status.guard';
@@ -32,7 +33,6 @@ export const routes: Routes = [
   { path: 'order-confirmation', canActivate: pageGuards, loadComponent: () => import('./components/order-confirmation/order-confirmation.component').then(m => m.OrderConfirmationComponent) },
   { path: 'infos', canActivate: pageGuards, loadComponent: () => import('./pages/infos/infos.component').then(m => m.InfosComponent) },
   { path: 'notre-histoire', canActivate: pageGuards, loadComponent: () => import('./pages/notre-histoire/notre-histoire.component').then(m => m.NotreHistoireComponent) },
-  { path: 'livraison', canActivate: pageGuards, loadComponent: () => import('./pages/livraison/livraison.component').then(m => m.LivraisonComponent) },
   { path: 'paiement', canActivate: pageGuards, loadComponent: () => import('./pages/paiement/paiement.component').then(m => m.PaiementComponent) },
   { path: 'faq', canActivate: pageGuards, loadComponent: () => import('./pages/faq/faq.component').then(m => m.FaqComponent) },
   { path: 'blog', canActivate: pageGuards, loadComponent: () => import('./pages/blog/blog.component').then(m => m.BlogComponent) },
@@ -63,6 +63,7 @@ export const routes: Routes = [
       { path: 'histoire', component: AdminHistoireComponent },
       { path: 'sur-mesure', component: AdminSurMesureComponent },
       { path: 'b2b', component: AdminB2bComponent },
+      { path: 'shipping', component: AdminShippingComponent },
     ]
   },
   { path: '**', redirectTo: '' }

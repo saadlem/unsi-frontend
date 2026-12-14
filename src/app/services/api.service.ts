@@ -154,4 +154,17 @@ export class ApiService {
   getSiteStatus(): Observable<any> {
     return this.http.get<any>(`${this.apiUrl}/site-status`);
   }
+
+  // Shipping rates
+  getShippingRates(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/shipping-rates`);
+  }
+
+  adminGetShippingRates(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/admin/shipping-rates`, { headers: this.getAuthHeaders() });
+  }
+
+  adminSaveShippingRates(rates: any[]): Observable<any> {
+    return this.http.put(`${this.apiUrl}/admin/shipping-rates`, { rates }, { headers: this.getAuthHeaders() });
+  }
 }

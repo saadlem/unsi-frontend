@@ -117,7 +117,7 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Ain Harrouda",
     "cityAr": "ﻋﻴﻦ ﺣﺮﻭﺩﺓ",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
@@ -699,13 +699,13 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Bouskoura-Centre",
     "cityAr": "بوسكورة-وسط المدينة",
-    "price": 29,
+    "price": 35,
     "delay": "24h"
   },
   {
     "city": "Bouskoura-Ouled Saleh",
     "cityAr": "بوسكورة-اولاد صالح",
-    "price": 29,
+    "price": 35,
     "delay": "24h"
   },
   {
@@ -735,7 +735,7 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Casablanca",
     "cityAr": "الدار البيضاء",
-    "price": 19,
+    "price": 35,
     "delay": "24h"
   },
   {
@@ -789,7 +789,7 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Dar Bouaza",
     "cityAr": "دار بوعزة",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
@@ -825,7 +825,7 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Deroua",
     "cityAr": "الدروة",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
@@ -957,7 +957,7 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Errahma",
     "cityAr": "الرحمة",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
@@ -1467,7 +1467,7 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Mediouna",
     "cityAr": "مديونة",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
@@ -1557,55 +1557,55 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Mohammedia",
     "cityAr": "المحمدية",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
     "city": "Mohammedia - Al Massira",
     "cityAr": "المحمدية - المسيرة",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
     "city": "Mohammedia - Al Wahda",
     "cityAr": "المحمدية - الوحدة",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
     "city": "Mohammedia - Alia",
     "cityAr": "المحمدية - عالية",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
     "city": "Mohammedia - Hassania",
     "cityAr": "المحمدية – الحسنية",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
     "city": "Mohammedia - Hay Wafa",
     "cityAr": "المحمدية – حي الوفاء",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
     "city": "Mohammedia - Kasbah",
     "cityAr": "المحمدية - القصبة",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
     "city": "Mohammedia - Nassim",
     "cityAr": "almuhamadiat - nasim",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
     "city": "Mohammedia - Parc",
     "cityAr": "المحمدية - حديقة",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
@@ -1671,7 +1671,7 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Nouacer",
     "cityAr": "النواصر",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
@@ -2325,7 +2325,7 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Tamaris",
     "cityAr": "طاماريس",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {
@@ -2577,7 +2577,7 @@ export const SENDIT_ALL_RATES: SenditRate[] = [
   {
     "city": "Tit Melil",
     "cityAr": "تيطّ ملّيل",
-    "price": 29,
+    "price": 35,
     "delay": "24h – 48h"
   },
   {

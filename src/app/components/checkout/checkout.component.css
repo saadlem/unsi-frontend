@@ -383,3 +383,35 @@
     font-size: 26px;
   }
 }
+
+/* City combobox (searchable) */
+.city-picker { position: relative; }
+.city-combobox { position: relative; }
+.city-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #eadbe3;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 30;
+}
+.city-option {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #f6eef2;
+  cursor: pointer;
+  font: inherit;
+  color: #4a2a35;
+}
+.city-option:last-child { border-bottom: 0; }
+.city-option:hover { background: #fff7fb; }
+.city-name { display: block; }
+.error-text { color: #c0392b; }
