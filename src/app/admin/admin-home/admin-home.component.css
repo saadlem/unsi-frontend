@@ -451,6 +451,36 @@ input[type='color'] {
   border-radius: 999px;
   padding: 8px 14px;
   font-weight: 600;
+  text-decoration: none;
+}
+
+.catalog-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.catalog-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.catalog-cat img,
+.catalog-cat .thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.catalog-cat strong {
+  font-size: 14px;
+}
+
+.catalog-cat span {
+  font-size: 12px;
+  color: #7A4A58;
 }
 
 .btn-link {

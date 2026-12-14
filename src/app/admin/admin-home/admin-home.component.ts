@@ -1,5 +1,6 @@
 import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { HomeComponent } from '../../pages/home/home.component';
 import {
   DEFAULT_HOME_LAYOUT,
@@ -19,7 +20,7 @@ import { AdminToastService } from '../../services/admin-toast.service';
 @Component({
   selector: 'app-admin-home',
   standalone: true,
-  imports: [FormsModule, HomeComponent],
+  imports: [FormsModule, HomeComponent, RouterLink],
   templateUrl: './admin-home.component.html',
   styleUrl: './admin-home.component.css'
 })
@@ -40,6 +41,7 @@ export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
   syncingIg = false;
   error = '';
   previewSlide = 0;
+  catalogCategories: { id: number; name: string; image?: string; product_count?: number }[] = [];
   scale = 0.4;
   scaledHeight = 640;
   private previewObserver?: ResizeObserver;
@@ -64,6 +66,21 @@ export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
 
   ngOnInit(): void {
     this.load();
+    this.api.adminGetCategories().subscribe({
+      next: (rows) => {
+        this.catalogCategories = (Array.isArray(rows) ? rows : [])
+          .map((cat) => ({
+            id: Number(cat?.id),
+            name: String(cat?.name || '').trim(),
+            image: String(cat?.image || ''),
+            product_count: Number(cat?.product_count || 0)
+          }))
+          .filter((cat) => cat.name);
+      },
+      error: () => {
+        this.catalogCategories = [];
+      }
+    });
   }
 
   ngAfterViewChecked(): void {
@@ -137,29 +154,6 @@ export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
     if (this.form.hero_slides.length <= 1) return;
     this.form.hero_slides = this.form.hero_slides.filter((_, idx) => idx !== i);
     this.previewSlide = Math.min(this.previewSlide, this.form.hero_slides.length - 1);
-  }
-
-  addCategory(): void {
-    this.form.categories = [
-      ...this.form.categories,
-      { image: '', title: 'Nouvelle carte', link: '/products' }
-    ];
-    this.toast.success('Carte catégorie ajoutée — pensez à Enregistrer');
-  }
-
-  removeCategory(i: number): void {
-    const label = this.form.categories[i]?.title || `Carte ${i + 1}`;
-    if (!confirm(`Supprimer la carte « ${label} » ?`)) return;
-    this.form.categories = this.form.categories.filter((_, idx) => idx !== i);
-    this.toast.success('Carte retirée — pensez à Enregistrer');
-  }
-
-  moveCategory(i: number, dir: -1 | 1): void {
-    const j = i + dir;
-    if (j < 0 || j >= this.form.categories.length) return;
-    const next = [...this.form.categories];
-    [next[i], next[j]] = [next[j], next[i]];
-    this.form.categories = next;
   }
 
   addCollection(): void {

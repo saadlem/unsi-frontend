@@ -142,41 +142,26 @@
         <section class="block">
           <div class="block-head">
             <div>
-              <h2>Cartes catégories</h2>
-              <p class="block-sub">Art de la table, Décoration, etc. — ajoutez ou supprimez librement.</p>
+              <h2>Catégories de l’accueil</h2>
+              <p class="block-sub">Le site affiche automatiquement les catégories du catalogue.</p>
             </div>
-            <button type="button" class="btn-ghost" (click)="addCategory()">+ Ajouter une carte</button>
+            <a routerLink="/admin/categories" class="btn-ghost">Gérer</a>
           </div>
-          @for (cat of form.categories; track $index; let i = $index) {
-            <div class="item compact card-editor">
-              <div class="item-top">
-                <strong>{{ cat.title || ('Carte ' + (i + 1)) }}</strong>
-                <div class="item-actions">
-                  <button type="button" class="btn-mini" (click)="moveCategory(i, -1)" title="Monter" [disabled]="i === 0">↑</button>
-                  <button type="button" class="btn-mini" (click)="moveCategory(i, 1)" title="Descendre" [disabled]="i === form.categories.length - 1">↓</button>
-                  <button type="button" class="btn-danger" (click)="removeCategory(i)">Supprimer</button>
-                </div>
-              </div>
-              <div class="grid-2">
-                <label>Titre <input [(ngModel)]="cat.title" [name]="'catTitle' + i" placeholder="Ex. Art de la table" /></label>
-                <label>Lien <input [(ngModel)]="cat.link" [name]="'catLink' + i" placeholder="/products" /></label>
-                <label class="full">Image URL <input [(ngModel)]="cat.image" [name]="'catImg' + i" /></label>
-              </div>
-              <div class="upload-row">
-                <label class="file-pick" [class.busy]="uploading">
-                  <input type="file" accept="image/*" (change)="upload($event, cat)" hidden [disabled]="uploading" />
-                  <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
-                </label>
+          <div class="catalog-cats">
+            @for (cat of catalogCategories; track cat.id) {
+              <div class="catalog-cat">
                 @if (cat.image) {
-                  <img [src]="cat.image" alt="" class="thumb" />
+                  <img [src]="cat.image" [alt]="cat.name" />
                 } @else {
-                  <div class="thumb placeholder">Placeholder</div>
+                  <div class="thumb placeholder"></div>
                 }
+                <strong>{{ cat.name }}</strong>
+                <span>{{ cat.product_count || 0 }} produit(s)</span>
               </div>
-            </div>
-          } @empty {
-            <p class="empty-hint">Aucune carte. Cliquez sur « Ajouter une carte ».</p>
-          }
+            } @empty {
+              <p class="empty-hint">Aucune catégorie. Ajoutez-en dans Catégories.</p>
+            }
+          </div>
         </section>
 
         <section class="block">
