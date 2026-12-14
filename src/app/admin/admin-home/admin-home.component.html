@@ -25,82 +25,14 @@
         <div class="preview-sticky">
           <div class="preview-bar">
             <strong>Aperçu live</strong>
-            <span>non enregistré inclus</span>
+            <span>même page que le site</span>
           </div>
-          <div class="preview-frame">
-            @for (section of visibleSections(); track section.id) {
-              @if (section.comingSoon) {
-                <div class="pv-soon" [style.border-color]="section.accent">
-                  <strong [style.color]="section.title_color">{{ section.label || section.title || 'Section' }}</strong>
-                  <span [style.color]="section.accent">Coming soon</span>
-                </div>
-              } @else if (section.type === 'hero') {
-                @if (activeSlide(); as slide) {
-                  <div
-                    class="pv-hero"
-                    [class.is-placeholder]="!slide.image"
-                    [style.background-image]="slide.image ? 'url(' + slide.image + ')' : null"
-                  >
-                    <div class="pv-hero-copy">
-                      <h2 [style.color]="slide.title_color">{{ slide.title || 'Titre hero' }}</h2>
-                      <p [style.color]="slide.text_color">{{ slide.subtitle || 'Sous-titre…' }}</p>
-                      <span class="pv-cta" [style.background]="slide.cta_bg" [style.color]="slide.cta_text">{{ slide.cta_label || 'CTA' }} →</span>
-                    </div>
-                  </div>
-                }
-              } @else if (section.type === 'categories') {
-                <div class="pv-cats">
-                  @for (cat of form.categories; track $index) {
-                    <div class="pv-cat">
-                      <div class="pv-thumb" [class.is-placeholder]="!cat.image" [style.background-image]="cat.image ? 'url(' + cat.image + ')' : null"></div>
-                      <strong [style.color]="section.card_title">{{ cat.title || 'Catégorie' }}</strong>
-                      <span [style.color]="section.card_link">Découvrir →</span>
-                    </div>
-                  } @empty {
-                    <p class="pv-empty-inline">Aucune carte catégorie</p>
-                  }
-                </div>
-              } @else if (section.type === 'collections') {
-                <div class="pv-block">
-                  <h3 [style.color]="section.title_color">Nos collections</h3>
-                  <div class="pv-cols">
-                    @for (col of form.collections.slice(0, 4); track $index) {
-                      <div class="pv-col" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
-                        <span>{{ col.title || 'Collection' }}</span>
-                      </div>
-                    }
-                  </div>
-                </div>
-              } @else if (section.type === 'features') {
-                <div class="pv-features">
-                  @for (f of features; track f.title) {
-                    <div>
-                      <strong [style.color]="section.title_color">{{ f.title }}</strong>
-                      <span [style.color]="section.text_color">{{ f.desc }}</span>
-                    </div>
-                  }
-                </div>
-              } @else if (section.type === 'story') {
-                <div class="pv-story">
-                  <div class="pv-story-img" [class.is-placeholder]="!form.story_left_image" [style.background-image]="form.story_left_image ? 'url(' + form.story_left_image + ')' : null"></div>
-                  <div class="pv-story-copy">
-                    <h3 [style.color]="section.title_color">{{ form.story_title }}</h3>
-                    <p [style.color]="section.text_color">{{ form.story_body }}</p>
-                  </div>
-                  <div class="pv-story-img" [class.is-placeholder]="!form.story_right_image" [style.background-image]="form.story_right_image ? 'url(' + form.story_right_image + ')' : null"></div>
-                </div>
-              } @else if (section.type === 'custom') {
-                <div class="pv-custom">
-                  @if (section.image) {
-                    <div class="pv-custom-img" [style.background-image]="'url(' + section.image + ')'"></div>
-                  }
-                  <h3 [style.color]="section.title_color">{{ section.title || section.label }}</h3>
-                  <p [style.color]="section.text_color">{{ section.body }}</p>
-                </div>
-              }
-            } @empty {
-              <div class="pv-empty">Aucune section active</div>
-            }
+          <div class="preview-frame" #frame>
+            <div class="preview-clip" [style.height.px]="scaledHeight">
+              <div class="preview-canvas" #canvas [style.transform]="'scale(' + scale + ')'">
+                <app-home [preview]="true" [layoutOverride]="form" [previewSlide]="previewSlide" />
+              </div>
+            </div>
           </div>
         </div>
       </aside>

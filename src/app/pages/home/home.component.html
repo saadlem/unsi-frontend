@@ -1,4 +1,4 @@
-@if (status()) {
+@if (status() && !preview) {
   <div class="status-overlay" [style.background]="getStatusBg()">
     <div class="status-content">
       <div class="status-icon">{{ status()!.icon }}</div>
@@ -10,7 +10,7 @@
 }
 
 <div class="home-page">
-  @for (section of home.layout().sections; track section.id) {
+  @for (section of page().sections; track section.id) {
     @if (section.enabled) {
       @if (section.comingSoon) {
         <section class="home-soon" appReveal [style.border-color]="section.accent">
@@ -147,19 +147,19 @@
         </section>
       } @else if (section.type === 'story') {
         <section class="home-story" appReveal>
-          <div class="story-media left" [class.is-placeholder]="!home.layout().story_left_image">
-            @if (home.layout().story_left_image) {
-              <img [src]="home.layout().story_left_image" alt="" />
+          <div class="story-media left" [class.is-placeholder]="!page().story_left_image">
+            @if (page().story_left_image) {
+              <img [src]="page().story_left_image" alt="" />
             }
           </div>
           <div class="story-copy">
-            <h2 [style.color]="section.title_color">{{ home.layout().story_title }}</h2>
-            <p [style.color]="section.text_color">{{ home.layout().story_body }}</p>
+            <h2 [style.color]="section.title_color">{{ page().story_title }}</h2>
+            <p [style.color]="section.text_color">{{ page().story_body }}</p>
             <span class="story-heart" aria-hidden="true" [style.color]="section.accent">♡</span>
           </div>
-          <div class="story-media right" [class.is-placeholder]="!home.layout().story_right_image">
-            @if (home.layout().story_right_image) {
-              <img [src]="home.layout().story_right_image" alt="" />
+          <div class="story-media right" [class.is-placeholder]="!page().story_right_image">
+            @if (page().story_right_image) {
+              <img [src]="page().story_right_image" alt="" />
             }
           </div>
         </section>

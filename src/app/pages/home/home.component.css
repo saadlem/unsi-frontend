@@ -1,3 +1,7 @@
+:host {
+  display: block;
+}
+
 .home-page {
   --home-burgundy: var(--blue-dark, #B83258);
   --home-cream: var(--cream, #FFF7FB);

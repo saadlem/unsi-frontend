@@ -1,5 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { HomeComponent } from '../../pages/home/home.component';
 import {
   DEFAULT_HOME_LAYOUT,
   DEFAULT_SECTION_COLORS,
@@ -18,14 +19,18 @@ import { AdminToastService } from '../../services/admin-toast.service';
 @Component({
   selector: 'app-admin-home',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, HomeComponent],
   templateUrl: './admin-home.component.html',
   styleUrl: './admin-home.component.css'
 })
-export class AdminHomeComponent implements OnInit {
+export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
   private home = inject(HomeLayoutService);
   private api = inject(ApiService);
   private toast = inject(AdminToastService);
+  private cdr = inject(ChangeDetectorRef);
+
+  @ViewChild('frame') frame?: ElementRef<HTMLElement>;
+  @ViewChild('canvas') canvas?: ElementRef<HTMLElement>;
 
   form: HomeLayout = structuredClone(DEFAULT_HOME_LAYOUT);
   loading = true;
@@ -35,6 +40,11 @@ export class AdminHomeComponent implements OnInit {
   syncingIg = false;
   error = '';
   previewSlide = 0;
+  scale = 0.4;
+  scaledHeight = 640;
+  private previewObserver?: ResizeObserver;
+  private observedCanvas?: HTMLElement;
+  private fitQueued = false;
 
   slideColorFields: { key: keyof SlideColors; label: string }[] = [
     { key: 'title_color', label: 'Titre' },
@@ -52,15 +62,45 @@ export class AdminHomeComponent implements OnInit {
     { key: 'card_link', label: 'Lien carte' }
   ];
 
-  features = [
-    { title: 'Livraison rapide', desc: 'Partout au Maroc' },
-    { title: 'Paiement sécurisé', desc: 'En ligne ou à la livraison' },
-    { title: 'Produits sélectionnés', desc: 'Avec soin' },
-    { title: 'Service client', desc: 'À votre écoute' }
-  ];
-
   ngOnInit(): void {
     this.load();
+  }
+
+  ngAfterViewChecked(): void {
+    this.watchPreview();
+  }
+
+  ngOnDestroy(): void {
+    this.previewObserver?.disconnect();
+  }
+
+  private watchPreview(): void {
+    const canvas = this.canvas?.nativeElement;
+    const frame = this.frame?.nativeElement;
+    if (!canvas || !frame || canvas === this.observedCanvas) return;
+    this.previewObserver?.disconnect();
+    this.observedCanvas = canvas;
+    this.previewObserver = new ResizeObserver(() => this.fitPreview());
+    this.previewObserver.observe(canvas);
+    this.previewObserver.observe(frame);
+    this.fitPreview();
+  }
+
+  private fitPreview(): void {
+    if (this.fitQueued) return;
+    this.fitQueued = true;
+    queueMicrotask(() => {
+      this.fitQueued = false;
+      const frame = this.frame?.nativeElement;
+      const canvas = this.canvas?.nativeElement;
+      if (!frame || !canvas) return;
+      const scale = Math.min(1, Math.max(0.22, frame.clientWidth / 1200));
+      const height = Math.max(1, Math.ceil(canvas.scrollHeight * scale));
+      if (Math.abs(scale - this.scale) < 0.005 && Math.abs(height - this.scaledHeight) < 2) return;
+      this.scale = scale;
+      this.scaledHeight = height;
+      this.cdr.detectChanges();
+    });
   }
 
   load(): void {
@@ -77,16 +117,6 @@ export class AdminHomeComponent implements OnInit {
         this.error = 'Impossible de charger le layout.';
       }
     });
-  }
-
-  activeSlide(): HomeSlide | null {
-    const list = this.form.hero_slides || [];
-    if (!list.length) return null;
-    return list[Math.min(this.previewSlide, list.length - 1)];
-  }
-
-  visibleSections(): HomeSection[] {
-    return (this.form.sections || []).filter((s) => s.enabled);
   }
 
   addSlide(): void {

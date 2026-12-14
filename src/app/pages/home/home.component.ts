@@ -1,8 +1,8 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, Input, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../services/api.service';
-import { HomeLayoutService } from '../../services/home-layout.service';
+import { HomeLayout, HomeLayoutService } from '../../services/home-layout.service';
 import { RevealDirective } from '../../directives/reveal.directive';
 
 interface SiteStatus {
@@ -35,7 +35,16 @@ const MODE_CONFIG: Record<string, { title: string; subtitle: string; icon: strin
 })
 export class HomeComponent implements OnInit {
   private api = inject(ApiService);
-  home = inject(HomeLayoutService);
+  private home = inject(HomeLayoutService);
+
+  /** Admin draft. When set, the page renders this layout instead of the saved one. */
+  @Input() preview = false;
+  @Input() layoutOverride: HomeLayout | null = null;
+  @Input() set previewSlide(index: number) {
+    const n = this.slides().length;
+    if (!n) return;
+    this.slideIndex.set(Math.min(Math.max(index || 0, 0), n - 1));
+  }
 
   status = signal<SiteStatus | null>(null);
   private bg = signal('#FFF7FB');
@@ -50,9 +59,14 @@ export class HomeComponent implements OnInit {
     { title: 'Service client', desc: 'À votre écoute', icon: 'heart' }
   ];
 
+  page(): HomeLayout {
+    return this.layoutOverride ?? this.home.layout();
+  }
+
   ngOnInit(): void {
-    this.home.load().subscribe();
+    if (!this.preview) this.home.load().subscribe();
     this.loadCategories();
+    if (this.preview) return;
 
     if (typeof window !== 'undefined') {
       const w = window as any;
@@ -107,13 +121,13 @@ export class HomeComponent implements OnInit {
   }
 
   slides() {
-    return this.home.layout().hero_slides;
+    return this.page().hero_slides;
   }
 
   categoryCards(): HomeCategoryCard[] {
     const dynamic = this.dynamicCategories();
     if (dynamic.length) return dynamic;
-    return (this.home.layout().categories || []).map((c) => ({
+    return (this.page().categories || []).map((c) => ({
       image: c.image || '',
       title: c.title || '',
       link: c.link || '/products'
@@ -143,7 +157,7 @@ export class HomeComponent implements OnInit {
   }
 
   collections() {
-    return this.home.layout().collections;
+    return this.page().collections;
   }
 
   visibleCollections() {
