@@ -1,0 +1,96 @@
+.page-header { margin-bottom: 32px; }
+.page-header h1 { font-size: 28px; font-weight: 800; color: #1A1D26; }
+.subtitle { color: #8B90A0; font-size: 14px; margin-top: 4px; }
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.status-card {
+  background: white;
+  border: 2px solid #E4E7ED;
+  border-radius: 16px;
+  padding: 24px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  text-align: center;
+  font: inherit;
+  color: inherit;
+}
+
+.status-card:hover {
+  border-color: #C4C8D4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.status-card.active {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, white 0%, color-mix(in srgb, var(--accent) 6%, white) 100%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.status-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 28px;
+}
+
+.status-card h3 { font-size: 16px; font-weight: 700; color: #1A1D26; margin-bottom: 6px; }
+.status-card p { font-size: 13px; color: #8B90A0; line-height: 1.4; }
+
+.active-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.status-form {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.status-form h2 { font-size: 18px; font-weight: 700; color: #1A1D26; margin-bottom: 8px; }
+.hint { color: #8B90A0; font-size: 14px; margin-bottom: 16px; }
+
+.form-actions { display: flex; gap: 12px; margin-top: 8px; }
+
+.btn-save {
+  background: #A00812;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-save:disabled { opacity: 0.6; cursor: default; }
+.save-success { margin-top: 12px; color: #2E7D32; font-size: 14px; font-weight: 600; }
+.save-error { margin-top: 12px; color: #A00812; font-size: 14px; font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .status-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

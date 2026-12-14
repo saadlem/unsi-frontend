@@ -1,0 +1,49 @@
+<div class="page-header">
+  <div>
+    <h1>Habillages</h1>
+    <p class="subtitle">Activez un habillage saisonnier pour la boutique. Un seul peut être en ligne.</p>
+  </div>
+</div>
+
+<div class="status-grid">
+  @for (skin of options; track skin.value) {
+    <button
+      type="button"
+      class="status-card"
+      [class.active]="selected === skin.value"
+      [style.--accent]="skin.color"
+      (click)="select(skin.value)"
+    >
+      <div class="status-icon" [style.background]="skin.bg">
+        <span>{{ skin.icon }}</span>
+      </div>
+      <h3>{{ skin.label }}</h3>
+      <p>{{ skin.desc }}</p>
+      @if (selected === skin.value) {
+        <span class="active-badge">Activé</span>
+      }
+    </button>
+  }
+</div>
+
+<div class="status-form">
+  <h2>{{ selected === 'none' ? 'Thème habituel' : 'Habillage sélectionné' }}</h2>
+  <p class="hint">
+    @if (selected === 'none') {
+      La boutique garde ses couleurs UNSI. Enregistrez pour retirer l’habillage en cours.
+    } @else {
+      Les visiteurs verront cet habillage sur l’accueil, le catalogue et les pages de la boutique.
+    }
+  </p>
+  <div class="form-actions">
+    <button type="button" class="btn-save" (click)="save()" [disabled]="saving">
+      {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+    </button>
+  </div>
+  @if (saved) {
+    <div class="save-success">Enregistré. L’habillage est en ligne sur la boutique.</div>
+  }
+  @if (error) {
+    <div class="save-error">{{ error }}</div>
+  }
+</div>

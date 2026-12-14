@@ -86,6 +86,8 @@ const ADMIN = {
 };
 
 let siteStatus = { mode: 'live', title: '', message: '', icon: '', color: '' };
+let siteSkin = { skin: 'none' };
+const SITE_SKINS = ['none', 'christmas', 'ramadan', 'eid_fitr', 'eid_adha'];
 let banner = { enabled: false, text: 'Welcome to UNSI', link: '/products' };
 let newsletterSubscribers = [];
 let customShapes = [
@@ -505,6 +507,7 @@ app.get('/api/blog/:slug', (req, res) => {
 });
 
 app.get('/api/site-status', (_req, res) => res.json(siteStatus));
+app.get('/api/site-skin', (_req, res) => res.json(siteSkin));
 app.get('/api/banner', (_req, res) => res.json(banner));
 app.get('/api/instagram-posts', (_req, res) =>
   res.json(instagramPosts.filter((p) => p.active !== 0))
@@ -619,6 +622,14 @@ app.get('/api/admin/site-status', (_req, res) => res.json(siteStatus));
 app.put('/api/admin/site-status', (req, res) => {
   siteStatus = { ...siteStatus, ...req.body };
   res.json(siteStatus);
+});
+
+app.get('/api/admin/site-skin', (_req, res) => res.json(siteSkin));
+app.put('/api/admin/site-skin', (req, res) => {
+  const skin = String(req.body?.skin || 'none');
+  if (!SITE_SKINS.includes(skin)) return res.status(400).json({ error: 'Invalid skin' });
+  siteSkin = { skin };
+  res.json(siteSkin);
 });
 
 app.get('/api/admin/banner', (_req, res) => res.json(banner));

@@ -8,6 +8,7 @@ import { filter, map } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ApiService } from './services/api.service';
 import { BackgroundMusicService } from './services/background-music.service';
+import { SkinService } from './services/skin.service';
 
 declare global {
   interface Window {
@@ -28,6 +29,7 @@ export class AppComponent implements OnInit {
   private viewport = inject(ViewportScroller);
   private api = inject(ApiService);
   readonly music = inject(BackgroundMusicService);
+  readonly skins = inject(SkinService);
 
   hideLayout = toSignal(
     this.router.events.pipe(
@@ -55,6 +57,7 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     this.music.init();
+    this.skins.init();
 
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))

@@ -1,4 +1,7 @@
 @if (!hideLayout()) {
+  @if (skins.skin() !== 'none') {
+    <div class="skin-ribbon" [attr.data-skin]="skins.skin()">{{ skins.label() }}</div>
+  }
   <app-promo-banner />
   <app-header />
 }

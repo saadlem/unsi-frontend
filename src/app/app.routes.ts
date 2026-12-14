@@ -17,6 +17,7 @@ import { AdminStatsComponent } from './admin/admin-stats/admin-stats.component';
 import { AdminHomeComponent } from './admin/admin-home/admin-home.component';
 import { AdminShippingComponent } from './admin/admin-shipping/admin-shipping.component';
 import { AdminCredentialsComponent } from './admin/admin-credentials/admin-credentials.component';
+import { AdminSkinsComponent } from './admin/admin-skins/admin-skins.component';
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 import { siteStatusGuard } from './guards/site-status.guard';
@@ -58,6 +59,7 @@ export const routes: Routes = [
       { path: 'orders/:id', component: AdminOrderDetailComponent },
       { path: 'discounts', component: AdminDiscountsComponent },
       { path: 'site-status', component: AdminSiteStatusComponent },
+      { path: 'skins', component: AdminSkinsComponent },
       { path: 'banner', component: AdminBannerComponent },
       { path: 'pages', component: AdminPagesComponent },
       { path: 'histoire', component: AdminHistoireComponent },

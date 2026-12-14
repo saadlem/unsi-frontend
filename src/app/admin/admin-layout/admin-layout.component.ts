@@ -13,7 +13,8 @@ const SITE_PREFIXES = [
   '/admin/histoire',
   '/admin/banner',
   '/admin/blog',
-  '/admin/site-status'
+  '/admin/site-status',
+  '/admin/skins'
 ];
 
 @Component({

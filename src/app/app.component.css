@@ -10,6 +10,37 @@ main {
   z-index: 1;
 }
 
+.skin-ribbon {
+  position: relative;
+  z-index: 220;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+}
+
+.skin-ribbon[data-skin='christmas'] {
+  background: linear-gradient(90deg, #0F3D2E, #1B4D3E 40%, #8C1D18 100%);
+  color: #F6E7C1;
+}
+
+.skin-ribbon[data-skin='ramadan'] {
+  background: linear-gradient(90deg, #121A33, #1B2A4A 55%, #8A6A2F);
+  color: #F6E7C1;
+}
+
+.skin-ribbon[data-skin='eid_fitr'] {
+  background: linear-gradient(90deg, #145C38, #1F7A4D 50%, #C6A15B);
+  color: #FFF8EA;
+}
+
+.skin-ribbon[data-skin='eid_adha'] {
+  background: linear-gradient(90deg, #6E2E26, #8C3A2F 48%, #C4A574);
+  color: #FFF6EA;
+}
+
 .adsense-matched {
   width: min(1100px, calc(100% - 2rem));
   margin: 2rem auto 0;
