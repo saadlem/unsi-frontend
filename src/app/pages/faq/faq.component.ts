@@ -15,7 +15,7 @@ export class FaqComponent implements OnInit {
   ngOnInit(): void {
     this.seo.updateTags({
       title: 'Questions Fréquentes',
-      description: 'FAQ : commandes, retours et informations pratiques.'
+      description: 'FAQ : commandes, retours et informations pratiques.',
       url: '/faq'
     });
   }
