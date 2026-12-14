@@ -142,17 +142,17 @@
           <ul>
             @if (isOn('products')) {
               <li>
-                <a routerLink="/" fragment="creations" [queryParams]="{ type: 'unique' }">
+                <a routerLink="/products" [queryParams]="{ type: 'unique' }">
                   {{ 'footer.unique' | t }}
                 </a>
               </li>
               <li>
-                <a routerLink="/" fragment="creations" [queryParams]="{ type: 'collection' }">
+                <a routerLink="/products" [queryParams]="{ type: 'collection' }">
                   {{ 'footer.collections' | t }}
                 </a>
               </li>
               <li>
-                <a routerLink="/" fragment="creations">
+                <a routerLink="/products">
                   {{ 'footer.allProducts' | t }}
                 </a>
               </li>
