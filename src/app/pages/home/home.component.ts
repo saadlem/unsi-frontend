@@ -13,6 +13,13 @@ interface SiteStatus {
   color: string;
 }
 
+interface HomeCategoryCard {
+  image: string;
+  title: string;
+  link: string;
+  queryParams?: Record<string, string>;
+}
+
 const MODE_CONFIG: Record<string, { title: string; subtitle: string; icon: string; color: string; bg: string }> = {
   maintenance: { title: 'Site en maintenance', subtitle: 'Nous revenons très bientôt', icon: '🔧', color: '#F57F17', bg: '#FFF8E1' },
   coming_soon: { title: 'Bientôt disponible', subtitle: 'Quelque chose d\'incroyable arrive', icon: '🚀', color: '#B83258', bg: '#FFE4EE' },
@@ -34,6 +41,7 @@ export class HomeComponent implements OnInit {
   private bg = signal('#FFF7FB');
   slideIndex = signal(0);
   collectionIndex = signal(0);
+  dynamicCategories = signal<HomeCategoryCard[]>([]);
 
   features = [
     { title: 'Livraison rapide', desc: 'Partout au Maroc', icon: 'truck' },
@@ -44,6 +52,7 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.home.load().subscribe();
+    this.loadCategories();
 
     if (typeof window !== 'undefined') {
       const w = window as any;
@@ -72,12 +81,43 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  private loadCategories(): void {
+    this.api.getCategories().subscribe({
+      next: (rows: any[]) => {
+        const dynamic = (Array.isArray(rows) ? rows : [])
+          .map((c: any) => {
+            const name = String(c?.name || '').trim();
+            if (!name) return null;
+            return {
+              image: String(c?.image || '').trim(),
+              title: name,
+              link: '/products',
+              queryParams: { category: name }
+            } as HomeCategoryCard;
+          })
+          .filter((c): c is HomeCategoryCard => !!c);
+        this.dynamicCategories.set(dynamic);
+      },
+      error: () => this.dynamicCategories.set([])
+    });
+  }
+
   getStatusBg(): string {
     return this.bg();
   }
 
   slides() {
     return this.home.layout().hero_slides;
+  }
+
+  categoryCards(): HomeCategoryCard[] {
+    const dynamic = this.dynamicCategories();
+    if (dynamic.length) return dynamic;
+    return (this.home.layout().categories || []).map((c) => ({
+      image: c.image || '',
+      title: c.title || '',
+      link: c.link || '/products'
+    }));
   }
 
   activeSlide() {

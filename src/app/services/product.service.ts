@@ -63,18 +63,46 @@ export class ProductService {
   private normalize(p: any): Product {
     const stock = Number(p?.stock) || 0;
     const image = p?.image || p?.image_url || '';
+    const images = this.normalizeImages(p?.images ?? p?.images_json, image);
     return {
       id: Number(p?.id),
       name: p?.name || '',
       description: p?.description || '',
+      details: p?.details || '',
       price: Number(p?.price) || 0,
-      image,
+      image: image || images[0] || '',
+      images,
       category: p?.category || 'Table',
       kind: this.normalizeKind(p?.kind ?? p?.product_type ?? p?.type),
       rating: Number(p?.rating) || 0,
       stock,
       inStock: p?.inStock ?? stock > 0
     };
+  }
+
+  private normalizeImages(value: unknown, cover: string): string[] {
+    let list: string[] = [];
+    if (Array.isArray(value)) {
+      list = value.map((u) => String(u || '').trim()).filter(Boolean);
+    } else if (typeof value === 'string') {
+      const raw = value.trim();
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            list = parsed.map((u) => String(u || '').trim()).filter(Boolean);
+          } else if (raw.startsWith('http') || raw.startsWith('/')) {
+            list = [raw];
+          }
+        } catch {
+          if (raw.startsWith('http') || raw.startsWith('/')) list = [raw];
+        }
+      }
+    }
+    const main = String(cover || '').trim();
+    const extras = list.filter((u) => u && u !== main);
+    const first = main || extras[0] || '';
+    return [first, ...extras.filter((u) => u !== first)].filter(Boolean);
   }
 
   private normalizeKind(value: unknown): ProductKind {

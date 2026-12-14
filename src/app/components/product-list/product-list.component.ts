@@ -74,11 +74,18 @@ export class ProductListComponent implements OnInit {
     this.route.queryParamMap.subscribe((params) => {
       const type = params.get('type');
       this.selectedKind.set(type === 'unique' || type === 'collection' ? type : 'all');
+      const category = (params.get('category') || '').trim();
+      if (category) this.selectedCategory.set(category);
     });
 
     this.productService.getProducts().subscribe((list) => {
       this.allProducts.set(list);
-      this.categories.set(['All', ...new Set(list.map((p) => p.category).filter(Boolean))]);
+      const names = [...new Set(list.map((p) => p.category).filter(Boolean))];
+      this.categories.set(['All', ...names]);
+      const selected = this.selectedCategory();
+      if (selected !== 'All' && !names.includes(selected)) {
+        this.selectedCategory.set('All');
+      }
       this.loaded.set(true);
     });
   }
@@ -86,15 +93,28 @@ export class ProductListComponent implements OnInit {
   filterByKind(kind: KindFilter): void {
     this.selectedKind.set(kind);
     // Update URL without triggering router scroll-to-top
+    const category = this.selectedCategory();
+    const queryParams: Record<string, string> = {};
+    if (kind !== 'all') queryParams['type'] = kind;
+    if (category && category !== 'All') queryParams['category'] = category;
     const tree = this.router.createUrlTree([], {
       relativeTo: this.route,
-      queryParams: kind === 'all' ? {} : { type: kind }
+      queryParams
     });
     this.location.replaceState(this.router.serializeUrl(tree));
   }
 
   filterByCategory(category: string): void {
     this.selectedCategory.set(category);
+    const kind = this.selectedKind();
+    const queryParams: Record<string, string> = {};
+    if (kind !== 'all') queryParams['type'] = kind;
+    if (category && category !== 'All') queryParams['category'] = category;
+    const tree = this.router.createUrlTree([], {
+      relativeTo: this.route,
+      queryParams
+    });
+    this.location.replaceState(this.router.serializeUrl(tree));
   }
 
   onSearch(term: string): void {

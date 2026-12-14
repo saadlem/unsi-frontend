@@ -73,7 +73,7 @@
       } @else if (section.type === 'categories') {
         <section class="home-categories" appReveal>
           <div class="cat-grid">
-            @for (cat of home.layout().categories; track $index) {
+            @for (cat of categoryCards(); track $index) {
               @if (isExternal(cat.link)) {
                 <a class="cat-card" [href]="cat.link" target="_blank" rel="noopener">
                   <div class="cat-media" [class.is-placeholder]="!cat.image">
@@ -85,7 +85,7 @@
                   <span [style.color]="section.card_link">Découvrir →</span>
                 </a>
               } @else {
-                <a class="cat-card" [routerLink]="cat.link || '/products'">
+                <a class="cat-card" [routerLink]="cat.link || '/products'" [queryParams]="cat.queryParams || null">
                   <div class="cat-media" [class.is-placeholder]="!cat.image">
                     @if (cat.image) {
                       <img [src]="cat.image" [alt]="cat.title" />

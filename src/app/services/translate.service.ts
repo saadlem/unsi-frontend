@@ -114,7 +114,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'pd.details': 'Détails',
     'pd.added': 'Ajouté au panier',
     'pd.notFound': 'Produit introuvable',
-    'pd.deliverySendit': 'Livraison via Sendit partout au Maroc',
+    'pd.deliverySendit': 'Livraison partout au Maroc',
 
     // Cart
     'wishlist.title': 'Mes favoris',
@@ -475,7 +475,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'pd.details': 'Details',
     'pd.added': 'Added to cart',
     'pd.notFound': 'Product not found',
-    'pd.deliverySendit': 'Delivery via Sendit across Morocco',
+    'pd.deliverySendit': 'Delivery across Morocco',
     'wishlist.title': 'My wishlist',
     'wishlist.tag': 'Wishlist',
     'wishlist.subtitle': 'All the products you loved in one place',
@@ -826,7 +826,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'pd.details': 'التفاصيل',
     'pd.added': 'تمت الإضافة إلى السلة',
     'pd.notFound': 'المنتج غير موجود',
-    'pd.deliverySendit': 'التوصيل عبر Sendit في جميع أنحاء المغرب',
+    'pd.deliverySendit': 'التوصيل في جميع أنحاء المغرب',
     'wishlist.title': 'مفضلتي',
     'wishlist.tag': 'المفضلة',
     'wishlist.subtitle': 'اعثر على كل المنتجات التي أعجبتك',
