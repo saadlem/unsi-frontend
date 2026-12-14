@@ -13,7 +13,6 @@ export interface Product {
   category: string;
   /** Pièce seule vs ensemble / collection. */
   kind: ProductKind;
-  rating: number;
   stock: number;
   inStock: boolean;
 }

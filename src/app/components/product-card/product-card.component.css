@@ -149,16 +149,6 @@
   font-family: 'Outfit', sans-serif;
 }
 
-.card-rating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  color: var(--text-muted);
-  font-weight: 500;
-  font-family: 'Outfit', sans-serif;
-}
-
 .add-btn {
   display: flex;
   align-items: center;

@@ -40,7 +40,6 @@ export class AdminProductsComponent implements OnInit {
       images: [] as string[],
       category: 'Céramique',
       kind: 'unique',
-      rating: 0,
       stock: 0
     };
   }
@@ -145,6 +144,7 @@ export class AdminProductsComponent implements OnInit {
       ...this.form,
       images: this.galleryImages()
     };
+    delete payload.rating;
     if (this.editingProduct) {
       this.api.adminUpdateProduct(this.editingProduct.id, payload).subscribe({
         next: () => {

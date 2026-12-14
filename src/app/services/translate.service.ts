@@ -99,8 +99,6 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'products.inStock': 'En stock',
     'products.outOfStock': 'Rupture de stock',
     'products.details': 'Voir les détails',
-    'products.rating': 'Note',
-
     // Product Detail
     'pd.back': 'Retour aux produits',
     'pd.desc': 'Description',
@@ -462,7 +460,6 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'products.inStock': 'In stock',
     'products.outOfStock': 'Out of stock',
     'products.details': 'View details',
-    'products.rating': 'Rating',
     'pd.back': 'Back to products',
     'pd.desc': 'Description',
     'pd.addCart': 'Add to cart',
@@ -813,7 +810,6 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'products.inStock': 'متوفر',
     'products.outOfStock': 'غير متوفر',
     'products.details': 'عرض التفاصيل',
-    'products.rating': 'التقييم',
     'pd.back': 'العودة للمنتجات',
     'pd.desc': 'الوصف',
     'pd.addCart': 'أضف إلى السلة',

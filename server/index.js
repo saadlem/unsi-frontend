@@ -108,7 +108,6 @@ let products = [
     stock: 24,
     image: 'assets/products/mug.jpg',
     image_url: 'assets/products/mug.jpg',
-    rating: 4.9,
     active: 1
   },
   {
@@ -121,7 +120,6 @@ let products = [
     stock: 18,
     image: 'assets/products/bowl.jpg',
     image_url: 'assets/products/bowl.jpg',
-    rating: 4.8,
     active: 1
   },
   {
@@ -134,7 +132,6 @@ let products = [
     stock: 14,
     image: 'assets/products/vase.jpg',
     image_url: 'assets/products/vase.jpg',
-    rating: 4.7,
     active: 1
   },
   {
@@ -147,7 +144,6 @@ let products = [
     stock: 30,
     image: 'assets/products/candle.jpg',
     image_url: 'assets/products/candle.jpg',
-    rating: 4.9,
     active: 1
   },
   {
@@ -160,7 +156,6 @@ let products = [
     stock: 12,
     image: 'assets/products/plates.jpg',
     image_url: 'assets/products/plates.jpg',
-    rating: 4.8,
     active: 1
   },
   {
@@ -173,7 +168,6 @@ let products = [
     stock: 9,
     image: 'assets/products/throw.jpg',
     image_url: 'assets/products/throw.jpg',
-    rating: 4.6,
     active: 1
   },
   {
@@ -186,7 +180,6 @@ let products = [
     stock: 11,
     image: 'assets/products/tray.jpg',
     image_url: 'assets/products/tray.jpg',
-    rating: 4.7,
     active: 1
   },
   {
@@ -199,7 +192,6 @@ let products = [
     stock: 10,
     image: 'assets/products/pitcher.jpg',
     image_url: 'assets/products/pitcher.jpg',
-    rating: 4.8,
     active: 1
   },
   {
@@ -212,7 +204,6 @@ let products = [
     stock: 22,
     image: 'assets/products/espresso.jpg',
     image_url: 'assets/products/espresso.jpg',
-    rating: 4.9,
     active: 1
   },
   {
@@ -225,7 +216,6 @@ let products = [
     stock: 16,
     image: 'assets/products/jar.jpg',
     image_url: 'assets/products/jar.jpg',
-    rating: 4.7,
     active: 1
   },
   {
@@ -238,7 +228,6 @@ let products = [
     stock: 4,
     image: 'assets/products/mug.jpg',
     image_url: 'assets/products/mug.jpg',
-    rating: 5,
     active: 1
   },
   {
@@ -251,7 +240,6 @@ let products = [
     stock: 7,
     image: 'assets/products/candle.jpg',
     image_url: 'assets/products/candle.jpg',
-    rating: 4.8,
     active: 1
   }
 ];
@@ -458,19 +446,20 @@ app.get('/api/customers/orders', (req, res) => {
 });
 
 function mapProduct(p) {
-  const image = p.image || p.image_url || '';
-  const stock = Number(p.stock) || 0;
-  const rawKind = String(p.kind || p.product_type || p.type || 'unique').toLowerCase();
+  const rest = { ...p };
+  delete rest.rating;
+  const image = rest.image || rest.image_url || '';
+  const stock = Number(rest.stock) || 0;
+  const rawKind = String(rest.kind || rest.product_type || rest.type || 'unique').toLowerCase();
   const kind = ['collection', 'collections', 'set', 'coffret'].includes(rawKind)
     ? 'collection'
     : 'unique';
   return {
-    ...p,
+    ...rest,
     image,
-    image_url: p.image_url || image,
+    image_url: rest.image_url || image,
     stock,
     inStock: stock > 0,
-    rating: Number(p.rating) || 0,
     kind
   };
 }
@@ -941,8 +930,6 @@ app.get('/sitemap.xml', (_req, res) => {
     { loc: '/blog', priority: '0.9', changefreq: 'weekly' },
     { loc: '/infos', priority: '0.6', changefreq: 'monthly' },
     { loc: '/notre-histoire', priority: '0.6', changefreq: 'monthly' },
-    { loc: '/livraison', priority: '0.5', changefreq: 'monthly' },
-    { loc: '/paiement', priority: '0.5', changefreq: 'monthly' },
     { loc: '/faq', priority: '0.5', changefreq: 'monthly' },
     ...products
       .filter((p) => p.active !== 0)

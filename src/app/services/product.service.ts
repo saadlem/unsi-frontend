@@ -74,7 +74,6 @@ export class ProductService {
       images,
       category: p?.category || 'Table',
       kind: this.normalizeKind(p?.kind ?? p?.product_type ?? p?.type),
-      rating: Number(p?.rating) || 0,
       stock,
       inStock: p?.inStock ?? stock > 0
     };

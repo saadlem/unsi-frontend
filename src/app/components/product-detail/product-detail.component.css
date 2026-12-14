@@ -141,19 +141,6 @@
   margin: 0 0 12px;
 }
 
-.detail-rating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 16px;
-}
-
-.detail-rating span {
-  margin-left: 8px;
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
 .detail-price {
   font-size: 36px;
   font-weight: 800;

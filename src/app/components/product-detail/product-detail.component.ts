@@ -66,14 +66,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
                   ? 'https://schema.org/InStock'
                   : 'https://schema.org/OutOfStock',
                 itemCondition: 'https://schema.org/NewCondition'
-              },
-              aggregateRating: prod.rating
-                ? {
-                    '@type': 'AggregateRating',
-                    ratingValue: prod.rating,
-                    reviewCount: 1
-                  }
-                : undefined
+              }
             }
           });
         }
