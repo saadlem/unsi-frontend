@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { Product } from '../../models/product.model';
@@ -14,7 +14,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.css'
 })
-export class ProductDetailComponent implements OnInit {
+export class ProductDetailComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private productService = inject(ProductService);
   private seo = inject(SeoService);
@@ -25,6 +25,8 @@ export class ProductDetailComponent implements OnInit {
   added = false;
   loading = true;
   activeImage = '';
+  private autoSlideTimer: ReturnType<typeof setInterval> | null = null;
+  private autoSlidePaused = false;
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -34,6 +36,7 @@ export class ProductDetailComponent implements OnInit {
         this.loading = false;
         if (this.product) {
           this.activeImage = this.gallery()[0] || this.product.image || '';
+          this.startAutoSlide();
           const prod = this.product;
           const images = this.gallery().map((img) =>
             img.startsWith('http') ? img : `https://unsi.ma${img.startsWith('/') ? '' : '/'}${img}`
@@ -79,6 +82,10 @@ export class ProductDetailComponent implements OnInit {
     });
   }
 
+  ngOnDestroy(): void {
+    this.stopAutoSlide();
+  }
+
   gallery(): string[] {
     if (!this.product) return [];
     const list = Array.isArray(this.product.images) ? this.product.images : [];
@@ -88,6 +95,39 @@ export class ProductDetailComponent implements OnInit {
 
   selectImage(url: string): void {
     this.activeImage = url;
+    this.restartAutoSlide();
+  }
+
+  private startAutoSlide(): void {
+    this.stopAutoSlide();
+    const images = this.gallery();
+    if (images.length <= 1) return;
+    this.autoSlideTimer = setInterval(() => {
+      if (this.autoSlidePaused) return;
+      const imgs = this.gallery();
+      if (imgs.length <= 1) return;
+      const idx = Math.max(0, imgs.indexOf(this.activeImage));
+      this.activeImage = imgs[(idx + 1) % imgs.length];
+    }, 3500);
+  }
+
+  private stopAutoSlide(): void {
+    if (this.autoSlideTimer) {
+      clearInterval(this.autoSlideTimer);
+      this.autoSlideTimer = null;
+    }
+  }
+
+  private restartAutoSlide(): void {
+    this.startAutoSlide();
+  }
+
+  pauseAutoSlide(): void {
+    this.autoSlidePaused = true;
+  }
+
+  resumeAutoSlide(): void {
+    this.autoSlidePaused = false;
   }
 
   detailParagraphs(): string[] {
