@@ -42,7 +42,7 @@ export class ProductService {
     return this.products$;
   }
 
-  private collectionToProduct(c: Collection): Product {
+  collectionToProduct(c: Collection): Product {
     return {
       id: c.id,
       name: c.name,

@@ -110,24 +110,7 @@ export class CollectionDetailComponent implements OnInit, OnDestroy {
 
   addToCart(): void {
     if (!this.collection || !this.collection.inStock) return;
-    const product = this.productService['collectionToProduct']
-      ? (this.productService as any).collectionToProduct(this.collection)
-      : {
-          id: this.collection.id,
-          name: this.collection.name,
-          description: this.collection.description,
-          details: this.collection.details,
-          price: this.collection.price,
-          image: this.collection.image,
-          images: this.collection.images,
-          category: this.collection.category || 'Collection',
-          kind: 'collection' as const,
-          stock: this.collection.stock,
-          inStock: this.collection.inStock,
-          collectionId: this.collection.id,
-          collectionItems: this.collection.items,
-          isBundle: true
-        };
+    const product = this.productService.collectionToProduct(this.collection);
     const max = this.maxQty();
     const qty = Math.max(1, Math.min(this.quantity, max || this.quantity));
     for (let i = 0; i < qty; i++) this.cartService.addToCart(product);
