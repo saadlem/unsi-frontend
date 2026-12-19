@@ -50,7 +50,6 @@ export class AdminCollectionsComponent implements OnInit {
       price: 0,
       image: '',
       images: [] as string[],
-      category: 'Collection',
       active: true,
       items: [] as PiecePick[]
     };
@@ -96,7 +95,6 @@ export class AdminCollectionsComponent implements OnInit {
       price: Number(col.price) || 0,
       image: main,
       images: images.filter((u: string) => u && u !== main),
-      category: col.category || 'Collection',
       active: col.active !== false,
       items: (col.items || []).map((it: any) => ({
         product_id: Number(it.product_id),
@@ -215,7 +213,7 @@ export class AdminCollectionsComponent implements OnInit {
       price: Number(this.form.price) || 0,
       image: this.form.image,
       images: this.galleryImages(),
-      category: this.form.category || 'Collection',
+      category: 'Collection',
       active: !!this.form.active,
       items: this.form.items.map((it: PiecePick) => ({ product_id: it.product_id, quantity: it.quantity }))
     };

@@ -15,9 +15,10 @@
             <div class="item-info">
               <h3>{{ item.product.name }}</h3>
               <span class="item-category">
-                {{ item.product.category }}
                 @if (item.product.isBundle) {
-                  · {{ item.product.collectionItems?.length || 0 }} pièces
+                  Collection · {{ item.product.collectionItems?.length || 0 }} pièces
+                } @else {
+                  {{ item.product.category }}
                 }
               </span>
               <p class="item-price">{{ item.product.price | number:'1.2-2' }} {{ 'common.mad' | t }}</p>
