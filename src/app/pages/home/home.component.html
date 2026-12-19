@@ -12,7 +12,7 @@
 <div class="home-page">
   @for (section of page().sections; track section.id) {
     @if (section.enabled) {
-      @if (section.comingSoon) {
+      @if (section.comingSoon && section.type !== 'collections' && section.type !== 'categories') {
         <section class="home-soon" appReveal [style.border-color]="section.accent">
           <strong [style.color]="section.title_color">{{ section.label || section.title || 'Section' }}</strong>
           <span [style.color]="section.accent">Coming soon</span>
@@ -71,6 +71,7 @@
           }
         </section>
       } @else if (section.type === 'categories') {
+        @if (categoryCards().length > 0) {
         <section class="home-categories" appReveal>
           <div class="cat-grid">
             @for (cat of categoryCards(); track $index) {
@@ -98,41 +99,30 @@
             }
           </div>
         </section>
+        }
       } @else if (section.type === 'collections') {
-        <section class="home-collections" id="collections" appReveal>
-          <div class="section-rule">
-            <span class="rule" [style.background]="section.accent"></span>
-            <h2 [style.color]="section.title_color">Nos collections</h2>
-            <span class="rule" [style.background]="section.accent"></span>
-          </div>
-          <p class="section-lead" [style.color]="section.text_color">Des univers de couleurs pour habiller votre table et votre intérieur.</p>
-          <div class="collections-row">
-            @for (col of visibleCollections(); track $index) {
-              @if (isExternal(col.link)) {
-                <a class="collection-card" [href]="col.link" target="_blank" rel="noopener">
+        @if (collections().length > 0) {
+          <section class="home-collections" id="collections" appReveal>
+            <div class="section-rule">
+              <span class="rule" [style.background]="section.accent"></span>
+              <h2 [style.color]="section.title_color">Nos collections</h2>
+              <span class="rule" [style.background]="section.accent"></span>
+            </div>
+            <p class="section-lead" [style.color]="section.text_color">Des univers de couleurs pour habiller votre table et votre intérieur.</p>
+            <div class="collections-row">
+              @for (col of collections(); track col.id) {
+                <a class="collection-card" [routerLink]="['/collection', col.id]">
                   <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
                     <div class="collection-copy">
-                      <h3>{{ col.title }}</h3>
-                      <span>Découvrir →</span>
-                    </div>
-                  </div>
-                </a>
-              } @else {
-                <a class="collection-card" [routerLink]="col.link || '/products'">
-                  <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
-                    <div class="collection-copy">
-                      <h3>{{ col.title }}</h3>
-                      <span>Découvrir →</span>
+                      <h3>{{ col.name }}</h3>
+                      <span>{{ col.pieces_count || (col.items.length || 0) }} pièces · Découvrir →</span>
                     </div>
                   </div>
                 </a>
               }
-            }
-            @if (collections().length > 4) {
-              <button type="button" class="collections-next" (click)="nextCollections()" aria-label="Collections suivantes">›</button>
-            }
-          </div>
-        </section>
+            </div>
+          </section>
+        }
       } @else if (section.type === 'features') {
         <section class="home-features" appReveal>
           @for (f of features; track f.title) {

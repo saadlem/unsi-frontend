@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { HomeLayout, HomeLayoutService } from '../../services/home-layout.service';
+import { CollectionService } from '../../services/collection.service';
+import { Collection } from '../../models/product.model';
 import { RevealDirective } from '../../directives/reveal.directive';
 
 interface SiteStatus {
@@ -36,6 +38,7 @@ const MODE_CONFIG: Record<string, { title: string; subtitle: string; icon: strin
 export class HomeComponent implements OnInit {
   private api = inject(ApiService);
   private home = inject(HomeLayoutService);
+  private collectionService = inject(CollectionService);
 
   /** Admin draft. When set, the page renders this layout instead of the saved one. */
   @Input() preview = false;
@@ -49,8 +52,8 @@ export class HomeComponent implements OnInit {
   status = signal<SiteStatus | null>(null);
   private bg = signal('#FFF7FB');
   slideIndex = signal(0);
-  collectionIndex = signal(0);
   dynamicCategories = signal<HomeCategoryCard[]>([]);
+  publishedCollections = signal<Collection[]>([]);
 
   features = [
     { title: 'Livraison rapide', desc: 'Partout au Maroc', icon: 'truck' },
@@ -66,6 +69,7 @@ export class HomeComponent implements OnInit {
   ngOnInit(): void {
     if (!this.preview) this.home.load().subscribe();
     this.loadCategories();
+    this.loadCollections();
     if (this.preview) return;
 
     if (typeof window !== 'undefined') {
@@ -116,6 +120,13 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  private loadCollections(): void {
+    this.collectionService.getCollections().subscribe({
+      next: (rows) => this.publishedCollections.set((rows || []).filter((c) => c.active !== false)),
+      error: () => this.publishedCollections.set([])
+    });
+  }
+
   getStatusBg(): string {
     return this.bg();
   }
@@ -157,20 +168,11 @@ export class HomeComponent implements OnInit {
   }
 
   collections() {
-    return this.page().collections;
+    return this.publishedCollections();
   }
 
   visibleCollections() {
-    const all = this.collections();
-    if (all.length <= 4) return all;
-    const start = this.collectionIndex() % all.length;
-    return Array.from({ length: 4 }, (_, i) => all[(start + i) % all.length]);
-  }
-
-  nextCollections(): void {
-    const n = this.collections().length;
-    if (!n) return;
-    this.collectionIndex.set((this.collectionIndex() + 1) % n);
+    return this.collections();
   }
 
   isExternal(link: string): boolean {
