@@ -14,15 +14,15 @@ import { CartService } from '../../services/cart.service';
 export class CartComponent {
   cartService = inject(CartService);
 
-  increase(productId: number, currentQty: number): void {
-    this.cartService.updateQuantity(productId, currentQty + 1);
+  increase(key: string, currentQty: number): void {
+    this.cartService.updateQuantity(key, currentQty + 1);
   }
 
-  decrease(productId: number, currentQty: number): void {
-    this.cartService.updateQuantity(productId, currentQty - 1);
+  decrease(key: string, currentQty: number): void {
+    this.cartService.updateQuantity(key, currentQty - 1);
   }
 
-  remove(productId: number): void {
-    this.cartService.removeFromCart(productId);
+  remove(key: string): void {
+    this.cartService.removeFromCart(key);
   }
 }

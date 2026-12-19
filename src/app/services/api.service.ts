@@ -52,6 +52,27 @@ export class ApiService {
     return this.http.delete(`${this.apiUrl}/admin/products/${id}`, { headers: this.getAuthHeaders() });
   }
 
+  // Admin - Collections
+  adminGetCollections(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/admin/collections`, { headers: this.getAuthHeaders() });
+  }
+
+  adminGetCollectionPieces(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/admin/collection-pieces`, { headers: this.getAuthHeaders() });
+  }
+
+  adminCreateCollection(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/admin/collections`, data, { headers: this.getAuthHeaders() });
+  }
+
+  adminUpdateCollection(id: number, data: any): Observable<any> {
+    return this.http.put(`${this.apiUrl}/admin/collections/${id}`, data, { headers: this.getAuthHeaders() });
+  }
+
+  adminDeleteCollection(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/admin/collections/${id}`, { headers: this.getAuthHeaders() });
+  }
+
   uploadImage(file: File): Observable<{ url: string }> {
     const formData = new FormData();
     formData.append('image', file);

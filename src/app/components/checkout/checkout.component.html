@@ -107,7 +107,7 @@
     <div class="order-summary">
       <h3>{{ 'cart.summary' | t }}</h3>
       <div class="summary-items">
-        @for (item of cartService.items(); track item.product.id) {
+        @for (item of cartService.items(); track item.key) {
           <div class="summary-item">
             <img [src]="item.product.image" [alt]="item.product.name" />
             <div class="summary-item-info">

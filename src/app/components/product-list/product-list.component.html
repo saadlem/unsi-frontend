@@ -42,13 +42,7 @@
     }
   </div>
 
-  @if (selectedKind() === 'collection') {
-    <div class="coming-soon" appReveal>
-      <span class="coming-soon-badge">{{ 'products.comingSoonBadge' | t }}</span>
-      <h3>{{ 'products.comingSoonTitle' | t }}</h3>
-      <p>{{ 'products.comingSoonDesc' | t }}</p>
-    </div>
-  } @else if (!loaded()) {
+  @if (!loaded()) {
     <div class="products-skeleton" aria-hidden="true">
       @for (i of [1,2,3,4,5,6]; track i) {
         <div class="sk-card"></div>

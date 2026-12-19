@@ -1,0 +1,118 @@
+@if (loading) {
+  <section class="detail-section" style="text-align:center;padding:120px 24px;color:#aaa;">
+    {{ 'common.loading' | t }}
+  </section>
+} @else if (collection) {
+  <section class="detail-section">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a routerLink="/">{{ 'nav.home' | t }}</a>
+      <span>/</span>
+      <a routerLink="/products" [queryParams]="{ type: 'collection' }">Collections</a>
+      <span>/</span>
+      <span class="current">{{ collection.name }}</span>
+    </nav>
+
+    <div class="detail-grid">
+      <div class="detail-media">
+        <div class="detail-image" (mouseenter)="pause()" (mouseleave)="resume()">
+          <img [src]="activeImage || collection.image" [alt]="collection.name" />
+        </div>
+        @if (gallery().length > 1) {
+          <div class="detail-thumbs" role="list">
+            @for (img of gallery(); track img) {
+              <button type="button" class="thumb" [class.active]="img === activeImage" (click)="selectImage(img)">
+                <img [src]="img" [alt]="collection.name" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="detail-info">
+        <div class="detail-tags">
+          <span class="chip">Collection</span>
+          <span class="chip chip-kind is-collection">{{ totalPieces() }} pièce(s)</span>
+          @if (collection.stock < 5 && collection.stock > 0) {
+            <span class="chip chip-stock">Stock limité</span>
+          }
+        </div>
+
+        <h1>{{ collection.name }}</h1>
+        <p class="detail-price">{{ collection.price | number:'1.2-2' }} MAD</p>
+        @if (collection.description) {
+          <p class="detail-desc">{{ collection.description }}</p>
+        }
+
+        <div class="detail-meta">
+          <div class="meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            {{ collection.inStock ? ('pd.inStock' | t) : ('pd.outOfStock' | t) }}
+            @if (collection.inStock) {
+              <span class="muted">({{ collection.stock }} dispo.)</span>
+            }
+          </div>
+          <div class="meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B83258" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Ensemble composé — le stock se met à jour par pièce
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <div class="qty-control">
+            <button type="button" (click)="decreaseQty()" aria-label="-">-</button>
+            <span>{{ quantity }}</span>
+            <button type="button" (click)="increaseQty()" aria-label="+">+</button>
+          </div>
+          <button type="button" class="add-to-cart-btn" (click)="addToCart()" [class.added]="added" [disabled]="!collection.inStock">
+            @if (added) {
+              {{ 'pd.added' | t }}
+            } @else {
+              {{ 'pd.addCart' | t }} — {{ (collection.price * quantity) | number:'1.2-2' }} MAD
+            }
+          </button>
+        </div>
+
+        @if (detailParagraphs().length) {
+          <div class="detail-specs">
+            <h2>À propos de cette collection</h2>
+            @for (p of detailParagraphs(); track $index) {
+              <p>{{ p }}</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="included">
+      <div class="included-head">
+        <span class="eyebrow">Ce qui est inclus</span>
+        <h2>{{ totalPieces() }} pièces dans cette collection</h2>
+        <p>Chaque pièce est un produit réel : quand vous achetez la collection, le stock de chaque pièce est automatiquement mis à jour.</p>
+      </div>
+
+      <div class="pieces-grid">
+        @for (item of collection.items; track item.product_id) {
+          <a class="piece-card" [routerLink]="['/product', item.product_id]">
+            <div class="piece-media">
+              <img [src]="item.image" [alt]="item.name" loading="lazy" />
+              <span class="piece-qty">x{{ item.quantity }}</span>
+            </div>
+            <div class="piece-body">
+              <span class="piece-cat">{{ item.category }}</span>
+              <h3>{{ item.name }}</h3>
+              <div class="piece-foot">
+                <span class="piece-price">{{ item.price | number:'1.2-2' }} MAD / pièce</span>
+                <span class="piece-stock" [class.out]="!item.inStock">{{ item.inStock ? ('En stock (' + item.stock + ')') : 'Rupture' }}</span>
+              </div>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="not-found">
+    <h2>Collection introuvable</h2>
+    <a routerLink="/products" [queryParams]="{ type: 'collection' }">Voir les collections</a>
+  </section>
+}

@@ -1,5 +1,32 @@
 export type ProductKind = 'unique' | 'collection';
 
+export interface CollectionItem {
+  product_id: number;
+  quantity: number;
+  name: string;
+  image: string;
+  price: number;
+  stock: number;
+  category: string;
+  inStock: boolean;
+}
+
+export interface Collection {
+  id: number;
+  name: string;
+  description: string;
+  details: string;
+  price: number;
+  image: string;
+  images: string[];
+  category: string;
+  active: boolean;
+  items: CollectionItem[];
+  pieces_count: number;
+  stock: number;
+  inStock: boolean;
+}
+
 export interface Product {
   id: number;
   name: string;
@@ -15,9 +42,15 @@ export interface Product {
   kind: ProductKind;
   stock: number;
   inStock: boolean;
+  /** Set when this catalog entry is a configurable collection built from pieces. */
+  collectionId?: number;
+  collectionItems?: CollectionItem[];
+  isBundle?: boolean;
 }
 
 export interface CartItem {
+  /** Unique cart key: `p:<id>` for a piece, `c:<id>` for a collection. */
+  key: string;
   product: Product;
   quantity: number;
 }

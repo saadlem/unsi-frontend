@@ -18,7 +18,9 @@ export class OrderService {
     shippingAmount = 0
   ): Observable<any> {
     const orderItems = items.map(item => ({
-      productId: item.product.id,
+      productId: item.product.collectionId ? undefined : item.product.id,
+      collectionId: item.product.collectionId,
+      itemKind: item.product.collectionId ? 'collection' : 'product',
       productName: item.product.name,
       productImage: item.product.image,
       quantity: item.quantity,

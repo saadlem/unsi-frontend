@@ -1,4 +1,4 @@
-<a [routerLink]="['/product', product.id]" class="card" appTilt3d [appTilt3dMax]="9">
+<a [routerLink]="product.collectionId ? ['/collection', product.collectionId] : ['/product', product.id]" class="card" appTilt3d [appTilt3dMax]="9">
   <div class="card-image">
     <img [src]="product.image" [alt]="product.name" loading="lazy" />
     <button class="wishlist-btn" (click)="toggleWishlist($event)" [class.wishlisted]="wishlistService.isWishlisted(product.id)">
@@ -15,6 +15,9 @@
       <span class="chip chip-kind" [class.is-collection]="product.kind === 'collection'">
         {{ (product.kind === 'collection' ? 'products.collectionBadge' : 'products.uniqueBadge') | t }}
       </span>
+      @if (product.isBundle) {
+        <span class="chip chip-count">{{ product.collectionItems?.length || 0 }} pièces</span>
+      }
       @if (product.stock < 10 && product.stock > 0) {
         <span class="chip chip-stock">Stock limité</span>
       }

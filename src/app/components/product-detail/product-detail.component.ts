@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, OnDestroy } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { Product } from '../../models/product.model';
 import { ProductService } from '../../services/product.service';
@@ -16,6 +16,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private productService = inject(ProductService);
   private seo = inject(SeoService);
   cartService = inject(CartService);
@@ -34,6 +35,10 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       next: (p) => {
         this.product = p as any;
         this.loading = false;
+        if (this.product?.collectionId) {
+          this.router.navigate(['/collection', this.product.collectionId], { replaceUrl: true });
+          return;
+        }
         if (this.product) {
           this.activeImage = this.gallery()[0] || this.product.image || '';
           this.startAutoSlide();

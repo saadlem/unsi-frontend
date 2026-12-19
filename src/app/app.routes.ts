@@ -18,6 +18,7 @@ import { AdminHomeComponent } from './admin/admin-home/admin-home.component';
 import { AdminShippingComponent } from './admin/admin-shipping/admin-shipping.component';
 import { AdminCredentialsComponent } from './admin/admin-credentials/admin-credentials.component';
 import { AdminSkinsComponent } from './admin/admin-skins/admin-skins.component';
+import { AdminCollectionsComponent } from './admin/admin-collections/admin-collections.component';
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 import { siteStatusGuard } from './guards/site-status.guard';
@@ -30,6 +31,7 @@ export const routes: Routes = [
   { path: 'account', canActivate: pageGuards, loadComponent: () => import('./pages/account/account.component').then(m => m.AccountComponent) },
   { path: 'products', canActivate: pageGuards, loadComponent: () => import('./components/product-list/product-list.component').then(m => m.ProductListComponent) },
   { path: 'product/:id', canActivate: pageGuards, loadComponent: () => import('./components/product-detail/product-detail.component').then(m => m.ProductDetailComponent) },
+  { path: 'collection/:id', canActivate: pageGuards, loadComponent: () => import('./pages/collection-detail/collection-detail.component').then(m => m.CollectionDetailComponent) },
   { path: 'cart', canActivate: pageGuards, loadComponent: () => import('./components/cart/cart.component').then(m => m.CartComponent) },
   { path: 'checkout', canActivate: [authGuard, ...pageGuards], loadComponent: () => import('./components/checkout/checkout.component').then(m => m.CheckoutComponent) },
   { path: 'order-confirmation', canActivate: pageGuards, loadComponent: () => import('./components/order-confirmation/order-confirmation.component').then(m => m.OrderConfirmationComponent) },
@@ -53,6 +55,7 @@ export const routes: Routes = [
       { path: 'stats', component: AdminStatsComponent },
       { path: 'home', component: AdminHomeComponent },
       { path: 'products', component: AdminProductsComponent },
+      { path: 'collections', component: AdminCollectionsComponent },
       { path: 'categories', component: AdminCategoriesComponent },
       { path: 'blog', component: AdminBlogComponent },
       { path: 'orders', component: AdminOrdersComponent },

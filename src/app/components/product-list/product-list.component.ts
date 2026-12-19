@@ -40,8 +40,6 @@ export class ProductListComponent implements OnInit {
     const q = this.searchTerm().trim().toLowerCase();
     const cat = this.selectedCategory();
     const kind = this.selectedKind();
-    // Collections are coming soon — keep grid empty while banner shows
-    if (kind === 'collection') return [];
     return this.allProducts().filter((p) => {
       const matchKind = kind === 'all' || p.kind === kind;
       const matchCat = cat === 'All' || p.category === cat;

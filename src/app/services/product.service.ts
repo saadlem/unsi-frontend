@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, map, of, shareReplay } from 'rxjs';
-import { Product, ProductKind } from '../models/product.model';
+import { Observable, catchError, forkJoin, map, of, shareReplay } from 'rxjs';
+import { Collection, Product, ProductKind } from '../models/product.model';
+import { CollectionService } from './collection.service';
 
 export type { Product, ProductKind };
 
@@ -10,23 +11,54 @@ export type { Product, ProductKind };
 })
 export class ProductService {
   private http = inject(HttpClient);
+  private collectionsService = inject(CollectionService);
   private apiUrl = '/api/products';
   private products$?: Observable<Product[]>;
 
   /** Clear cache after admin product CRUD. */
   invalidate(): void {
     this.products$ = undefined;
+    this.collectionsService.invalidate();
   }
 
   getProducts(): Observable<Product[]> {
     if (!this.products$) {
-      this.products$ = this.http.get<any[]>(this.apiUrl).pipe(
-        map((list) => (Array.isArray(list) ? list : []).map((p) => this.normalize(p))),
-        catchError(() => of([])),
+      this.products$ = forkJoin({
+        products: this.http.get<any[]>(this.apiUrl).pipe(catchError(() => of([]))),
+        collections: this.collectionsService.getCollections()
+      }).pipe(
+        map(({ products, collections }) => {
+          const list = (Array.isArray(products) ? products : []).map((p) => this.normalize(p));
+          const bundles = collections.map((c) => this.collectionToProduct(c));
+          // Once real collections exist, retire the old flat "collection" products.
+          const base = bundles.length
+            ? list.filter((p) => p.kind !== 'collection')
+            : list;
+          return [...base, ...bundles];
+        }),
         shareReplay({ bufferSize: 1, refCount: false })
       );
     }
     return this.products$;
+  }
+
+  private collectionToProduct(c: Collection): Product {
+    return {
+      id: c.id,
+      name: c.name,
+      description: c.description || '',
+      details: c.details || '',
+      price: c.price,
+      image: c.image,
+      images: c.images,
+      category: c.category || 'Collection',
+      kind: 'collection',
+      stock: c.stock,
+      inStock: c.inStock,
+      collectionId: c.id,
+      collectionItems: c.items,
+      isBundle: true
+    };
   }
 
   getProductById(id: number): Observable<Product | undefined> {
