@@ -107,17 +107,17 @@
               </div>
               <div class="grid-2">
                 <label>Titre <input [(ngModel)]="slide.title" [name]="'slideTitle' + i" (ngModelChange)="previewSlide = i" /></label>
-                <label>CTA label <input [(ngModel)]="slide.cta_label" [name]="'slideCta' + i" /></label>
-                <label class="full">Sous-titre <input [(ngModel)]="slide.subtitle" [name]="'slideSub' + i" /></label>
-                <label>Lien CTA <input [(ngModel)]="slide.cta_link" [name]="'slideLink' + i" /></label>
-                <label>Image URL <input [(ngModel)]="slide.image" [name]="'slideImg' + i" /></label>
-                <label>Position du texte
+                <label>Position du titre / texte
                   <select [(ngModel)]="slide.align" [name]="'slideAlign' + i">
                     <option value="right">Droite</option>
                     <option value="center">Centre</option>
                     <option value="left">Gauche</option>
                   </select>
                 </label>
+                <label>CTA label <input [(ngModel)]="slide.cta_label" [name]="'slideCta' + i" /></label>
+                <label>Lien CTA <input [(ngModel)]="slide.cta_link" [name]="'slideLink' + i" /></label>
+                <label class="full">Sous-titre <input [(ngModel)]="slide.subtitle" [name]="'slideSub' + i" /></label>
+                <label class="full">Image URL <input [(ngModel)]="slide.image" [name]="'slideImg' + i" /></label>
               </div>
               <div class="upload-row">
                 <label class="file-pick" [class.busy]="uploading">
