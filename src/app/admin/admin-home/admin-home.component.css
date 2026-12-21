@@ -534,3 +534,59 @@ input[type='color'] {
     flex-direction: column;
   }
 }
+
+/* Reorderable section cards (glassmorph per section) */
+.sections-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 4px 2px 2px;
+}
+.sections-head h2 {
+  margin: 0 0 4px;
+  font-family: 'Fraunces', Georgia, serif;
+  color: #B83258;
+  font-size: 1.25rem;
+}
+.glass-block {
+  background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255, 244, 248, 0.72));
+  border: 1px solid rgba(245, 208, 220, 0.9);
+  box-shadow: 0 14px 40px rgba(184, 50, 88, 0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.section-card.is-hidden { opacity: 0.78; }
+.section-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(245, 208, 220, 0.9);
+}
+.section-card-title { display: flex; gap: 12px; align-items: flex-start; }
+.section-order {
+  width: 28px; height: 28px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #FFF0F6; border: 1px solid #F5D0DC; color: #B83258;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.section-card-head h2 { margin: 0 0 4px; font-size: 1.1rem; color: #B83258; font-family: 'Fraunces', Georgia, serif; }
+.section-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.inner-block { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #F1D8E1; }
+.inner-block h3 { margin: 0 0 10px; font-size: 0.95rem; color: #7A3E52; }
+.block-head.compact { margin-bottom: 10px; }
+.block-head.compact h3 { margin: 0 0 4px; }
+.colors-block .color-grid { margin-top: 8px; }
+.btn-danger {
+  padding: 7px 10px; border-radius: 10px; border: 1px solid #F3C9D7;
+  background: #FFF7FA; color: #A33A5A; font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.btn-danger:hover { background: #FDEEF3; }
+.btn-danger:disabled, .btn-mini:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 700px) {
+  .section-card-head { flex-direction: column; }
+  .sections-head { flex-direction: column; }
+}

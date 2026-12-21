@@ -39,170 +39,13 @@
 
       <!-- Editor (right) -->
       <div class="editor-pane">
-        <section class="block">
-          <div class="block-head">
-            <h2>Sections</h2>
-            <button type="button" class="btn-ghost" (click)="addSection()">+ Section</button>
-          </div>
-          @for (section of form.sections; track section.id; let i = $index) {
-            <div class="section-row">
-              <div class="section-main">
-                <strong>{{ section.label || section.type }}</strong>
-                <span class="chip">{{ section.type }}</span>
-                @if (section.comingSoon) {
-                  <span class="chip soon">coming soon</span>
-                }
-              </div>
-              <div class="section-actions">
-                <button type="button" class="btn-mini" (click)="moveSection(i, -1)" title="Monter">↑</button>
-                <button type="button" class="btn-mini" (click)="moveSection(i, 1)" title="Descendre">↓</button>
-                <button type="button" class="btn-mini" [class.on]="section.enabled" (click)="toggleSection(section, 'enabled')">
-                  {{ section.enabled ? 'Visible' : 'Masquée' }}
-                </button>
-                <button type="button" class="btn-mini" [class.soon]="section.comingSoon" (click)="toggleSection(section, 'comingSoon')">
-                  Coming soon
-                </button>
-                <button type="button" class="btn-link" (click)="removeSection(i)">Supprimer</button>
-              </div>
-              @if (section.type === 'custom') {
-                <div class="grid-2 nested">
-                  <label>Label <input [(ngModel)]="section.label" [name]="'secLabel' + i" /></label>
-                  <label>Titre <input [(ngModel)]="section.title" [name]="'secTitle' + i" /></label>
-                  <label class="full">Texte <textarea [(ngModel)]="section.body" [name]="'secBody' + i" rows="2"></textarea></label>
-                  <label class="full">Image URL <input [(ngModel)]="section.image" [name]="'secImg' + i" /></label>
-                  <div class="upload-row full">
-                    <label class="file-pick" [class.busy]="uploading">
-                      <input type="file" accept="image/*" (change)="upload($event, section)" hidden [disabled]="uploading" />
-                      <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
-                    </label>
-                  </div>
-                </div>
-              }
-              <div class="color-grid nested">
-                <p class="color-caption">Couleurs de cette section</p>
-                @for (field of sectionColorFields; track field.key) {
-                  <label class="color-field">
-                    <span>{{ field.label }}</span>
-                    <div class="color-row">
-                      <input type="color" [(ngModel)]="section[field.key]" [name]="'secColor_' + i + '_' + field.key" />
-                      <input type="text" [(ngModel)]="section[field.key]" [name]="'secColorHex_' + i + '_' + field.key" class="mono" />
-                    </div>
-                  </label>
-                }
-              </div>
-            </div>
-          }
-        </section>
 
-        <section class="block">
+        <section class="block glass-block">
           <div class="block-head">
             <div>
-              <h2>Hero / slides</h2>
-              <p class="block-sub">Texte du hero (droite / centre / gauche) : réglez « Position du titre / texte » sur chaque slide.</p>
+              <h2>Paramètres globaux</h2>
+              <p class="block-sub">Couleurs globales du site (footer, accent).</p>
             </div>
-            <button type="button" class="btn-ghost" (click)="addSlide()">+ Slide</button>
-          </div>
-          @for (slide of form.hero_slides; track $index; let i = $index) {
-            <div class="item">
-              <div class="item-top">
-                <strong>Slide {{ i + 1 }}</strong>
-                <button type="button" class="btn-link" (click)="removeSlide(i)">Retirer</button>
-              </div>
-              <div class="grid-2">
-                <label>Titre <input [(ngModel)]="slide.title" [name]="'slideTitle' + i" (ngModelChange)="previewSlide = i" /></label>
-                <label>Position du titre / texte
-                  <select [(ngModel)]="slide.align" [name]="'slideAlign' + i">
-                    <option value="right">Droite</option>
-                    <option value="center">Centre</option>
-                    <option value="left">Gauche</option>
-                  </select>
-                </label>
-                <label>CTA label <input [(ngModel)]="slide.cta_label" [name]="'slideCta' + i" /></label>
-                <label>Lien CTA <input [(ngModel)]="slide.cta_link" [name]="'slideLink' + i" /></label>
-                <label class="full">Sous-titre <input [(ngModel)]="slide.subtitle" [name]="'slideSub' + i" /></label>
-                <label class="full">Image URL <input [(ngModel)]="slide.image" [name]="'slideImg' + i" /></label>
-              </div>
-              <div class="upload-row">
-                <label class="file-pick" [class.busy]="uploading">
-                  <input type="file" accept="image/*" (change)="upload($event, slide)" hidden [disabled]="uploading" />
-                  <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
-                </label>
-                @if (slide.image) {
-                  <img [src]="slide.image" alt="" class="thumb" />
-                } @else {
-                  <div class="thumb placeholder">Placeholder</div>
-                }
-              </div>
-              <div class="color-grid nested">
-                <p class="color-caption">Couleurs de ce slide</p>
-                @for (field of slideColorFields; track field.key) {
-                  <label class="color-field">
-                    <span>{{ field.label }}</span>
-                    <div class="color-row">
-                      <input type="color" [(ngModel)]="slide[field.key]" [name]="'slideColor_' + i + '_' + field.key" (ngModelChange)="previewSlide = i" />
-                      <input type="text" [(ngModel)]="slide[field.key]" [name]="'slideColorHex_' + i + '_' + field.key" class="mono" (ngModelChange)="previewSlide = i" />
-                    </div>
-                  </label>
-                }
-              </div>
-            </div>
-          }
-        </section>
-
-        <section class="block">
-          <div class="block-head">
-            <div>
-              <h2>Catégories de l’accueil</h2>
-              <p class="block-sub">Le site affiche automatiquement les catégories du catalogue.</p>
-            </div>
-            <a routerLink="/admin/categories" class="btn-ghost">Gérer</a>
-          </div>
-          <div class="catalog-cats">
-            @for (cat of catalogCategories; track cat.id) {
-              <div class="catalog-cat">
-                @if (cat.image) {
-                  <img [src]="cat.image" [alt]="cat.name" />
-                } @else {
-                  <div class="thumb placeholder"></div>
-                }
-                <strong>{{ cat.name }}</strong>
-                <span>{{ cat.product_count || 0 }} produit(s)</span>
-              </div>
-            } @empty {
-              <p class="empty-hint">Aucune catégorie. Ajoutez-en dans Catégories.</p>
-            }
-          </div>
-        </section>
-
-        <section class="block">
-          <div class="block-head">
-            <div>
-              <h2>Collections (dynamiques)</h2>
-              <p class="block-sub">La page d’accueil affiche automatiquement les collections publiées. Gérez-les depuis la page Collections.</p>
-            </div>
-            <a routerLink="/admin/collections" class="btn-ghost">Gérer les collections</a>
-          </div>
-          <div class="catalog-cats">
-            @for (col of catalogCollections; track col.id) {
-              <div class="catalog-cat">
-                @if (col.image) {
-                  <img [src]="col.image" [alt]="col.name" />
-                } @else {
-                  <div class="thumb placeholder"></div>
-                }
-                <strong>{{ col.name }}</strong>
-                <span>{{ col.pieces_count || 0 }} pièce(s) · {{ col.active ? 'Publiée' : 'Masquée' }}</span>
-              </div>
-            } @empty {
-              <p class="empty-hint">Aucune collection publiée pour le moment.</p>
-            }
-          </div>
-        </section>
-
-        <section class="block">
-          <div class="block-head">
-            <h2>Couleurs du site</h2>
-            <p class="block-sub">Personnalisez les couleurs globales (dont le footer).</p>
           </div>
           <div class="color-grid">
             <label class="color-field">
@@ -222,47 +65,261 @@
           </div>
         </section>
 
-        <section class="block">
-          <div class="block-head">
-            <h2>Bloc « Univers »</h2>
+        <div class="sections-head">
+          <div>
+            <h2>Sections du site</h2>
+            <p class="block-sub">Chaque section regroupe son contenu, ses couleurs et ses préférences. Utilisez ↑ ↓ pour changer l’ordre d’affichage.</p>
           </div>
-          <div class="grid-2">
-            <label class="full">Titre <input [(ngModel)]="form.story_title" name="storyTitle" /></label>
-            <label class="full">Texte <textarea [(ngModel)]="form.story_body" name="storyBody" rows="4"></textarea></label>
-          </div>
-          <div class="story-uploads">
-            <div>
-              <p>Image gauche</p>
-              <label class="file-pick" [class.busy]="uploading">
-                <input type="file" accept="image/*" (change)="upload($event, 'story_left')" hidden [disabled]="uploading" />
-                <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
-              </label>
-              <input [(ngModel)]="form.story_left_image" name="storyLeft" placeholder="URL" />
-              @if (form.story_left_image) {
-                <img [src]="form.story_left_image" alt="" class="thumb" />
-              } @else {
-                <div class="thumb placeholder">Placeholder</div>
-              }
-            </div>
-            <div>
-              <p>Image droite</p>
-              <label class="file-pick" [class.busy]="uploading">
-                <input type="file" accept="image/*" (change)="upload($event, 'story_right')" hidden [disabled]="uploading" />
-                <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
-              </label>
-              <input [(ngModel)]="form.story_right_image" name="storyRight" placeholder="URL" />
-              @if (form.story_right_image) {
-                <img [src]="form.story_right_image" alt="" class="thumb" />
-              } @else {
-                <div class="thumb placeholder">Placeholder</div>
-              }
-            </div>
-          </div>
-        </section>
+          <button type="button" class="btn-ghost" (click)="addSection()">+ Section personnalisée</button>
+        </div>
 
-        <section class="block">
+        @for (section of form.sections; track section.id; let i = $index) {
+          <section class="block glass-block section-card" [class.is-hidden]="!section.enabled">
+            <div class="section-card-head">
+              <div class="section-card-title">
+                <span class="section-order">{{ i + 1 }}</span>
+                <div>
+                  <h2>{{ section.label || section.type }}</h2>
+                  <p class="block-sub">
+                    {{ section.type === 'hero' ? 'Slides, texte du hero et couleurs' :
+                       section.type === 'categories' ? 'Catégories affichées sur l’accueil' :
+                       section.type === 'collections' ? 'Collections publiées affichées sur l’accueil' :
+                       section.type === 'features' ? 'Avantages / points forts' :
+                       section.type === 'story' ? 'Bloc univers / histoire + images' :
+                       'Section personnalisée' }}
+                  </p>
+                </div>
+              </div>
+              <div class="section-actions">
+                <button type="button" class="btn-mini" (click)="moveSection(i, -1)" [disabled]="i === 0" title="Monter">↑</button>
+                <button type="button" class="btn-mini" (click)="moveSection(i, 1)" [disabled]="i === form.sections.length - 1" title="Descendre">↓</button>
+                <button type="button" class="btn-mini" [class.on]="section.enabled" (click)="toggleSection(section, 'enabled')">
+                  {{ section.enabled ? 'Visible' : 'Masquée' }}
+                </button>
+                <button type="button" class="btn-mini" [class.soon]="section.comingSoon" (click)="toggleSection(section, 'comingSoon')">
+                  Coming soon
+                </button>
+                @if (section.type === 'custom') {
+                  <button type="button" class="btn-danger" (click)="removeSection(i)">Supprimer</button>
+                }
+              </div>
+            </div>
+
+            @if (section.type === 'hero') {
+              <div class="inner-block">
+                <div class="block-head compact">
+                  <div>
+                    <h3>Slides / contenu hero</h3>
+                    <p class="block-sub">Position du titre/texte : droite, centre ou gauche (par slide).</p>
+                  </div>
+                  <button type="button" class="btn-ghost" (click)="addSlide()">+ Slide</button>
+                </div>
+                @for (slide of form.hero_slides; track $index; let si = $index) {
+                  <div class="item">
+                    <div class="item-top">
+                      <strong>Slide {{ si + 1 }}</strong>
+                      <button type="button" class="btn-link" (click)="removeSlide(si)">Retirer</button>
+                    </div>
+                    <div class="grid-2">
+                      <label>Titre <input [(ngModel)]="slide.title" [name]="'slideTitle' + si" (ngModelChange)="previewSlide = si" /></label>
+                      <label>Position du titre / texte
+                        <select [(ngModel)]="slide.align" [name]="'slideAlign' + si">
+                          <option value="right">Droite</option>
+                          <option value="center">Centre</option>
+                          <option value="left">Gauche</option>
+                        </select>
+                      </label>
+                      <label>CTA label <input [(ngModel)]="slide.cta_label" [name]="'slideCta' + si" /></label>
+                      <label>Lien CTA <input [(ngModel)]="slide.cta_link" [name]="'slideLink' + si" /></label>
+                      <label class="full">Sous-titre <input [(ngModel)]="slide.subtitle" [name]="'slideSub' + si" /></label>
+                      <label class="full">Image URL <input [(ngModel)]="slide.image" [name]="'slideImg' + si" /></label>
+                    </div>
+                    <div class="upload-row">
+                      <label class="file-pick" [class.busy]="uploading">
+                        <input type="file" accept="image/*" (change)="upload($event, slide)" hidden [disabled]="uploading" />
+                        <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
+                      </label>
+                      @if (slide.image) {
+                        <img [src]="slide.image" alt="" class="thumb" />
+                      } @else {
+                        <div class="thumb placeholder">Placeholder</div>
+                      }
+                    </div>
+                    <div class="color-grid nested">
+                      <p class="color-caption">Couleurs de ce slide</p>
+                      @for (field of slideColorFields; track field.key) {
+                        <label class="color-field">
+                          <span>{{ field.label }}</span>
+                          <div class="color-row">
+                            <input type="color" [(ngModel)]="slide[field.key]" [name]="'slideColor_' + si + '_' + field.key" (ngModelChange)="previewSlide = si" />
+                            <input type="text" [(ngModel)]="slide[field.key]" [name]="'slideColorHex_' + si + '_' + field.key" class="mono" (ngModelChange)="previewSlide = si" />
+                          </div>
+                        </label>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (section.type === 'categories') {
+              <div class="inner-block">
+                <div class="block-head compact">
+                  <div>
+                    <h3>Contenu</h3>
+                    <p class="block-sub">Les catégories sont synchronisées automatiquement depuis le catalogue.</p>
+                  </div>
+                  <a routerLink="/admin/categories" class="btn-ghost">Gérer les catégories</a>
+                </div>
+                <div class="catalog-cats">
+                  @for (cat of catalogCategories; track cat.id) {
+                    <div class="catalog-cat">
+                      @if (cat.image) {
+                        <img [src]="cat.image" [alt]="cat.name" />
+                      } @else {
+                        <div class="thumb placeholder"></div>
+                      }
+                      <strong>{{ cat.name }}</strong>
+                      <span>{{ cat.product_count || 0 }} produit(s)</span>
+                    </div>
+                  } @empty {
+                    <p class="empty-hint">Aucune catégorie. Ajoutez-en dans Catégories.</p>
+                  }
+                </div>
+              </div>
+            }
+
+            @if (section.type === 'collections') {
+              <div class="inner-block">
+                <div class="block-head compact">
+                  <div>
+                    <h3>Contenu</h3>
+                    <p class="block-sub">Les collections publiées s’affichent automatiquement sur l’accueil.</p>
+                  </div>
+                  <a routerLink="/admin/collections" class="btn-ghost">Gérer les collections</a>
+                </div>
+                <div class="catalog-cats">
+                  @for (col of catalogCollections; track col.id) {
+                    <div class="catalog-cat">
+                      @if (col.image) {
+                        <img [src]="col.image" [alt]="col.name" />
+                      } @else {
+                        <div class="thumb placeholder"></div>
+                      }
+                      <strong>{{ col.name }}</strong>
+                      <span>{{ col.pieces_count || 0 }} pièce(s) · {{ col.active ? 'Publiée' : 'Masquée' }}</span>
+                    </div>
+                  } @empty {
+                    <p class="empty-hint">Aucune collection publiée pour le moment.</p>
+                  }
+                </div>
+              </div>
+            }
+
+            @if (section.type === 'features') {
+              <div class="inner-block">
+                <div class="block-head compact">
+                  <div>
+                    <h3>Contenu</h3>
+                    <p class="block-sub">Section avantages (contenu statique du site). Vous pouvez masquer/afficher, réordonner et personnaliser ses couleurs.</p>
+                  </div>
+                </div>
+              </div>
+            }
+
+            @if (section.type === 'story') {
+              <div class="inner-block">
+                <div class="block-head compact">
+                  <div>
+                    <h3>Contenu (Univers / histoire)</h3>
+                    <p class="block-sub">Texte et images du bloc univers.</p>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <label class="full">Titre <input [(ngModel)]="form.story_title" [name]="'storyTitle_' + i" /></label>
+                  <label class="full">Texte <textarea [(ngModel)]="form.story_body" [name]="'storyBody_' + i" rows="4"></textarea></label>
+                </div>
+                <div class="story-uploads">
+                  <div>
+                    <p>Image gauche</p>
+                    <label class="file-pick" [class.busy]="uploading">
+                      <input type="file" accept="image/*" (change)="upload($event, 'story_left')" hidden [disabled]="uploading" />
+                      <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
+                    </label>
+                    <input [(ngModel)]="form.story_left_image" [name]="'storyLeft_' + i" placeholder="URL" />
+                    @if (form.story_left_image) {
+                      <img [src]="form.story_left_image" alt="" class="thumb" />
+                    } @else {
+                      <div class="thumb placeholder">Placeholder</div>
+                    }
+                  </div>
+                  <div>
+                    <p>Image droite</p>
+                    <label class="file-pick" [class.busy]="uploading">
+                      <input type="file" accept="image/*" (change)="upload($event, 'story_right')" hidden [disabled]="uploading" />
+                      <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
+                    </label>
+                    <input [(ngModel)]="form.story_right_image" [name]="'storyRight_' + i" placeholder="URL" />
+                    @if (form.story_right_image) {
+                      <img [src]="form.story_right_image" alt="" class="thumb" />
+                    } @else {
+                      <div class="thumb placeholder">Placeholder</div>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+
+            @if (section.type === 'custom') {
+              <div class="inner-block">
+                <div class="block-head compact">
+                  <div>
+                    <h3>Contenu</h3>
+                    <p class="block-sub">Contenu de la section personnalisée.</p>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <label>Label <input [(ngModel)]="section.label" [name]="'secLabel' + i" /></label>
+                  <label>Titre <input [(ngModel)]="section.title" [name]="'secTitle' + i" /></label>
+                  <label class="full">Texte <textarea [(ngModel)]="section.body" [name]="'secBody' + i" rows="3"></textarea></label>
+                  <label>Lien <input [(ngModel)]="section.link" [name]="'secLink' + i" /></label>
+                  <label>Image URL <input [(ngModel)]="section.image" [name]="'secImg' + i" /></label>
+                  <div class="full upload-row">
+                    <label class="file-pick" [class.busy]="uploading">
+                      <input type="file" accept="image/*" (change)="upload($event, section)" hidden [disabled]="uploading" />
+                      <span class="file-pick-btn">{{ uploading ? 'Upload en cours…' : 'Choisir une image' }}</span>
+                    </label>
+                    @if (section.image) {
+                      <img [src]="section.image" alt="" class="thumb" />
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+
+            <div class="inner-block colors-block">
+              <h3>Couleurs de la section</h3>
+              <div class="color-grid">
+                @for (field of sectionColorFields; track field.key) {
+                  <label class="color-field">
+                    <span>{{ field.label }}</span>
+                    <div class="color-row">
+                      <input type="color" [(ngModel)]="section[field.key]" [name]="'secColor_' + i + '_' + field.key" />
+                      <input type="text" [(ngModel)]="section[field.key]" [name]="'secColorHex_' + i + '_' + field.key" class="mono" />
+                    </div>
+                  </label>
+                }
+              </div>
+            </div>
+          </section>
+        }
+
+        <section class="block glass-block">
           <div class="block-head">
-            <h2>Instagram (avant newsletter)</h2>
+            <div>
+              <h2>Instagram (avant newsletter)</h2>
+              <p class="block-sub">Bloc Instagram affiché avant la newsletter.</p>
+            </div>
             <label class="check">
               <input type="checkbox" [(ngModel)]="form.instagram.enabled" name="igEnabled" />
               Afficher
