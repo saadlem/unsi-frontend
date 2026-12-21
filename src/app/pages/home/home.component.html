@@ -114,8 +114,9 @@
                 <a class="collection-card" [routerLink]="['/collection', col.id]">
                   <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
                     <div class="collection-copy">
+                      <span class="collection-eyebrow">Collection</span>
                       <h3>{{ col.name }}</h3>
-                      <span>{{ col.pieces_count || (col.items?.length || 0) }} pièces · Découvrir →</span>
+                      <span class="collection-link">Découvrir <span aria-hidden="true">→</span></span>
                     </div>
                   </div>
                 </a>
