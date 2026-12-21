@@ -50,7 +50,13 @@
 .hero-overlay {
   position: absolute;
   inset: 0;
+  background: linear-gradient(270deg, rgba(30, 18, 20, 0.55) 0%, rgba(30, 18, 20, 0.2) 55%, transparent 100%);
+}
+.home-hero.align-left .hero-overlay {
   background: linear-gradient(90deg, rgba(30, 18, 20, 0.55) 0%, rgba(30, 18, 20, 0.2) 55%, transparent 100%);
+}
+.home-hero.align-center .hero-overlay {
+  background: linear-gradient(180deg, rgba(30, 18, 20, 0.15) 0%, rgba(30, 18, 20, 0.5) 100%);
 }
 
 .hero-copy {
@@ -59,7 +65,23 @@
   padding: 64px clamp(24px, 6vw, 80px) 80px;
   max-width: 560px;
   color: #fff;
+  margin-left: auto;
+  margin-right: 0;
+  text-align: right;
 }
+.hero-copy p { margin-left: auto; }
+.hero-copy.align-center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.hero-copy.align-center p { margin-left: auto; margin-right: auto; }
+.hero-copy.align-left {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+.hero-copy.align-left p { margin-left: 0; margin-right: 0; }
 
 .hero-copy h1 {
   margin: 0 0 16px;

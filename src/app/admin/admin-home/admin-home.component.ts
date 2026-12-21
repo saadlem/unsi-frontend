@@ -42,6 +42,7 @@ export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
   error = '';
   previewSlide = 0;
   catalogCategories: { id: number; name: string; image?: string; product_count?: number }[] = [];
+  catalogCollections: { id: number; name: string; image?: string; pieces_count?: number; active?: boolean; inStock?: boolean }[] = [];
   scale = 0.4;
   scaledHeight = 640;
   private previewObserver?: ResizeObserver;
@@ -79,6 +80,23 @@ export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
       },
       error: () => {
         this.catalogCategories = [];
+      }
+    });
+    this.api.adminGetCollections().subscribe({
+      next: (rows) => {
+        this.catalogCollections = (Array.isArray(rows) ? rows : [])
+          .map((c: any) => ({
+            id: Number(c?.id),
+            name: String(c?.name || '').trim(),
+            image: String(c?.image || ''),
+            pieces_count: Number(c?.pieces_count || (Array.isArray(c?.items) ? c.items.length : 0) || 0),
+            active: c?.active !== false,
+            inStock: c?.inStock !== false
+          }))
+          .filter((c) => c.name);
+      },
+      error: () => {
+        this.catalogCollections = [];
       }
     });
   }
@@ -145,6 +163,7 @@ export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
         subtitle: '',
         cta_label: 'Découvrir',
         cta_link: '/products',
+        align: 'right',
         ...DEFAULT_SLIDE_COLORS
       }
     ];

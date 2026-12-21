@@ -18,7 +18,7 @@
           <span [style.color]="section.accent">Coming soon</span>
         </section>
       } @else if (section.type === 'hero') {
-        <section class="home-hero" aria-label="Hero">
+        <section class="home-hero" aria-label="Hero" [class.align-center]="activeSlide()?.align === 'center'" [class.align-right]="activeSlide()?.align !== 'left' && activeSlide()?.align !== 'center'" [class.align-left]="activeSlide()?.align === 'left'">
           @if (activeSlide(); as slide) {
             <div
               class="hero-media"
@@ -26,7 +26,7 @@
               [style.background-image]="slide.image ? 'url(' + slide.image + ')' : null"
             ></div>
             <div class="hero-overlay"></div>
-            <div class="hero-copy" appReveal>
+            <div class="hero-copy" appReveal [class.align-center]="slide.align === 'center'" [class.align-right]="slide.align === 'right'" [class.align-left]="slide.align === 'left'">
               <h1 [style.color]="slide.title_color">{{ slide.title }}</h1>
               @if (slide.subtitle) {
                 <p [style.color]="slide.text_color">{{ slide.subtitle }}</p>
