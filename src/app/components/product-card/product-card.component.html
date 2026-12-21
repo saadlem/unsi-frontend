@@ -20,8 +20,8 @@
       @if (product.isBundle) {
         <span class="chip chip-count">{{ product.collectionItems?.length || 0 }} pièces</span>
       }
-      @if (product.stock < 10 && product.stock > 0) {
-        <span class="chip chip-stock">Stock limité</span>
+      @if (!product.inStock) {
+        <span class="chip chip-oos">Hors stock</span>
       }
     </div>
     <h3>{{ product.name }}</h3>
@@ -29,10 +29,12 @@
     <div class="card-footer">
       <span class="card-price">{{ product.price | number:'1.2-2' }} {{ 'common.mad' | t }}</span>
     </div>
-    <button class="add-btn" (click)="addToCart($event)" [class.added]="added">
+    <button class="add-btn" (click)="addToCart($event)" [class.added]="added" [disabled]="!product.inStock">
       @if (added) {
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
         Ajouté !
+      } @else if (!product.inStock) {
+        {{ 'pd.outOfStock' | t }}
       } @else {
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         {{ 'products.addToCart' | t }}

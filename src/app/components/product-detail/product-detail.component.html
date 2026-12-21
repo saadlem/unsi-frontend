@@ -41,8 +41,8 @@
           <span class="chip chip-kind" [class.is-collection]="product.kind === 'collection'">
             {{ (product.kind === 'collection' ? 'products.collectionBadge' : 'products.uniqueBadge') | t }}
           </span>
-          @if (product.stock < 10 && product.stock > 0) {
-            <span class="chip chip-stock">Stock limité</span>
+          @if (!product.inStock) {
+            <span class="chip chip-oos">Hors stock</span>
           }
         </div>
         <h1>{{ product.name }}</h1>
@@ -52,10 +52,7 @@
         }
 
         <div class="detail-meta">
-          <div class="meta-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            {{ product.inStock ? ('pd.inStock' | t) : ('pd.outOfStock' | t) }}
-          </div>
+
           <div class="meta-item">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B83258" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             {{ 'pd.deliverySendit' | t }}
@@ -71,6 +68,8 @@
           <button type="button" class="add-to-cart-btn" (click)="addToCart()" [class.added]="added" [disabled]="!product.inStock">
             @if (added) {
               {{ 'pd.added' | t }}
+            } @else if (!product.inStock) {
+              {{ 'pd.outOfStock' | t }}
             } @else {
               {{ 'pd.addCart' | t }} — {{ (product.price * quantity) | number:'1.2-2' }} MAD
             }

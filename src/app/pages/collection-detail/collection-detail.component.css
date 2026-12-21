@@ -17,6 +17,7 @@
 .chip { display:inline-flex; align-items:center; padding:6px 12px; border-radius:999px; background:#fff; border:1px solid rgba(74,42,53,.14); color:#4A2A35; font-size:12px; font-weight:600; }
 .chip-kind.is-collection { color:#8E2746; border-color: rgba(184,50,88,.28); background:#fff7fa; }
 .chip-stock { color:#8A5A2B; border-color: rgba(166,124,62,.4); background:#FBF8F3; }
+.chip-oos { color:#b23a48; border-color: rgba(178,58,72,.35); background:#FFF5F6; }
 .detail-info h1 { font-size: clamp(30px, 4vw, 46px); line-height:1.1; color:#4A2A35; margin:0 0 14px; letter-spacing:-0.02em; }
 .detail-price { font-size:28px; font-weight:700; color:#B83258; margin:0 0 18px; }
 .detail-desc { font-size:16px; line-height:1.8; color:#6e5a62; margin:0 0 22px; max-width: 58ch; }

@@ -106,6 +106,15 @@
   background: #C4893A;
 }
 
+.chip-oos {
+  border-color: rgba(178, 58, 72, 0.35);
+  background: #FFF5F6;
+  color: #b23a48;
+}
+.chip-oos::before {
+  background: #d35b67;
+}
+
 .card-body {
   padding: 16px 16px 18px;
   display: flex;

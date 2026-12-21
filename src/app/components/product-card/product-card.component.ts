@@ -29,6 +29,7 @@ export class ProductCardComponent {
   addToCart(event: Event): void {
     event.preventDefault();
     event.stopPropagation();
+    if (!this.product?.inStock) return;
     this.cartService.addToCart(this.product);
     this.added = true;
     setTimeout(() => this.added = false, 1500);
