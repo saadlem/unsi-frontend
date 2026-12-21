@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, of, tap } from 'rxjs';
+import { Observable, catchError, map, of, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
 
@@ -187,14 +187,16 @@ export class HomeLayoutService {
 
   load(): Observable<HomeLayout> {
     return this.http.get<HomeLayout>(`${this.apiUrl}/home-layout`).pipe(
-      tap((data) => {
-        this.layout.set(this.normalize(data));
+      map((data) => this.normalize(data)),
+      tap((layout) => {
+        this.layout.set(layout);
         this.loaded.set(true);
       }),
       catchError(() => {
-        this.layout.set(structuredClone(DEFAULT_HOME_LAYOUT));
+        const fallback = structuredClone(DEFAULT_HOME_LAYOUT);
+        this.layout.set(fallback);
         this.loaded.set(true);
-        return of(structuredClone(DEFAULT_HOME_LAYOUT));
+        return of(fallback);
       })
     );
   }
@@ -205,7 +207,10 @@ export class HomeLayoutService {
       .put<HomeLayout>(`${this.apiUrl}/admin/home-layout`, layout, {
         headers: { Authorization: `Bearer ${token}` }
       })
-      .pipe(tap((data) => this.layout.set(this.normalize(data))));
+      .pipe(
+        map((data) => this.normalize(data)),
+        tap((layout) => this.layout.set(layout))
+      );
   }
 
   private normalize(data: Partial<HomeLayout> | null | undefined): HomeLayout {

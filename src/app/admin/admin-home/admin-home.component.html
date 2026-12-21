@@ -96,7 +96,10 @@
 
         <section class="block">
           <div class="block-head">
-            <h2>Hero / slides</h2>
+            <div>
+              <h2>Hero / slides</h2>
+              <p class="block-sub">Texte du hero (droite / centre / gauche) : réglez « Position du titre / texte » sur chaque slide.</p>
+            </div>
             <button type="button" class="btn-ghost" (click)="addSlide()">+ Slide</button>
           </div>
           @for (slide of form.hero_slides; track $index; let i = $index) {
