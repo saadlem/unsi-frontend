@@ -244,11 +244,13 @@
 .collections-row {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 18px;
+  /* Fixed compact tracks: cards never stretch, even with 1 or 2 collections. */
+  grid-template-columns: repeat(auto-fill, minmax(150px, 210px));
+  justify-content: center;
+  gap: 16px;
   text-align: left;
   width: 100%;
-  max-width: 1000px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
@@ -257,11 +259,12 @@
   color: #fff;
   display: block;
   width: 100%;
+  max-width: 210px;
 }
 
 .collection-media {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   border-radius: 14px;
   overflow: hidden;
   background-size: cover;
@@ -486,7 +489,8 @@
   .home-hero { min-height: 70vh; }
   .hero-copy { padding: 48px 20px 72px; }
   .cat-card { max-width: none; }
-  .collections-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .collections-row { grid-template-columns: repeat(2, minmax(130px, 1fr)); gap: 12px; }
+  .collection-card { max-width: none; }
   .home-features,
   .home-story { grid-template-columns: 1fr; }
   .feature-item { border-right: 0; border-bottom: 1px solid rgba(184, 50, 88, 0.12); }
