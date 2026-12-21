@@ -201,6 +201,29 @@
 
         <section class="block">
           <div class="block-head">
+            <h2>Couleurs du site</h2>
+            <p class="block-sub">Personnalisez les couleurs globales (dont le footer).</p>
+          </div>
+          <div class="color-grid">
+            <label class="color-field">
+              <span>Fond du footer</span>
+              <div class="color-row">
+                <input type="color" [(ngModel)]="form.colors.footer_bg" name="footerBgColor" />
+                <input type="text" [(ngModel)]="form.colors.footer_bg" name="footerBgColorHex" class="mono" placeholder="#89060C" />
+              </div>
+            </label>
+            <label class="color-field">
+              <span>Accent (site)</span>
+              <div class="color-row">
+                <input type="color" [(ngModel)]="form.colors.accent" name="accentColor" />
+                <input type="text" [(ngModel)]="form.colors.accent" name="accentColorHex" class="mono" placeholder="#B83258" />
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
             <h2>Bloc « Univers »</h2>
           </div>
           <div class="grid-2">

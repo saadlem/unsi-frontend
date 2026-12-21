@@ -49,6 +49,7 @@ export interface HomeColors {
   story_title: string;
   story_text: string;
   accent: string;
+  footer_bg: string;
 }
 
 export type HomeSectionType = 'hero' | 'categories' | 'collections' | 'features' | 'story' | 'custom';
@@ -113,7 +114,8 @@ export const DEFAULT_HOME_COLORS: HomeColors = {
   card_link: '#B83258',
   story_title: '#B83258',
   story_text: '#7A4A58',
-  accent: '#B83258'
+  accent: '#B83258',
+  footer_bg: '#89060C'
 };
 
 export const DEFAULT_INSTAGRAM: InstagramSettings = {

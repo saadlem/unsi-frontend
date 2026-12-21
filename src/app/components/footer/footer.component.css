@@ -528,9 +528,9 @@
   overflow: hidden;
   padding: 48px 0 0;
   background:
-    radial-gradient(circle at 8% 0%, rgba(255, 182, 204, 0.22), transparent 34%),
-    radial-gradient(circle at 92% 18%, rgba(232, 90, 122, 0.28), transparent 30%),
-    linear-gradient(165deg, #C43D63 0%, #B83258 42%, #8E2746 100%);
+    radial-gradient(circle at 8% 0%, rgba(255, 255, 255, 0.10), transparent 34%),
+    radial-gradient(circle at 92% 18%, rgba(0, 0, 0, 0.16), transparent 30%),
+    linear-gradient(165deg, color-mix(in srgb, var(--footer-bg, #89060C) 82%, #ffffff 18%) 0%, var(--footer-bg, #89060C) 46%, color-mix(in srgb, var(--footer-bg, #89060C) 82%, #000000 18%) 100%);
 }
 
 .footer-main::before {

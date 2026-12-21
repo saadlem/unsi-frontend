@@ -21,7 +21,7 @@ export class FooterComponent implements OnInit {
   pagesService = inject(PagesService);
   private ts = inject(TranslateService);
   private http = inject(HttpClient);
-  private home = inject(HomeLayoutService);
+  readonly home = inject(HomeLayoutService);
   private sanitizer = inject(DomSanitizer);
 
   email = '';
