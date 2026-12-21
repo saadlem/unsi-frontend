@@ -1,4 +1,4 @@
-<header class="header" [class.is-open]="mobileMenuOpen">
+<header class="header" [class.is-open]="mobileMenuOpen" [style.--nav-hover]="home.layout().colors.footer_bg || '#89060C'">
   <div class="header-bar">
     <a routerLink="/" class="logo" aria-label="UNSI home" (click)="closeMenu()">
       <img

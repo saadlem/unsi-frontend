@@ -6,6 +6,7 @@ import { WishlistService } from '../../services/wishlist.service';
 import { TranslateService, Lang } from '../../services/translate.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { PagesService } from '../../services/pages.service';
+import { HomeLayoutService } from '../../services/home-layout.service';
 
 @Component({
   selector: 'app-header',
@@ -19,11 +20,15 @@ export class HeaderComponent implements OnInit {
   wishlistService = inject(WishlistService);
   ts = inject(TranslateService);
   pagesService = inject(PagesService);
+  home = inject(HomeLayoutService);
   mobileMenuOpen = false;
   langOpen = false;
 
   ngOnInit(): void {
     this.pagesService.ensureLoaded().subscribe();
+    if (!this.home.loaded()) {
+      this.home.load().subscribe();
+    }
   }
 
   toggleMenu(): void {

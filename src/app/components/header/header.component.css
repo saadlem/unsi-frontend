@@ -106,12 +106,13 @@
   transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
-  color: var(--blue-dark);
-}
-
 .nav-links a.active {
   color: var(--blue);
+}
+
+.nav-links a:hover,
+.nav-links a.active:hover {
+  color: var(--nav-hover, var(--footer-bg, #89060C));
 }
 
 .nav-links a.active::after {
@@ -369,6 +370,11 @@
   .sheet-nav a.active,
   .sheet-nav a:active {
     color: var(--blue);
+  }
+
+  .sheet-nav a:hover,
+  .sheet-nav a.active:hover {
+    color: var(--nav-hover, var(--footer-bg, #89060C));
   }
 
   .sheet-nav .count {
