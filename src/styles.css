@@ -25,7 +25,7 @@ html {
   --clay: #E2B8C4;
   --clay-light: #F3D6DF;
   --clay-pale: #FFF0F5;
-  --cream: #FFF7FB;
+  --cream: #FFEDF4;
   --cream-dark: #FFE8F1;
   --brown: #7A4454;
   --brown-dark: #4A2A35;
@@ -44,11 +44,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--text);
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 182, 204, 0.35), transparent 28%),
-    radial-gradient(circle at 88% 18%, rgba(255, 214, 228, 0.55), transparent 32%),
-    radial-gradient(circle at 70% 85%, rgba(255, 192, 212, 0.28), transparent 30%),
-    var(--cream);
+  background: var(--cream);
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100svh;
@@ -57,30 +53,7 @@ body {
 
 body::before,
 body::after {
-  content: '';
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(2px);
-  animation: floatOrb 12s ease-in-out infinite;
-}
-
-body::before {
-  width: 280px;
-  height: 280px;
-  top: 18%;
-  left: -60px;
-  background: radial-gradient(circle, rgba(255, 170, 196, 0.35), transparent 68%);
-}
-
-body::after {
-  width: 340px;
-  height: 340px;
-  right: -80px;
-  bottom: 12%;
-  background: radial-gradient(circle, rgba(255, 200, 220, 0.4), transparent 68%);
-  animation-delay: -4s;
+  content: none;
 }
 
 button,
