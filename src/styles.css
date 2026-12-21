@@ -9,6 +9,8 @@
 }
 
 html {
+  /* Same page background as body so overscroll never reveals another color. */
+  background: #FFEDF4;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -44,7 +46,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--text);
-  background: var(--cream);
+  /* Fixed background: identical on every page, regardless of the active skin. */
+  background: #FFEDF4;
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100svh;
@@ -68,11 +71,6 @@ textarea {
   body {
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
-  }
-
-  body::before,
-  body::after {
-    opacity: 0.55;
   }
 }
 
@@ -449,11 +447,14 @@ html[data-skin='eid_adha'] {
   --shadow-soft: 0 18px 50px rgba(110, 46, 38, 0.12);
 }
 
+/* Seasonal skins may change accents, but never the page background. */
+html[data-skin] {
+  --cream: #FFEDF4;
+  --cream-dark: #FFEDF4;
+}
+
 html[data-skin] body {
-  background:
-    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--blue) 22%, transparent), transparent 28%),
-    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--clay) 45%, transparent), transparent 32%),
-    var(--cream);
+  background: #FFEDF4;
 }
 
 html[data-skin] .header {
