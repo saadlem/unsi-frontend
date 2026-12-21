@@ -42,7 +42,7 @@
             <p class="product-desc">{{ col.description || '—' }}</p>
             <div class="price-stock">
               <span class="price">{{ col.price | number:'1.2-2' }} MAD</span>
-              <span class="muted">{{ col.items?.length || 0 }} produit(s) inclus</span>
+              <span class="muted">{{ col.pieces_count || 0 }} pièce(s) au total</span>
             </div>
           </div>
           <div class="product-actions">

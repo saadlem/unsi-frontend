@@ -18,7 +18,7 @@
         {{ (product.kind === 'collection' ? 'products.collectionBadge' : 'products.uniqueBadge') | t }}
       </span>
       @if (product.isBundle) {
-        <span class="chip chip-count">{{ product.collectionItems?.length || 0 }} pièces</span>
+        <span class="chip chip-count">{{ piecesCount() }} pièces</span>
       }
       @if (!product.inStock) {
         <span class="chip chip-oos">Hors stock</span>

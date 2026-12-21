@@ -20,6 +20,11 @@ export class ProductCardComponent {
   wishlistService = inject(WishlistService);
   added = false;
 
+  /** Total pieces in a bundle collection (sum of item quantities), not distinct articles. */
+  piecesCount(): number {
+    return (this.product?.collectionItems || []).reduce((sum, item) => sum + (Number(item?.quantity) || 0), 0);
+  }
+
   toggleWishlist(event: Event): void {
     event.preventDefault();
     event.stopPropagation();
