@@ -554,20 +554,43 @@ html[data-skin='christmas'] app-footer .footer-main {
     linear-gradient(165deg, #1B4D3E 0%, #0F3D2E 46%, #6E241C 100%);
 }
 
-/* —— Site-wide accent: buttons follow the footer color set in Site > Accueil —— */
-main .btn-primary,
-main .add-to-cart-btn,
-main .add-btn,
-main .cta-button,
-main .cta-btn {
-  background: var(--footer-bg, #89060C);
-  color: #fff;
+/* —— Site-wide accent: every storefront button follows the footer color —— */
+main:not(.is-admin) button,
+main:not(.is-admin) .btn-primary,
+main:not(.is-admin) .add-to-cart-btn,
+main:not(.is-admin) .add-btn,
+main:not(.is-admin) .cta-button,
+main:not(.is-admin) .cta-btn,
+app-footer button,
+app-header button {
+  background: var(--footer-bg, #89060C) !important;
+  color: #fff !important;
+  border-color: var(--footer-bg, #89060C) !important;
 }
 
-main .btn-primary:hover:not(:disabled),
-main .add-to-cart-btn:hover:not(:disabled),
-main .add-btn:hover,
-main .cta-button:hover,
-main .cta-btn:hover {
-  filter: brightness(1.08);
+main:not(.is-admin) button:hover:not(:disabled),
+app-footer button:hover:not(:disabled),
+app-header button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+main:not(.is-admin) button:disabled,
+app-footer button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Filters: inactive = footer color outline/text, active = footer color fill */
+main:not(.is-admin) .kind-btn,
+main:not(.is-admin) .cat-btn {
+  background: transparent !important;
+  color: var(--footer-bg, #89060C) !important;
+  border: 1px solid var(--footer-bg, #89060C) !important;
+}
+
+main:not(.is-admin) .kind-btn.active,
+main:not(.is-admin) .cat-btn.active {
+  background: var(--footer-bg, #89060C) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 18px rgba(137, 6, 12, 0.24);
 }

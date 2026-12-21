@@ -11,7 +11,7 @@
   <app-promo-banner />
   <app-header />
 }
-<main>
+<main [class.is-admin]="hideLayout()">
   <router-outlet />
 </main>
 @if (!hideLayout()) {
