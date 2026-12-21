@@ -115,7 +115,7 @@
                   <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
                     <div class="collection-copy">
                       <h3>{{ col.name }}</h3>
-                      <span>{{ col.pieces_count || (col.items.length || 0) }} pièces · Découvrir →</span>
+                      <span>{{ col.pieces_count || (col.items?.length || 0) }} pièces · Découvrir →</span>
                     </div>
                   </div>
                 </a>
