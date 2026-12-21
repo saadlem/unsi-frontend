@@ -4,7 +4,7 @@
 
 .home-page {
   --home-burgundy: var(--blue-dark, #B83258);
-  --home-cream: var(--cream, #FFF7FB);
+  --home-cream: var(--cream, #FFEDF4);
   --home-ink: var(--text, #4A2A35);
   --home-muted: var(--text-light, #7A4A58);
   background: transparent;
@@ -105,7 +105,7 @@
   align-items: center;
   padding: 14px 24px;
   border-radius: 999px;
-  background: var(--c-hero-cta-bg, var(--cream, #FFF7FB));
+  background: var(--c-hero-cta-bg, var(--cream, #FFEDF4));
   color: var(--c-hero-cta-text, var(--blue-dark, #B83258));
   text-decoration: none;
   font-weight: 600;

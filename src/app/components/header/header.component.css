@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 200;
-  background: rgba(255, 247, 251, 0.86);
+  background: rgba(255, 237, 244, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(232, 90, 122, 0.12);
@@ -107,7 +107,7 @@
 }
 
 .nav-links a.active {
-  color: var(--blue);
+  color: var(--nav-hover, var(--footer-bg, #89060C));
 }
 
 .nav-links a:hover,
@@ -122,7 +122,7 @@
   right: 0;
   bottom: 0;
   height: 1.5px;
-  background: var(--blue);
+  background: var(--nav-hover, var(--footer-bg, #89060C));
 }
 
 .nav-tools {
@@ -369,7 +369,7 @@
 
   .sheet-nav a.active,
   .sheet-nav a:active {
-    color: var(--blue);
+    color: var(--nav-hover, var(--footer-bg, #89060C));
   }
 
   .sheet-nav a:hover,
