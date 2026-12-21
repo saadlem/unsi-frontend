@@ -38,7 +38,20 @@
         </div>
 
         <h1>{{ collection.name }}</h1>
-        <p class="detail-price">{{ collection.price | number:'1.2-2' }} MAD</p>
+        <div class="price-block">
+          @if (realPiecesTotal() > collection.price) {
+            <span class="price-real">
+              Prix des pièces séparément : <del>{{ realPiecesTotal() | number:'1.2-2' }} MAD</del>
+            </span>
+          }
+          <div class="price-offer-row">
+            <span class="detail-price">{{ collection.price | number:'1.2-2' }} MAD</span>
+            @if (savings() > 0) {
+              <span class="price-save">Économisez {{ savings() | number:'1.2-2' }} MAD</span>
+            }
+          </div>
+          <span class="price-hint">Prix de la collection complète</span>
+        </div>
         @if (collection.description) {
           <p class="detail-desc">{{ collection.description }}</p>
         }

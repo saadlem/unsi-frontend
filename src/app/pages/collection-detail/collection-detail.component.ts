@@ -94,6 +94,19 @@ export class CollectionDetailComponent implements OnInit, OnDestroy {
     return (this.collection?.items || []).reduce((sum, it) => sum + (Number(it.quantity) || 0), 0);
   }
 
+  /** Total price of the pieces if bought separately. */
+  realPiecesTotal(): number {
+    return (this.collection?.items || []).reduce(
+      (sum, it) => sum + (Number(it.price) || 0) * (Number(it.quantity) || 0),
+      0
+    );
+  }
+
+  /** Discount granted by the collection bundle. */
+  savings(): number {
+    return Math.max(0, this.realPiecesTotal() - Number(this.collection?.price || 0));
+  }
+
   maxQty(): number {
     return Math.max(0, Number(this.collection?.stock) || 0);
   }

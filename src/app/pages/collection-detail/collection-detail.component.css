@@ -19,7 +19,56 @@
 .chip-stock { color:#8A5A2B; border-color: rgba(166,124,62,.4); background:#FBF8F3; }
 .chip-oos { color:#b23a48; border-color: rgba(178,58,72,.35); background:#FFF5F6; }
 .detail-info h1 { font-size: clamp(30px, 4vw, 46px); line-height:1.1; color:#4A2A35; margin:0 0 14px; letter-spacing:-0.02em; }
-.detail-price { font-size:28px; font-weight:700; color:#B83258; margin:0 0 18px; }
+.price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(245, 208, 220, 0.9);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.9), rgba(255, 244, 248, 0.75));
+}
+.price-real {
+  font-size: 13px;
+  color: #8a7a80;
+}
+.price-real del {
+  color: #b23a48;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
+.price-offer-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.detail-price {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--footer-bg, #89060C);
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(137, 6, 12, 0.12);
+}
+.price-save {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--footer-bg, #89060C);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.price-hint {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9a7a84;
+}
 .detail-desc { font-size:16px; line-height:1.8; color:#6e5a62; margin:0 0 22px; max-width: 58ch; }
 .detail-meta { display:flex; flex-direction:column; gap:10px; padding:18px 0; border-top:1px solid #eee3e7; border-bottom:1px solid #eee3e7; margin-bottom:22px; }
 .meta-item { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:#5e4a52; line-height:1.6; }
