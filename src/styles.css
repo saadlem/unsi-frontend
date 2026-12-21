@@ -553,3 +553,21 @@ html[data-skin='christmas'] app-footer .footer-main {
     radial-gradient(circle at 92% 18%, rgba(140, 29, 24, 0.32), transparent 30%),
     linear-gradient(165deg, #1B4D3E 0%, #0F3D2E 46%, #6E241C 100%);
 }
+
+/* —— Site-wide accent: buttons follow the footer color set in Site > Accueil —— */
+main .btn-primary,
+main .add-to-cart-btn,
+main .add-btn,
+main .cta-button,
+main .cta-btn {
+  background: var(--footer-bg, #89060C);
+  color: #fff;
+}
+
+main .btn-primary:hover:not(:disabled),
+main .add-to-cart-btn:hover:not(:disabled),
+main .add-btn:hover,
+main .cta-button:hover,
+main .cta-btn:hover {
+  filter: brightness(1.08);
+}

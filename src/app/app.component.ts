@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnInit } from '@angular/core';
+import { Component, HostBinding, effect, inject, OnInit } from '@angular/core';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { CommonModule, ViewportScroller } from '@angular/common';
 import { HeaderComponent } from './components/header/header.component';
@@ -10,6 +10,7 @@ import { ApiService } from './services/api.service';
 import { BackgroundMusicService } from './services/background-music.service';
 import { SkinService } from './services/skin.service';
 import { SkinAtmosphereComponent } from './components/skin-atmosphere/skin-atmosphere.component';
+import { HomeLayoutService } from './services/home-layout.service';
 import { ChristmasDecorComponent } from './components/christmas-decor/christmas-decor.component';
 
 declare global {
@@ -32,6 +33,23 @@ export class AppComponent implements OnInit {
   private api = inject(ApiService);
   readonly music = inject(BackgroundMusicService);
   readonly skins = inject(SkinService);
+  private home = inject(HomeLayoutService);
+
+  /** Footer color, exposed globally so buttons/titles can follow it. */
+  @HostBinding('style.--footer-bg')
+  get footerBg(): string {
+    return this.home.layout().colors.footer_bg || '#89060C';
+  }
+
+  @HostBinding('style.--blue-dark')
+  get accentDark(): string {
+    return this.footerBg;
+  }
+
+  @HostBinding('style.--blue')
+  get accent(): string {
+    return this.footerBg;
+  }
 
   hideLayout = toSignal(
     this.router.events.pipe(

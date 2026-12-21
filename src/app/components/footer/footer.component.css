@@ -160,15 +160,15 @@
 }
 
 .instagram-cta.primary {
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(184, 50, 88, 0.22);
+  box-shadow: 0 10px 24px rgba(137, 6, 12, 0.22);
 }
 
 .instagram-cta.ghost {
   background: rgba(255, 255, 255, 0.55);
-  color: #B83258;
-  border: 1px solid rgba(184, 50, 88, 0.18);
+  color: var(--footer-bg, #89060C);
+  border: 1px solid rgba(137, 6, 12, 0.18);
 }
 
 .instagram-cta:hover {
@@ -392,7 +392,7 @@
   font-size: clamp(1.45rem, 2.6vw, 1.85rem);
   font-weight: 700;
   margin: 0 0 6px;
-  color: var(--blue-dark, #B83258);
+  color: var(--footer-bg, #89060C);
 }
 
 .newsletter-copy p {
@@ -435,7 +435,7 @@
   padding: 0 22px;
   border: none;
   border-radius: 999px;
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
   font-family: 'Outfit', sans-serif;
   font-size: 13px;
