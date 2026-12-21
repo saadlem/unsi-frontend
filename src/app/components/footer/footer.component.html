@@ -117,7 +117,7 @@
             alt="UNSI — art de la table et décoration"
           />
         </a>
-        <p class="footer-tagline">{{ 'footer.desc' | t }}</p>
+        <p class="footer-tagline">{{ home.layout().footer_tagline || ('footer.desc' | t) }}</p>
         <div class="footer-social" aria-label="Réseaux sociaux">
           <a
             class="social-link"

@@ -82,6 +82,7 @@ export interface HomeLayout {
   story_right_image: string;
   story_title: string;
   story_body: string;
+  footer_tagline: string;
   colors: HomeColors;
   sections: HomeSection[];
   instagram: InstagramSettings;
@@ -173,6 +174,7 @@ export const DEFAULT_HOME_LAYOUT: HomeLayout = {
   story_title: 'Un univers à votre image',
   story_body:
     'Chez UNSI, nous croyons que le quotidien mérite d’être célébré. Des objets choisis avec amour pour une maison plus chaleureuse, plus personnelle.',
+  footer_tagline: 'Objets pour un quotidien plus chaleureux. Des détails pensés, une vie plus joyeuse. Bientôt au Maroc.',
   colors: { ...DEFAULT_HOME_COLORS },
   sections: DEFAULT_HOME_SECTIONS.map((s) => ({ ...s })),
   instagram: { ...DEFAULT_INSTAGRAM }
@@ -310,6 +312,7 @@ export class HomeLayoutService {
       story_right_image: data?.story_right_image || '',
       story_title: data?.story_title || DEFAULT_HOME_LAYOUT.story_title,
       story_body: data?.story_body || DEFAULT_HOME_LAYOUT.story_body,
+      footer_tagline: data?.footer_tagline || DEFAULT_HOME_LAYOUT.footer_tagline,
       colors: { ...DEFAULT_HOME_COLORS, ...(data?.colors || {}) },
       sections,
       instagram: {
