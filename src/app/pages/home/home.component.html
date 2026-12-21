@@ -113,11 +113,11 @@
               @for (col of collections(); track col.id) {
                 <a class="collection-card" [routerLink]="['/collection', col.id]">
                   <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null">
-                    <div class="collection-copy">
-                      <span class="collection-eyebrow">Collection</span>
-                      <h3>{{ col.name }}</h3>
-                      <span class="collection-link">Découvrir <span aria-hidden="true">→</span></span>
-                    </div>
+                    <span class="collection-eyebrow">Collection</span>
+                  </div>
+                  <div class="collection-copy">
+                    <h3>{{ col.name }}</h3>
+                    <span class="collection-link">Découvrir <span aria-hidden="true">→</span></span>
                   </div>
                 </a>
               }
