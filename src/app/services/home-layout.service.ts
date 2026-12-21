@@ -20,12 +20,15 @@ export interface SectionColors {
   card_link: string;
 }
 
+export type SlideAlign = 'left' | 'center' | 'right';
+
 export interface HomeSlide extends SlideColors {
   image: string;
   title: string;
   subtitle: string;
   cta_label: string;
   cta_link: string;
+  align?: SlideAlign;
 }
 
 export interface HomeLinkCard {
@@ -145,7 +148,7 @@ export const DEFAULT_HOME_LAYOUT: HomeLayout = {
       subtitle: 'Des pièces pour une table élégante et une maison qui vous ressemble.',
       cta_label: 'Découvrir la collection',
       cta_link: '/products',
-      align: 'left',
+      align: 'right',
       ...DEFAULT_SLIDE_COLORS
     }
   ],
@@ -271,6 +274,7 @@ export class HomeLayoutService {
             subtitle: String(s?.subtitle || ''),
             cta_label: String(s?.cta_label || ''),
             cta_link: String(s?.cta_link || '/products'),
+            align: (s?.align === 'left' || s?.align === 'center' ? s.align : 'right') as SlideAlign,
             ...DEFAULT_SLIDE_COLORS,
             title_color: s?.title_color || DEFAULT_SLIDE_COLORS.title_color,
             text_color: s?.text_color || DEFAULT_SLIDE_COLORS.text_color,
