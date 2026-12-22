@@ -43,8 +43,7 @@ export class CheckoutComponent {
     email: '',
     phone: '',
     address: '',
-    city: '',
-    zipCode: ''
+    city: ''
   };
 
   discountCode = '';
@@ -201,8 +200,7 @@ export class CheckoutComponent {
       this.customer.phone.trim() &&
       this.customer.address.trim() &&
       this.customer.city.trim() &&
-      findSenditRate(this.customer.city, this.cities) &&
-      this.customer.zipCode.trim()
+      findSenditRate(this.customer.city, this.cities)
     );
   }
 }

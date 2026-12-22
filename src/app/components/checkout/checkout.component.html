@@ -73,10 +73,6 @@
               <p class="city-hint error-text">Ville non reconnue. Choisissez une ville dans la liste.</p>
             }
           </div>
-          <div class="form-group">
-            <label>{{ 'checkout.zip' | t }} *</label>
-            <input type="text" [(ngModel)]="customer.zipCode" placeholder="20000" [class.error]="submitted && !customer.zipCode.trim()" />
-          </div>
         </div>
       </div>
 

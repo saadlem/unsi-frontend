@@ -70,5 +70,4 @@ export interface CustomerInfo {
   phone: string;
   address: string;
   city: string;
-  zipCode: string;
 }
