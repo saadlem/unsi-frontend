@@ -4,55 +4,66 @@
   </div>
 } @else if (content()) {
   <article class="histoire-page">
-    <header class="histoire-hero" [class.has-image]="!!content()!.image" appReveal>
-      @if (content()!.image) {
-        <div class="hero-media">
-          <img appImg="eager" [src]="content()!.image" [alt]="content()!.title" />
-        </div>
-      }
-      <div class="hero-copy">
-        <span class="eyebrow">UNSI</span>
-        <h1>{{ content()!.title }}</h1>
-        @if (content()!.lead) {
-          <p class="lead">{{ content()!.lead }}</p>
-        }
+    <div class="letter" appReveal>
+      <div class="letter-stamp" aria-hidden="true">
+        <img src="assets/brand/unsi-logo-mark.png" alt="" />
+        <span>Maroc</span>
       </div>
-    </header>
 
-    <div class="histoire-body">
-      <ol class="chapters">
+      <header class="letter-head">
+        <span class="letter-brand">UNSI</span>
+        <span class="letter-meta">Art de la table &amp; décoration</span>
+      </header>
+
+      <h1 class="letter-title">{{ content()!.title }}</h1>
+
+      @if (content()!.lead) {
+        <p class="letter-lead">{{ content()!.lead }}</p>
+      }
+
+      @if (content()!.image) {
+        <figure class="letter-photo">
+          <img appImg="eager" [src]="content()!.image" [alt]="content()!.title" />
+        </figure>
+      }
+
+      <div class="letter-body">
         @for (section of content()!.sections; track $index) {
           @if (section.title || section.body) {
-            <li class="chapter" appReveal>
-              <span class="chapter-index" aria-hidden="true">{{ $index + 1 }}</span>
-              <div class="chapter-content">
-                @if (section.title) {
-                  <h2>{{ section.title }}</h2>
-                }
-                @if (section.body) {
-                  <p>{{ section.body }}</p>
-                }
-              </div>
-            </li>
+            <section class="letter-chapter">
+              @if (section.title) {
+                <h2>{{ section.title }}</h2>
+              }
+              @if (section.body) {
+                <p>{{ section.body }}</p>
+              }
+            </section>
           }
         }
-      </ol>
+      </div>
 
       @if (content()!.closing) {
-        <blockquote class="closing" appReveal>
-          <p>{{ content()!.closing }}</p>
-        </blockquote>
+        <p class="letter-closing">{{ content()!.closing }}</p>
       }
 
-      @if (content()!.cta_label) {
-        <div class="cta-wrap" appReveal>
-          @if (isExternalLink(content()!.cta_link)) {
-            <a class="cta" [href]="content()!.cta_link" target="_blank" rel="noopener">{{ content()!.cta_label }}</a>
-          } @else {
-            <a class="cta" [routerLink]="content()!.cta_link || '/products'">{{ content()!.cta_label }}</a>
-          }
-        </div>
-      }
+      <footer class="letter-sign">
+        <span class="sign-label">Avec toute notre affection,</span>
+        <span class="sign-name">UNSI</span>
+        <svg class="sign-stroke" viewBox="0 0 220 14" aria-hidden="true">
+          <path d="M3 9c34-6 66 4 100-1 27-4 50 5 78 1 12-2 24-3 36-1" />
+        </svg>
+        <span class="wax-seal" aria-hidden="true">U</span>
+      </footer>
     </div>
+
+    @if (content()!.cta_label) {
+      <div class="cta-wrap" appReveal>
+        @if (isExternalLink(content()!.cta_link)) {
+          <a class="cta" [href]="content()!.cta_link" target="_blank" rel="noopener">{{ content()!.cta_label }}</a>
+        } @else {
+          <a class="cta" [routerLink]="content()!.cta_link || '/products'">{{ content()!.cta_label }}</a>
+        }
+      </div>
+    }
   </article>
 }
