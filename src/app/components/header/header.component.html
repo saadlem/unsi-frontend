@@ -21,20 +21,6 @@
     </nav>
 
     <div class="nav-tools">
-      <div class="lang" (click)="$event.stopPropagation()">
-        <button type="button" class="lang-toggle" (click)="toggleLang()" [attr.aria-expanded]="langOpen" aria-label="Language">
-          <span>{{ ts.lang() | uppercase }}</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        @if (langOpen) {
-          <div class="lang-menu" role="listbox">
-            <button type="button" role="option" (click)="setLang('fr')" [class.active]="ts.lang() === 'fr'">Français</button>
-            <button type="button" role="option" (click)="setLang('en')" [class.active]="ts.lang() === 'en'">English</button>
-            <button type="button" role="option" (click)="setLang('ar')" [class.active]="ts.lang() === 'ar'">العربية</button>
-          </div>
-        }
-      </div>
-
 
       @if (isOn('wishlist')) {
         <a routerLink="/wishlist" class="icon-link desktop-only" [attr.title]="'nav.wishlist' | t" aria-label="Wishlist">
@@ -82,13 +68,5 @@
       }
     </nav>
 
-    <div class="sheet-lang">
-      <span class="sheet-label">{{ 'common.language' | t }}</span>
-      <div class="sheet-langs">
-        <button type="button" (click)="setLang('fr')" [class.active]="ts.lang() === 'fr'">FR</button>
-        <button type="button" (click)="setLang('en')" [class.active]="ts.lang() === 'en'">EN</button>
-        <button type="button" (click)="setLang('ar')" [class.active]="ts.lang() === 'ar'">AR</button>
-      </div>
-    </div>
   </div>
 </header>

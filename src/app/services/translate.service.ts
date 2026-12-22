@@ -1092,22 +1092,17 @@ export class TranslateService {
   lang = signal<Lang>('fr');
 
   constructor() {
-    if (typeof localStorage === 'undefined') return;
-    const saved = localStorage.getItem('unsi_lang');
-    if (saved === 'fr' || saved === 'en' || saved === 'ar') {
-      this.lang.set(saved);
-      this.applyDir(saved);
-    } else if (saved) {
-      localStorage.setItem('unsi_lang', 'fr');
-    }
+    // French is the only language of the site. English and Arabic readers
+    // use their browser's own translation.
+    if (typeof localStorage !== 'undefined') localStorage.setItem('unsi_lang', 'fr');
+    this.applyDir('fr');
   }
 
-  setLang(l: Lang) {
-    this.lang.set(l);
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('unsi_lang', l);
-    }
-    this.applyDir(l);
+  /** Kept for compatibility: the site always stays in French. */
+  setLang(_l: Lang) {
+    this.lang.set('fr');
+    if (typeof localStorage !== 'undefined') localStorage.setItem('unsi_lang', 'fr');
+    this.applyDir('fr');
   }
 
   private applyDir(l: Lang) {

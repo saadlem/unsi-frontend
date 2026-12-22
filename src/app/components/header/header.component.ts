@@ -1,9 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { UpperCasePipe } from '@angular/common';
 import { CartService } from '../../services/cart.service';
 import { WishlistService } from '../../services/wishlist.service';
-import { TranslateService, Lang } from '../../services/translate.service';
+import { TranslateService } from '../../services/translate.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { PagesService } from '../../services/pages.service';
 import { HomeLayoutService } from '../../services/home-layout.service';
@@ -12,7 +11,7 @@ import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, TranslatePipe, UpperCasePipe, ImgSkeletonDirective],
+  imports: [RouterLink, RouterLinkActive, TranslatePipe, ImgSkeletonDirective],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
@@ -23,7 +22,6 @@ export class HeaderComponent implements OnInit {
   pagesService = inject(PagesService);
   home = inject(HomeLayoutService);
   mobileMenuOpen = false;
-  langOpen = false;
 
   ngOnInit(): void {
     this.pagesService.ensureLoaded().subscribe();
@@ -34,9 +32,6 @@ export class HeaderComponent implements OnInit {
 
   toggleMenu(): void {
     this.mobileMenuOpen = !this.mobileMenuOpen;
-    if (this.mobileMenuOpen) {
-      this.langOpen = false;
-    }
     if (typeof document !== 'undefined') {
       document.body.style.overflow = this.mobileMenuOpen ? 'hidden' : '';
     }
@@ -47,15 +42,6 @@ export class HeaderComponent implements OnInit {
     if (typeof document !== 'undefined') {
       document.body.style.overflow = '';
     }
-  }
-
-  toggleLang(): void {
-    this.langOpen = !this.langOpen;
-  }
-
-  setLang(l: Lang): void {
-    this.ts.setLang(l);
-    this.langOpen = false;
   }
 
   isOn(slug: string): boolean {
