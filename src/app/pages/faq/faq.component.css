@@ -44,6 +44,7 @@ h1 {
   transition: color 0.15s ease;
   /* The site-wide button color must not turn questions into filled CTAs. */
   background: transparent !important;
+  color: var(--text, #4A2A35) !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
