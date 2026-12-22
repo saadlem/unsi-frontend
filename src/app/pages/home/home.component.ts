@@ -58,7 +58,7 @@ export class HomeComponent implements OnInit {
 
   features = [
     { title: 'Livraison rapide', desc: 'Partout au Maroc', icon: 'truck' },
-    { title: 'Paiement sécurisé', desc: 'En ligne ou à la livraison', icon: 'shield' },
+    { title: 'Paiement à la livraison', desc: 'En espèces à la réception', icon: 'shield' },
     { title: 'Produits sélectionnés', desc: 'Avec soin', icon: 'leaf' },
     { title: 'Service client', desc: 'À votre écoute', icon: 'heart' }
   ];
