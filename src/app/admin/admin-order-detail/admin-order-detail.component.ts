@@ -1,13 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router';
-import { DecimalPipe, DatePipe, TitleCasePipe } from '@angular/common';
+import { DecimalPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-admin-order-detail',
   standalone: true,
-  imports: [RouterLink, DecimalPipe, DatePipe, TitleCasePipe, FormsModule],
+  imports: [RouterLink, DecimalPipe, DatePipe, FormsModule],
   templateUrl: './admin-order-detail.component.html',
   styleUrl: './admin-order-detail.component.css'
 })
@@ -35,6 +35,17 @@ export class AdminOrderDetailComponent implements OnInit {
     });
   }
 
+  statusLabel(status: string): string {
+    const labels: Record<string, string> = {
+      pending: 'En attente',
+      confirmed: 'Confirmée',
+      shipped: 'Expédiée',
+      delivered: 'Livrée',
+      cancelled: 'Annulée'
+    };
+    return labels[status] || status;
+  }
+
   getStatusClass(status: string): string {
     const map: Record<string, string> = {
       pending: 'pending', confirmed: 'confirmed', shipped: 'shipped',
@@ -55,7 +66,7 @@ export class AdminOrderDetailComponent implements OnInit {
   }
 
   deleteOrder(): void {
-    if (confirm(`Delete order ${this.order.id}?`)) {
+    if (confirm(`Supprimer la commande ${this.order.id} ?`)) {
       this.api.adminDeleteOrder(this.order.id).subscribe(() => {
         this.router.navigate(['/admin/orders']);
       });

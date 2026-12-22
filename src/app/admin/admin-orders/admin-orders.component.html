@@ -1,23 +1,23 @@
 <div class="orders-admin">
   <div class="page-header">
-    <h1>Orders</h1>
+    <h1>Commandes</h1>
   </div>
 
   <div class="filter-tabs">
     @for (status of statuses; track status) {
       <button class="filter-tab" [class.active]="filterStatus === status" (click)="filterStatus = status; onFilterChange()">
-        {{ status | titlecase }}
+        {{ statusLabel(status) }}
       </button>
     }
   </div>
 
   <div class="orders-table">
     <div class="table-header">
-      <span>Order ID</span>
-      <span>Customer</span>
-      <span>Items</span>
+      <span>N° commande</span>
+      <span>Client</span>
+      <span>Articles</span>
       <span>Total</span>
-      <span>Status</span>
+      <span>Statut</span>
       <span>Date</span>
       <span>Actions</span>
     </div>
@@ -31,16 +31,16 @@
         <span>{{ order.items?.length || 0 }}</span>
         <span class="price">{{ order.total | number:'1.2-2' }} MAD</span>
         <span>
-          <span [class]="'status-badge ' + order.status">{{ order.status }}</span>
+          <span [class]="'status-badge ' + order.status">{{ statusLabel(order.status) }}</span>
         </span>
         <span class="date">{{ order.created_at | date:'short' }}</span>
         <a [routerLink]="['/admin/orders', order.id]" class="view-btn">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          View
+          Voir
         </a>
       </div>
     } @empty {
-      <div class="empty">No orders found</div>
+      <div class="empty">Aucune commande</div>
     }
   </div>
 </div>
