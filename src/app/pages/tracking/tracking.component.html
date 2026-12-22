@@ -49,7 +49,7 @@
       <div class="order-items">
         <div *ngFor="let item of order.items" class="order-item">
           <div class="item-info">
-            <span class="item-name">{{ item.productName }}</span>
+            <span class="item-name">{{ item.product_name }}</span>
             <span class="item-qty">x{{ item.quantity }}</span>
           </div>
           <span class="item-price">{{ item.price | number:'1.2-2' }} MAD</span>
