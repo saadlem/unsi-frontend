@@ -139,61 +139,6 @@
   color: var(--text, #4A2A35);
 }
 
-/* —— Signature + wax seal —— */
-.letter-sign {
-  position: relative;
-  margin-top: 36px;
-  padding-top: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.sign-label {
-  font-family: 'Fraunces', Georgia, serif;
-  font-style: italic;
-  font-size: 16px;
-  color: var(--text-light, #7A4A58);
-}
-
-.sign-name {
-  font-family: 'Great Vibes', 'Fraunces', cursive;
-  font-size: clamp(48px, 8vw, 64px);
-  line-height: 1.05;
-  color: var(--footer-bg, #89060C);
-}
-
-.sign-stroke {
-  width: min(220px, 60%);
-  height: 14px;
-  margin-top: -6px;
-  fill: none;
-  stroke: var(--footer-bg, #89060C);
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: 0.65;
-}
-
-.wax-seal {
-  position: absolute;
-  right: 6px;
-  bottom: -10px;
-  display: grid;
-  place-items: center;
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #C4303B, var(--footer-bg, #89060C) 58%, #5C0307 100%);
-  color: #FFE9EE;
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 28px;
-  font-weight: 600;
-  transform: rotate(-9deg);
-  box-shadow:
-    0 12px 24px rgba(92, 3, 7, 0.32),
-    inset 0 0 0 3px rgba(255, 233, 238, 0.22);
-}
-
 /* —— CTA outside the letter —— */
 .cta-wrap {
   margin-top: 34px;
@@ -232,10 +177,4 @@
     border-radius: 18px;
   }
 
-  .wax-seal {
-    width: 54px;
-    height: 54px;
-    font-size: 23px;
-    right: 0;
-  }
 }

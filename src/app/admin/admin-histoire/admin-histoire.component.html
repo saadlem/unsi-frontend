@@ -2,7 +2,7 @@
   <div class="page-header">
     <div>
       <h1>Notre Histoire</h1>
-      <p class="subtitle">Modifiez le texte et l’image de la page Notre Histoire</p>
+      <p class="subtitle">Modifiez le contenu de la page Notre Histoire</p>
     </div>
     <a class="btn-link" href="/notre-histoire" target="_blank" rel="noopener">Voir la page</a>
   </div>
@@ -19,20 +19,6 @@
       <div class="form-group">
         <label>Chapô / accroche</label>
         <textarea [(ngModel)]="form.lead" name="lead" rows="3"></textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Image (optionnelle)</label>
-        <div class="image-row">
-          @if (form.image) {
-            <img [src]="form.image" alt="Aperçu" class="preview" />
-            <button type="button" class="btn-ghost" (click)="form.image = ''">Retirer</button>
-          }
-          <label class="upload-btn" [class.busy]="uploading">
-            {{ uploading ? 'Upload…' : 'Uploader une image' }}
-            <input type="file" accept="image/*" hidden (change)="onFileSelected($event)" />
-          </label>
-        </div>
       </div>
 
       <div class="sections-head">

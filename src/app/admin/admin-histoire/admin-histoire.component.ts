@@ -1,7 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { ApiService } from '../../services/api.service';
 import { AdminToastService } from '../../services/admin-toast.service';
 
 export interface HistoireSection {
@@ -28,7 +27,6 @@ export interface HistoireContent {
 })
 export class AdminHistoireComponent implements OnInit {
   private http = inject(HttpClient);
-  private api = inject(ApiService);
   private toast = inject(AdminToastService);
 
   form: HistoireContent = {
@@ -45,7 +43,6 @@ export class AdminHistoireComponent implements OnInit {
   saving = false;
   saved = false;
   error = '';
-  uploading = false;
 
   ngOnInit(): void {
     this.load();
@@ -84,26 +81,6 @@ export class AdminHistoireComponent implements OnInit {
   removeSection(index: number): void {
     if (this.form.sections.length <= 1) return;
     this.form.sections = this.form.sections.filter((_, i) => i !== index);
-  }
-
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (!input.files?.length || this.uploading) return;
-    this.uploading = true;
-    this.toast.info('Upload en cours…');
-    this.api.uploadImage(input.files[0]).subscribe({
-      next: (res) => {
-        this.form.image = res.url;
-        this.uploading = false;
-        input.value = '';
-        this.toast.success('Image uploadée');
-      },
-      error: () => {
-        this.uploading = false;
-        input.value = '';
-        this.toast.error('Erreur lors de l’upload');
-      }
-    });
   }
 
   save(): void {

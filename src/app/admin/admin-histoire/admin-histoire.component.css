@@ -80,38 +80,6 @@
   gap: 16px;
 }
 
-.image-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.preview {
-  width: 120px;
-  height: 90px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid #eee;
-}
-
-.upload-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: #fff0f4;
-  color: #A00812;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.upload-btn.busy {
-  opacity: 0.6;
-  pointer-events: none;
-}
-
 .sections-head {
   display: flex;
   align-items: center;
