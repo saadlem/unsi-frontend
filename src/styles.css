@@ -84,23 +84,21 @@ img {
   height: auto;
 }
 
-/* Image skeleton: shimmer while the image loads, removed once decoded. */
+/* Image skeleton: shimmer while the image loads, removed once decoded.
+   Plain colors (no color-mix) so it renders on every browser. */
 img.img-skeleton {
-  background-color: color-mix(in srgb, var(--footer-bg, #89060C) 8%, #fff);
-  background-image: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--footer-bg, #89060C) 8%, #fff) 20%,
-    color-mix(in srgb, var(--footer-bg, #89060C) 3%, #fff) 40%,
-    color-mix(in srgb, var(--footer-bg, #89060C) 8%, #fff) 60%
-  );
+  background-color: #FFE1EC;
+  background-image: linear-gradient(100deg, #FFE1EC 20%, #FFF8FB 40%, #FFE1EC 60%);
   background-size: 220% 100%;
-  animation: imgSkeleton 1.4s ease-in-out infinite;
+  animation: imgSkeleton 1.2s ease-in-out infinite;
   color: transparent;
+  min-height: 24px;
 }
 
 img.img-skeleton.is-loaded {
   animation: none;
   background: none;
+  min-height: 0;
 }
 
 @keyframes imgSkeleton {
