@@ -118,6 +118,12 @@
   color: var(--text);
   margin: 0;
   line-height: 1.3;
+  /* Reserve two lines so cards with a shorter name stay aligned. */
+  min-height: calc(1.3em * 2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card:hover .card-body h3 {
@@ -130,6 +136,8 @@
   color: var(--text-muted);
   line-height: 1.5;
   margin: 0;
+  /* Keep the same height with or without a description. */
+  min-height: calc(1.5em * 2);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -140,7 +148,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 4px;
+  /* Push price and add-to-cart to the bottom of every card. */
+  margin-top: auto;
+  padding-top: 6px;
 }
 
 .card-price {
