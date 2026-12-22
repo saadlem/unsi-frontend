@@ -1,4 +1,4 @@
-import { Component, HostBinding, effect, inject, OnInit } from '@angular/core';
+import { Component, HostBinding, afterNextRender, effect, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { CommonModule, ViewportScroller } from '@angular/common';
 import { HeaderComponent } from './components/header/header.component';
@@ -24,6 +24,8 @@ import { CookieConsentService } from './services/cookie-consent.service';
 })
 export class AppComponent implements OnInit {
   title = 'unsi-shop';
+  readonly splashVisible = signal(true);
+  readonly splashLeaving = signal(false);
   private router = inject(Router);
   private viewport = inject(ViewportScroller);
   private api = inject(ApiService);
@@ -59,6 +61,14 @@ export class AppComponent implements OnInit {
   constructor() {
     effect(() => {
       this.music.setStorefrontActive(!this.hideLayout());
+    });
+
+    // Brief branded splash on first paint, then fade out.
+    afterNextRender(() => {
+      setTimeout(() => {
+        this.splashLeaving.set(true);
+        setTimeout(() => this.splashVisible.set(false), 550);
+      }, 450);
     });
   }
 

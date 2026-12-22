@@ -1,3 +1,12 @@
+@if (splashVisible()) {
+  <div class="splash" [class.is-leaving]="splashLeaving()" aria-hidden="true">
+    <div class="splash-inner">
+      <img class="splash-logo" src="assets/brand/unsi-logo.png" alt="" />
+      <span class="splash-loader"><span></span></span>
+    </div>
+  </div>
+}
+
 @if (!hideLayout() && skins.skin() !== 'none') {
   <app-skin-atmosphere [skin]="skins.skin()" />
 }

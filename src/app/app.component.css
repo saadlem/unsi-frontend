@@ -77,3 +77,63 @@ main {
     transition: none;
   }
 }
+
+/* —— Opening splash —— */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: grid;
+  place-items: center;
+  background: #FFEDF4;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.splash.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.splash-logo {
+  width: min(230px, 64vw);
+  height: auto;
+  animation: splashLogo 1.6s ease-in-out infinite;
+}
+
+.splash-loader {
+  width: 128px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(137, 6, 12, 0.14);
+  overflow: hidden;
+}
+
+.splash-loader span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--footer-bg, #89060C);
+  animation: splashBar 1.15s ease-in-out infinite;
+}
+
+@keyframes splashLogo {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+
+@keyframes splashBar {
+  0% { transform: translateX(-130%); }
+  100% { transform: translateX(340%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo, .splash-loader span { animation: none; }
+}
