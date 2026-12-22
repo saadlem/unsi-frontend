@@ -1,6 +1,6 @@
 <div class="toast-stack" aria-live="polite" aria-relevant="additions">
   @for (item of toast.toasts(); track item.id) {
-    <div class="toast" [class]="item.kind" role="status">
+    <div [class]="'toast ' + item.kind" role="status">
       <span class="toast-icon" aria-hidden="true">
         @if (item.kind === 'success') { ✓ }
         @else if (item.kind === 'error') { ! }

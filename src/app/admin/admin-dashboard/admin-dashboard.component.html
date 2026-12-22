@@ -117,7 +117,7 @@
           </div>
           <div class="order-side">
             <span class="order-total">{{ order.total | number:'1.2-2' }} MAD</span>
-            <span class="status-chip" [class]="getStatusClass(order.status)">{{ order.status }}</span>
+            <span [class]="'status-chip ' + getStatusClass(order.status)">{{ order.status }}</span>
             <span class="order-date">{{ order.created_at | date:'dd MMM' }}</span>
           </div>
         </a>

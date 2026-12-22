@@ -19,7 +19,7 @@
             <span>{{ q.contactName }} · {{ q.email }}</span>
           </div>
           <div class="quote-side">
-            <span class="status" [class]="q.status">{{ q.status }}</span>
+            <span [class]="'status ' + q.status">{{ q.status }}</span>
             <strong>{{ q.total | number:'1.0-0' }} MAD</strong>
             <span class="date">{{ q.created_at | date:'dd MMM yyyy' }}</span>
           </div>

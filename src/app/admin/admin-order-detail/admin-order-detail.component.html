@@ -9,7 +9,7 @@
         <h1>Order {{ order.id }}</h1>
       </div>
       <div class="header-actions">
-        <span class="status-badge" [class]="getStatusClass(order.status)">{{ order.status }}</span>
+        <span [class]="'status-badge ' + getStatusClass(order.status)">{{ order.status }}</span>
         <button class="btn-danger" (click)="deleteOrder()">Delete</button>
       </div>
     </div>
@@ -41,9 +41,7 @@
           <div class="status-options">
             @for (status of statuses; track status) {
               <button
-                class="status-option"
-                [class.active]="newStatus === status"
-                [class]="status"
+                [class]="'status-option ' + status + (newStatus === status ? ' active' : '')"
                 (click)="newStatus = status"
               >
                 {{ status | titlecase }}

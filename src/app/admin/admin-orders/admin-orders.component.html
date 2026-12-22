@@ -31,7 +31,7 @@
         <span>{{ order.items?.length || 0 }}</span>
         <span class="price">{{ order.total | number:'1.2-2' }} MAD</span>
         <span>
-          <span class="status-badge" [class]="order.status">{{ order.status }}</span>
+          <span [class]="'status-badge ' + order.status">{{ order.status }}</span>
         </span>
         <span class="date">{{ order.created_at | date:'short' }}</span>
         <a [routerLink]="['/admin/orders', order.id]" class="view-btn">
