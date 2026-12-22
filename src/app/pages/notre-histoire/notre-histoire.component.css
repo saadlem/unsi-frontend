@@ -46,32 +46,6 @@
   pointer-events: none;
 }
 
-.letter-head {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(137, 6, 12, 0.14);
-}
-
-.letter-brand {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.32em;
-  color: var(--footer-bg, #89060C);
-}
-
-.letter-meta {
-  font-family: 'Outfit', sans-serif;
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted, #B07A8A);
-}
-
 .letter-title {
   margin: 0 0 18px;
   font-family: 'Fraunces', Georgia, serif;
