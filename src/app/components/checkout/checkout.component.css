@@ -351,11 +351,6 @@
   color: #666;
 }
 
-.summary-row .free {
-  color: #4a9e4a;
-  font-weight: 600;
-}
-
 .summary-row.total {
   border-top: 1px solid #f0f0f0;
   margin-top: 8px;

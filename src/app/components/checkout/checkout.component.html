@@ -146,8 +146,6 @@
           <span>{{ 'cart.shipping' | t }}</span>
           @if (!customer.city) {
             <span class="muted">{{ 'checkout.pickCity' | t }}</span>
-          } @else if (shippingIsFree) {
-            <span class="free">{{ 'cart.shippingFree' | t }}</span>
           } @else {
             <span>{{ shipping | number:'1.2-2' }} {{ 'common.mad' | t }}</span>
           }

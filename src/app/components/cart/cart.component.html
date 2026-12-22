@@ -45,10 +45,6 @@
           <span>{{ 'cart.subtotal' | t }} ({{ cartService.itemCount() }} items)</span>
           <span>{{ cartService.total() | number:'1.2-2' }} {{ 'common.mad' | t }}</span>
         </div>
-        <div class="summary-row">
-          <span>{{ 'cart.shipping' | t }}</span>
-          <span class="free">{{ 'cart.shippingFree' | t }}</span>
-        </div>
         <div class="summary-row total">
           <span>{{ 'cart.total' | t }}</span>
           <span>{{ cartService.total() | number:'1.2-2' }} {{ 'common.mad' | t }}</span>

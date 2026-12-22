@@ -170,11 +170,6 @@
   border-bottom: 1px solid #f0f0f0;
 }
 
-.summary-row .free {
-  color: #4a9e4a;
-  font-weight: 600;
-}
-
 .summary-row.total {
   border-bottom: none;
   font-size: 17px;
