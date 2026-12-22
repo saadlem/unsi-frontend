@@ -21,7 +21,7 @@ export class OrderConfirmationComponent implements OnInit {
       this.order = {
         id: orderId,
         total: 0,
-        status: 'Confirmed - Cash on Delivery',
+        status: 'Confirmée',
         items: [],
         customer: { address: '', city: '' }
       };
