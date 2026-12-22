@@ -15,12 +15,6 @@ import { ChristmasDecorComponent } from './components/christmas-decor/christmas-
 import { CookieBannerComponent } from './components/cookie-banner/cookie-banner.component';
 import { CookieConsentService } from './services/cookie-consent.service';
 
-declare global {
-  interface Window {
-    adsbygoogle: Record<string, unknown>[];
-  }
-}
-
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -64,17 +58,7 @@ export class AppComponent implements OnInit {
 
   constructor() {
     effect(() => {
-      const hidden = this.hideLayout();
-      this.music.setStorefrontActive(!hidden);
-      if (hidden) return;
-      // Angular strips <script> in templates; push after the <ins> is in the DOM.
-      setTimeout(() => {
-        try {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        } catch {
-          // AdSense may throw if the slot is already filled.
-        }
-      });
+      this.music.setStorefrontActive(!this.hideLayout());
     });
   }
 
