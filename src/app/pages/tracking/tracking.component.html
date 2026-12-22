@@ -28,6 +28,13 @@
   </div>
 
   <div *ngIf="order" class="order-result">
+    <div class="order-status">
+      <span class="status-pill" [class.is-cancelled]="isCancelled()">
+        {{ 'tracking.status_' + order.status | t }}
+      </span>
+      <span class="status-number">{{ order.order_number || order.id }}</span>
+    </div>
+    @if (!isCancelled()) {
     <div class="timeline">
       <div
         *ngFor="let s of statuses; let i = index"
@@ -44,6 +51,7 @@
         </div>
       </div>
     </div>
+    }
 
     <div class="order-details">
       <div class="order-items">

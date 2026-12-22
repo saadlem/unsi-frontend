@@ -334,6 +334,8 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'tracking.total': 'Total',
     'tracking.notFound': 'Commande introuvable. Vérifiez le numéro et réessayez.',
     'tracking.status_pending': 'En préparation',
+    'tracking.status_confirmed': 'Confirmée',
+    'tracking.status_cancelled': 'Annulée',
     'tracking.status_shipped': 'Expédié',
     'tracking.status_delivered': 'Livré',
 
@@ -684,6 +686,8 @@ const LABELS: Record<Lang, Record<string, string>> = {
     'tracking.total': 'Total',
     'tracking.notFound': 'Order not found. Check the number and try again.',
     'tracking.status_pending': 'Preparing',
+    'tracking.status_confirmed': 'Confirmed',
+    'tracking.status_cancelled': 'Cancelled',
     'tracking.status_shipped': 'Shipped',
     'tracking.status_delivered': 'Delivered',
 

@@ -39,9 +39,10 @@ export class TrackingComponent implements OnInit {
   order: any = null;
 
   statuses = [
-    { key: 'pending', label: 'En préparation' },
-    { key: 'shipped', label: 'Expédié' },
-    { key: 'delivered', label: 'Livré' }
+    { key: 'pending' },
+    { key: 'confirmed' },
+    { key: 'shipped' },
+    { key: 'delivered' }
   ];
 
   trackOrder() {
@@ -64,11 +65,14 @@ export class TrackingComponent implements OnInit {
     });
   }
 
+  isCancelled(): boolean {
+    return this.order?.status === 'cancelled';
+  }
+
   getStatusIndex(): number {
     if (!this.order) return -1;
-    const status = this.order.status;
-    if (status === 'delivered') return 2;
-    if (status === 'shipped') return 1;
-    return 0;
+    const order = ['pending', 'confirmed', 'shipped', 'delivered'];
+    const index = order.indexOf(this.order.status);
+    return index === -1 ? 0 : index;
   }
 }
