@@ -5,7 +5,7 @@
 }
 
 h1 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 36px;
   font-weight: 700;
   color: var(--text, #1A1A1A);
@@ -37,21 +37,26 @@ h1 {
   border: none;
   cursor: pointer;
   text-align: left;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 15px;
   font-weight: 500;
   color: var(--text, #1A1A1A);
   transition: color 0.15s ease;
+  /* The site-wide button color must not turn questions into filled CTAs. */
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 .faq-question:hover {
-  color: var(--blue, #1565C0);
+  color: var(--footer-bg, #89060C) !important;
 }
 
 .faq-icon {
   font-size: 20px;
   font-weight: 300;
-  color: var(--text-muted, #999);
+  color: var(--footer-bg, #89060C);
   transition: transform 0.25s ease;
   flex-shrink: 0;
 }
@@ -69,6 +74,10 @@ h1 {
   font-size: 15px;
   line-height: 1.7;
   color: var(--text-light, #555);
+}
+
+.faq-item.open .faq-question {
+  color: var(--footer-bg, #89060C) !important;
 }
 
 @media (max-width: 600px) {
