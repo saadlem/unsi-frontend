@@ -42,7 +42,7 @@ export const routes: Routes = [
   { path: 'blog/:slug', canActivate: pageGuards, loadComponent: () => import('./pages/blog-detail/blog-detail.component').then(m => m.BlogDetailComponent) },
   { path: 'sur-mesure', canActivate: pageGuards, loadComponent: () => import('./pages/sur-mesure/sur-mesure.component').then(m => m.SurMesureComponent) },
   { path: 'b2b', canActivate: pageGuards, loadComponent: () => import('./pages/b2b/b2b.component').then(m => m.B2bComponent) },
-  { path: 'wishlist', canActivate: [authGuard, ...pageGuards], loadComponent: () => import('./pages/wishlist/wishlist.component').then(m => m.WishlistComponent) },
+  { path: 'wishlist', canActivate: pageGuards, loadComponent: () => import('./pages/wishlist/wishlist.component').then(m => m.WishlistComponent) },
   { path: 'suivi', canActivate: pageGuards, loadComponent: () => import('./pages/tracking/tracking.component').then(m => m.TrackingComponent) },
   { path: 'admin/login', redirectTo: 'account', pathMatch: 'full' },
   {
