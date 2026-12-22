@@ -21,6 +21,7 @@
             <th>Visible</th>
             <th>Menu</th>
             <th>Footer</th>
+            <th>Édition</th>
           </tr>
         </thead>
         <tbody>
@@ -66,11 +67,113 @@
                   <span class="knob"></span>
                 </button>
               </td>
+              <td>
+                @if (schemaFor(page)) {
+                  <button type="button" class="btn-edit" (click)="openEditor(page)">Personnaliser</button>
+                } @else {
+                  <span class="muted">—</span>
+                }
+              </td>
             </tr>
           }
         </tbody>
       </table>
     </div>
+
+
+  @if (editing) {
+    <div class="editor-backdrop" (click)="closeEditor()">
+      <div class="editor-dialog" role="dialog" aria-modal="true" [attr.aria-label]="'Personnaliser ' + editing.label" (click)="$event.stopPropagation()">
+        <div class="editor-head">
+          <div>
+            <h2>{{ editing.label }}</h2>
+            <p class="slug">{{ editing.path }}</p>
+          </div>
+          <button type="button" class="close-btn" (click)="closeEditor()" aria-label="Fermer">✕</button>
+        </div>
+
+        <div class="editor-tabs">
+          <button type="button" [class.active]="editorTab === 'content'" (click)="editorTab = 'content'">Contenu</button>
+          <button type="button" [class.active]="editorTab === 'colors'" (click)="editorTab = 'colors'">Couleurs</button>
+          <button type="button" [class.active]="editorTab === 'sections'" (click)="editorTab = 'sections'">Sections</button>
+        </div>
+
+        <div class="editor-body">
+          @if (editorTab === 'content') {
+            <div class="editor-search">
+              <input type="text" [(ngModel)]="textSearch" name="pageTextSearch" placeholder="Rechercher un texte…" />
+            </div>
+            @if (!textGroups().length) {
+              <p class="state-msg">Aucun texte éditable pour cette page.</p>
+            }
+            @for (group of textGroups(); track group.label) {
+              <div class="text-group">
+                <h3>{{ group.label }}</h3>
+                @for (key of group.keys; track key) {
+                  @if (matchesSearch(key)) {
+                    <div class="text-field">
+                      <span class="text-meta">
+                        <span class="text-key">{{ key }}</span>
+                        <button type="button" class="btn-mini" (click)="draftTexts[key] = ''" title="Revenir au texte par défaut">Défaut</button>
+                      </span>
+                      <textarea rows="2" [(ngModel)]="draftTexts[key]" [name]="'pageText_' + key" [placeholder]="ts.fr(key)"></textarea>
+                    </div>
+                  }
+                }
+              </div>
+            }
+          }
+
+          @if (editorTab === 'colors') {
+            <div class="color-grid">
+              @for (field of colorFields; track field.key) {
+                <div class="color-field">
+                  <span>{{ field.label }}</span>
+                  <div class="color-row">
+                    <input
+                      type="color"
+                      [ngModel]="draftColors[field.key] || '#89060C'"
+                      (ngModelChange)="setColor(field.key, $event)"
+                      [name]="'pageColor_' + field.key"
+                    />
+                    <input type="text" [(ngModel)]="draftColors[field.key]" [name]="'pageColorHex_' + field.key" placeholder="Par défaut" class="mono" />
+                    <button type="button" class="btn-mini" (click)="resetColor(field.key)">Reset</button>
+                  </div>
+                </div>
+              }
+            </div>
+            <p class="editor-hint">Laissez vide pour garder la couleur d’origine de la page.</p>
+          }
+
+          @if (editorTab === 'sections') {
+            @if (!draftSections.length) {
+              <p class="state-msg">Aucune section configurable pour cette page.</p>
+            }
+            @for (sec of draftSections; track sec.id; let i = $index) {
+              <div class="section-row" [class.is-off]="!sec.enabled">
+                <span class="section-order">{{ i + 1 }}</span>
+                <strong>{{ sectionLabel(sec.id) }}</strong>
+                <div class="section-controls">
+                  <button type="button" class="btn-mini" (click)="moveDraftSection(i, -1)" [disabled]="i === 0">↑</button>
+                  <button type="button" class="btn-mini" (click)="moveDraftSection(i, 1)" [disabled]="i === draftSections.length - 1">↓</button>
+                  <button type="button" class="btn-mini" [class.on]="sec.enabled" (click)="toggleDraftSection(sec)">{{ sec.enabled ? 'Visible' : 'Masquée' }}</button>
+                </div>
+              </div>
+            }
+          }
+        </div>
+
+        <div class="editor-actions">
+          @if (editorError) { <span class="editor-error">{{ editorError }}</span> }
+          @if (editorSaved) { <span class="editor-saved">✓ Enregistré</span> }
+          <button type="button" class="btn-cancel" (click)="closeEditor()">Annuler</button>
+          <button type="button" class="btn-save" (click)="saveEditor()" [disabled]="editorSaving">
+            {{ editorSaving ? 'Enregistrement…' : 'Enregistrer' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 
     @if (saved) {
       <div class="save-success">✓ Pages mises à jour</div>

@@ -36,6 +36,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
 import { SeoService } from '../../services/seo.service';
 import { CartService } from '../../services/cart.service';
 import { Product } from '../../models/product.model';
+import { PageThemeDirective } from '../../directives/page-theme.directive';
 
 export type VesselShape = 'mug' | 'coffee' | 'espresso' | 'bowl';
 
@@ -62,7 +63,7 @@ const LABEL_KEYS: Record<VesselShape, string> = {
 @Component({
   selector: 'app-sur-mesure',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, PageThemeDirective],
   templateUrl: './sur-mesure.component.html',
   styleUrl: './sur-mesure.component.css'
 })

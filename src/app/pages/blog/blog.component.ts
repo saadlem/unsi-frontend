@@ -6,11 +6,12 @@ import { SeoService } from '../../services/seo.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { RevealDirective } from '../../directives/reveal.directive';
 import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
+import { PageThemeDirective } from '../../directives/page-theme.directive';
 
 @Component({
   selector: 'app-blog',
   standalone: true,
-  imports: [RouterLink, DatePipe, TranslatePipe, RevealDirective, ImgSkeletonDirective],
+  imports: [RouterLink, DatePipe, TranslatePipe, RevealDirective, ImgSkeletonDirective, PageThemeDirective],
   templateUrl: './blog.component.html',
   styleUrl: './blog.component.css'
 })

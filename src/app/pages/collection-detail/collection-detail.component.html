@@ -1,9 +1,9 @@
 @if (loading) {
-  <section class="detail-section" style="text-align:center;padding:120px 24px;color:#aaa;">
+  <section class="detail-section" appPageTheme="collection-detail" style="text-align:center;padding:120px 24px;color:#aaa;">
     {{ 'common.loading' | t }}
   </section>
 } @else if (collection) {
-  <section class="detail-section">
+  <section class="detail-section" appPageTheme="collection-detail">
     <nav class="breadcrumb" aria-label="Fil d’Ariane">
       <a routerLink="/">{{ 'nav.home' | t }}</a>
       <span>/</span>

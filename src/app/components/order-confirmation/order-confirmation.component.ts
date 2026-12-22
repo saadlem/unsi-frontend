@@ -3,11 +3,12 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DecimalPipe, DatePipe } from '@angular/common';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { OrderService } from '../../services/order.service';
+import { PageThemeDirective } from '../../directives/page-theme.directive';
 
 @Component({
   selector: 'app-order-confirmation',
   standalone: true,
-  imports: [RouterLink, DecimalPipe, DatePipe, TranslatePipe],
+  imports: [RouterLink, DecimalPipe, DatePipe, TranslatePipe, PageThemeDirective],
   templateUrl: './order-confirmation.component.html',
   styleUrl: './order-confirmation.component.css'
 })

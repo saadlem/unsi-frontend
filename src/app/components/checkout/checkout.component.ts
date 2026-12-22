@@ -16,11 +16,12 @@ import {
 } from '../../data/sendit-tarifs';
 import { ApiService } from '../../services/api.service';
 import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
+import { PageThemeDirective } from '../../directives/page-theme.directive';
 
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [RouterLink, FormsModule, DecimalPipe, TranslatePipe, ImgSkeletonDirective],
+  imports: [RouterLink, FormsModule, DecimalPipe, TranslatePipe, ImgSkeletonDirective, PageThemeDirective],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.css'
 })

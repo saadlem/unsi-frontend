@@ -1,11 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { SeoService } from '../../services/seo.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { PageThemeDirective } from '../../directives/page-theme.directive';
 
 @Component({
   selector: 'app-faq',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, PageThemeDirective],
   templateUrl: './faq.component.html',
   styleUrls: ['./faq.component.css']
 })

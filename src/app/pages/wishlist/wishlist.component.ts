@@ -5,11 +5,12 @@ import { WishlistService } from '../../services/wishlist.service';
 import { ProductService, Product } from '../../services/product.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { SeoService } from '../../services/seo.service';
+import { PageThemeDirective } from '../../directives/page-theme.directive';
 
 @Component({
   selector: 'app-wishlist',
   standalone: true,
-  imports: [RouterLink, ProductCardComponent, TranslatePipe],
+  imports: [RouterLink, ProductCardComponent, TranslatePipe, PageThemeDirective],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.css'
 })

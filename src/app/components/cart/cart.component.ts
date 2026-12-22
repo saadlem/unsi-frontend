@@ -4,11 +4,12 @@ import { DecimalPipe } from '@angular/common';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { CartService } from '../../services/cart.service';
 import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
+import { PageThemeDirective } from '../../directives/page-theme.directive';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [RouterLink, DecimalPipe, TranslatePipe, ImgSkeletonDirective],
+  imports: [RouterLink, DecimalPipe, TranslatePipe, ImgSkeletonDirective, PageThemeDirective],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.css'
 })

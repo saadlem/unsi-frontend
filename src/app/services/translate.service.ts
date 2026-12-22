@@ -1,4 +1,5 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject } from '@angular/core';
+import { PageCustomizationService } from './page-customization.service';
 
 export type Lang = 'fr' | 'en' | 'ar';
 
@@ -1089,6 +1090,8 @@ const PAGE_LABEL_KEYS: Record<string, string> = {
 
 @Injectable({ providedIn: 'root' })
 export class TranslateService {
+  private customization = inject(PageCustomizationService);
+
   lang = signal<Lang>('fr');
 
   constructor() {
@@ -1117,6 +1120,18 @@ export class TranslateService {
   }
 
   t(key: string): string {
+    const override = this.customization.text(key);
+    if (override) return override;
     return LABELS[this.lang()]?.[key] ?? LABELS['fr']?.[key] ?? key;
+  }
+
+  /** Default French text for a key (used by the admin editor). */
+  fr(key: string): string {
+    return LABELS['fr']?.[key] ?? '';
+  }
+
+  /** All French keys starting with a prefix. */
+  frKeys(prefix: string): string[] {
+    return Object.keys(LABELS['fr'] || {}).filter((key) => key.startsWith(prefix));
   }
 }

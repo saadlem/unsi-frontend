@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { DecimalPipe } from '@angular/common';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { SeoService } from '../../services/seo.service';
+import { PageThemeDirective } from '../../directives/page-theme.directive';
 
 interface ShapePrice {
   id: string;
@@ -25,7 +26,7 @@ interface DiscountTier {
 @Component({
   selector: 'app-b2b',
   standalone: true,
-  imports: [FormsModule, TranslatePipe, DecimalPipe],
+  imports: [FormsModule, TranslatePipe, DecimalPipe, PageThemeDirective],
   templateUrl: './b2b.component.html',
   styleUrl: './b2b.component.css'
 })

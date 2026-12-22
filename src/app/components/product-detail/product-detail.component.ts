@@ -7,11 +7,12 @@ import { CartService } from '../../services/cart.service';
 import { SeoService } from '../../services/seo.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
+import { PageThemeDirective } from '../../directives/page-theme.directive';
 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [RouterLink, DecimalPipe, TranslatePipe, ImgSkeletonDirective],
+  imports: [RouterLink, DecimalPipe, TranslatePipe, ImgSkeletonDirective, PageThemeDirective],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.css'
 })

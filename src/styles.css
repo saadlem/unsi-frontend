@@ -436,3 +436,36 @@ main:not(.is-admin) .cat-btn.active {
   color: #fff !important;
   box-shadow: 0 8px 18px rgba(137, 6, 12, 0.24);
 }
+
+/* —— Per-page customization (Admin > Pages) —— */
+[data-page-theme].has-page-bg {
+  background-color: var(--page-bg);
+}
+
+[data-page-theme].has-page-title :is(h1, h2, h3) {
+  color: var(--page-title) !important;
+}
+
+[data-page-theme].has-page-text :is(p, li) {
+  color: var(--page-text) !important;
+}
+
+[data-page-theme].has-page-accent :is(
+  .btn-solid,
+  .btn-primary,
+  .cta,
+  .submit-btn,
+  .add-btn,
+  .add-to-cart-btn,
+  .checkout-btn,
+  .filter-chip.active,
+  .kind-btn.active,
+  .cat-btn.active
+) {
+  background-color: var(--page-accent) !important;
+  border-color: var(--page-accent) !important;
+}
+
+[data-page-theme].has-page-accent :is(.faq-icon, .section-tag, .eyebrow, .chip) {
+  color: var(--page-accent) !important;
+}
