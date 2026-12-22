@@ -87,6 +87,10 @@
       } @else if (section.type === 'categories') {
         @if (categoryCards().length > 0) {
         <section class="home-categories" appReveal>
+          <div class="featured-head">
+            <h2 [style.color]="section.title_color">{{ section.title || section.label || 'Catégories' }}</h2>
+            <span class="rule" [style.background]="section.accent"></span>
+          </div>
           <div class="cat-grid">
             @for (cat of categoryCards(); track $index) {
               @if (isExternal(cat.link)) {
