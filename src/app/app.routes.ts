@@ -33,7 +33,7 @@ export const routes: Routes = [
   { path: 'product/:id', canActivate: pageGuards, loadComponent: () => import('./components/product-detail/product-detail.component').then(m => m.ProductDetailComponent) },
   { path: 'collection/:id', canActivate: pageGuards, loadComponent: () => import('./pages/collection-detail/collection-detail.component').then(m => m.CollectionDetailComponent) },
   { path: 'cart', canActivate: pageGuards, loadComponent: () => import('./components/cart/cart.component').then(m => m.CartComponent) },
-  { path: 'checkout', canActivate: [authGuard, ...pageGuards], loadComponent: () => import('./components/checkout/checkout.component').then(m => m.CheckoutComponent) },
+  { path: 'checkout', canActivate: pageGuards, loadComponent: () => import('./components/checkout/checkout.component').then(m => m.CheckoutComponent) },
   { path: 'order-confirmation', canActivate: pageGuards, loadComponent: () => import('./components/order-confirmation/order-confirmation.component').then(m => m.OrderConfirmationComponent) },
   { path: 'infos', canActivate: pageGuards, loadComponent: () => import('./pages/infos/infos.component').then(m => m.InfosComponent) },
   { path: 'notre-histoire', canActivate: pageGuards, loadComponent: () => import('./pages/notre-histoire/notre-histoire.component').then(m => m.NotreHistoireComponent) },
