@@ -1,4 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -16,6 +17,7 @@ import { PageThemeDirective } from '../../directives/page-theme.directive';
 export class TrackingComponent implements OnInit {
   private http = inject(HttpClient);
   private seo = inject(SeoService);
+  private route = inject(ActivatedRoute);
 
   ngOnInit(): void {
     this.seo.updateTags({
@@ -23,6 +25,12 @@ export class TrackingComponent implements OnInit {
       description: 'Suivez votre commande en temps réel.',
       url: '/suivi'
     });
+
+    const order = this.route.snapshot.queryParamMap.get('order');
+    if (order) {
+      this.orderNumber = order;
+      this.trackOrder();
+    }
   }
 
   orderNumber = '';
