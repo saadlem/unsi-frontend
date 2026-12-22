@@ -11,10 +11,9 @@
       type="button"
       class="status-card"
       [class.active]="selected === skin.value"
-      [style.--accent]="skin.color"
       (click)="select(skin.value)"
     >
-      <div class="status-icon" [style.background]="skin.bg">
+      <div class="status-icon">
         <span>{{ skin.icon }}</span>
       </div>
       <h3>{{ skin.label }}</h3>
@@ -32,7 +31,7 @@
     @if (selected === 'none') {
       La boutique garde ses couleurs UNSI. Enregistrez pour retirer l’habillage en cours.
     } @else {
-      Les visiteurs verront ces couleurs et l’animation propre à cet habillage.
+      Les visiteurs verront l’animation propre à cet habillage. Les couleurs du site restent celles d’UNSI.
     }
   </p>
   <div class="form-actions">

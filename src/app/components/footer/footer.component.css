@@ -72,7 +72,7 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #F08BA3, #B83258 55%, #E85A7A);
+  background: var(--footer-bg, #89060C);
   padding: 3px;
   transition: transform 0.25s ease;
 }
@@ -88,7 +88,7 @@
   display: grid;
   place-items: center;
   background: #FFF7FB;
-  color: #B83258;
+  color: var(--footer-bg, #89060C);
   font-family: 'Fraunces', Georgia, serif;
   font-size: 1.55rem;
   font-weight: 700;
@@ -102,7 +102,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #E85A7A;
+  color: var(--footer-bg, #89060C);
 }
 
 .instagram-title {
@@ -136,7 +136,7 @@
 }
 
 .instagram-handle:hover {
-  color: #B83258;
+  color: var(--footer-bg, #89060C);
 }
 
 .instagram-actions {
@@ -214,25 +214,25 @@
 .ig-tile:nth-child(7) { grid-column: span 2; }
 
 .ig-tile:not(.has-image)[data-tone='0'] {
-  background: linear-gradient(145deg, #F08BA3, #B83258);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--footer-bg, #89060C) 30%, #fff), var(--footer-bg, #89060C));
 }
 .ig-tile:not(.has-image)[data-tone='1'] {
-  background: linear-gradient(145deg, #FFE4EE, #E85A7A);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--footer-bg, #89060C) 18%, #fff), color-mix(in srgb, var(--footer-bg, #89060C) 70%, #fff));
 }
 .ig-tile:not(.has-image)[data-tone='2'] {
-  background: linear-gradient(145deg, #FFF7FB, #F08BA3);
+  background: linear-gradient(145deg, #fff, color-mix(in srgb, var(--footer-bg, #89060C) 40%, #fff));
 }
 .ig-tile:not(.has-image)[data-tone='3'] {
-  background: linear-gradient(145deg, #E85A7A, #8E2746);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--footer-bg, #89060C) 75%, #fff), var(--footer-bg, #89060C));
 }
 .ig-tile:not(.has-image)[data-tone='4'] {
-  background: linear-gradient(145deg, #F5D0DC, #B83258);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--footer-bg, #89060C) 20%, #fff), var(--footer-bg, #89060C));
 }
 .ig-tile:not(.has-image)[data-tone='5'] {
-  background: linear-gradient(145deg, #FFE8F1, #E85A7A);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--footer-bg, #89060C) 10%, #fff), color-mix(in srgb, var(--footer-bg, #89060C) 70%, #fff));
 }
 .ig-tile:not(.has-image)[data-tone='6'] {
-  background: linear-gradient(145deg, #F08BA3, #8E2746);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--footer-bg, #89060C) 45%, #fff), var(--footer-bg, #89060C));
 }
 
 .ig-tile-shine {

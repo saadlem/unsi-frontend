@@ -1,5 +1,5 @@
 .promo-banner {
-  --banner-bg: #B83258;
+  --banner-bg: var(--footer-bg, #89060C);
   --banner-fg: #FFFFFF;
   position: relative;
   z-index: 210;

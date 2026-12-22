@@ -78,7 +78,7 @@
 }
 
 .thumb.active {
-  border-color: #B83258;
+  border-color: var(--footer-bg, #89060C);
   box-shadow: 0 0 0 1px rgba(184, 50, 88, 0.35);
 }
 
@@ -132,41 +132,28 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--blue, #B83258);
+  background: var(--footer-bg, #89060C);
   flex: 0 0 auto;
 }
 
-.chip-kind {
-  border-color: rgba(184, 50, 88, 0.28);
-  color: var(--blue-dark, #8E2746);
-}
-
+/* One accent for every chip: the site color. */
+.chip-kind,
 .chip-kind.is-collection {
-  border-color: rgba(166, 124, 62, 0.4);
-  color: #6B4E32;
+  border-color: color-mix(in srgb, var(--footer-bg, #89060C) 30%, transparent);
+  color: var(--footer-bg, #89060C);
 }
 
 .chip-kind.is-collection::before {
-  background: #C4A574;
-}
-
-.chip-stock {
-  border-color: rgba(166, 124, 62, 0.4);
-  background: #FBF8F3;
-  color: #8A5A2B;
-}
-
-.chip-stock::before {
-  background: #C4893A;
+  background: var(--footer-bg, #89060C);
 }
 
 .chip-oos {
-  border-color: rgba(178, 58, 72, 0.35);
-  background: #FFF5F6;
-  color: #b23a48;
+  border-color: color-mix(in srgb, var(--footer-bg, #89060C) 35%, transparent);
+  background: color-mix(in srgb, var(--footer-bg, #89060C) 8%, #fff);
+  color: var(--footer-bg, #89060C);
 }
 .chip-oos::before {
-  background: #d35b67;
+  background: var(--footer-bg, #89060C);
 }
 
 .detail-info h1 {

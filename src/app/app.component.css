@@ -2,6 +2,8 @@
   position: relative;
   z-index: 1;
   display: block;
+  /* Pale accent derives from the site color instead of a fixed pink. */
+  --blue-pale: color-mix(in srgb, var(--footer-bg, #89060C) 12%, #fff);
 }
 
 main {

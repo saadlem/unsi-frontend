@@ -111,7 +111,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
   font-family: 'Outfit', sans-serif;
   font-size: 14px;
@@ -137,7 +137,7 @@
   margin: 40px 0 0;
   padding: 28px 30px;
   border-radius: 22px;
-  background: linear-gradient(160deg, #B83258 0%, #8E2746 100%);
+  background: var(--footer-bg, #89060C);
   color: #FFF7FB;
   border: none;
 }
@@ -162,7 +162,7 @@
   min-height: 48px;
   padding: 0 28px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
   text-decoration: none;
   font-family: 'Outfit', sans-serif;

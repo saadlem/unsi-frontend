@@ -179,7 +179,7 @@
 
 .shape-btn.active {
   border-color: transparent;
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
 }
 
@@ -224,7 +224,7 @@
   min-height: 48px;
   border-radius: 999px;
   padding: 0 22px;
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
   font-family: 'Outfit', system-ui, sans-serif;
   font-weight: 700;
@@ -259,7 +259,7 @@
 
 .control input[type='range'] {
   width: 100%;
-  accent-color: #B83258;
+  accent-color: var(--footer-bg, #89060C);
 }
 
 .color-row {
@@ -295,7 +295,7 @@
 }
 
 .swatch.active {
-  box-shadow: 0 0 0 2px #B83258;
+  box-shadow: 0 0 0 2px var(--footer-bg, #89060C);
 }
 
 .toggle-btn {

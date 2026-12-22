@@ -43,8 +43,8 @@
 .hero-media.is-placeholder {
   background:
     linear-gradient(135deg, rgba(184, 50, 88, 0.4), rgba(74, 42, 53, 0.55)),
-    radial-gradient(circle at 30% 40%, #F08BA3, transparent 45%),
-    linear-gradient(160deg, #B83258, #4A2A35);
+    radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--footer-bg, #89060C) 40%, #fff), transparent 45%),
+    linear-gradient(160deg, var(--footer-bg, #89060C), #4A2A35);
 }
 
 .hero-overlay {

@@ -10,6 +10,7 @@
 }
 
 .status-card {
+  --accent: #A00812;
   background: white;
   border: 2px solid #E4E7ED;
   border-radius: 16px;
@@ -35,6 +36,7 @@
 }
 
 .status-icon {
+  background: #FCE4EC;
   width: 56px;
   height: 56px;
   border-radius: 14px;

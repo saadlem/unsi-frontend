@@ -77,7 +77,7 @@
 }
 
 .kind-btn.active {
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
   box-shadow: 0 8px 18px rgba(232, 90, 122, 0.22);
 }
@@ -142,7 +142,7 @@
 }
 
 .cat-btn.active {
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
   border-color: transparent;
   box-shadow: 0 10px 22px rgba(232, 90, 122, 0.24);
@@ -251,41 +251,4 @@
   }
 }
 
-.coming-soon {
-  margin: 8px auto 0;
-  max-width: 560px;
-  text-align: center;
-  padding: 48px 28px;
-  border-radius: 24px;
-  background: linear-gradient(160deg, rgba(255, 247, 251, 0.95), rgba(255, 228, 238, 0.9));
-  border: 1px solid rgba(245, 208, 220, 0.95);
-  box-shadow: 0 18px 40px rgba(184, 50, 88, 0.08);
-}
 
-.coming-soon-badge {
-  display: inline-block;
-  margin-bottom: 14px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #E85A7A, #B83258);
-  color: #fff;
-  font-family: 'Outfit', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.coming-soon h3 {
-  margin: 0 0 10px;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.coming-soon p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--text-muted);
-}

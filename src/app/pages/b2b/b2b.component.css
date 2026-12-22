@@ -233,7 +233,7 @@
   min-height: 48px;
   border-radius: 999px;
   padding: 0 22px;
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
   font-family: 'Outfit', system-ui, sans-serif;
   font-weight: 700;
@@ -249,7 +249,7 @@
 
 .form-error {
   margin: 0;
-  color: #B83258;
+  color: var(--footer-bg, #89060C);
   font-family: 'Outfit', system-ui, sans-serif;
   font-size: 0.9rem;
 }

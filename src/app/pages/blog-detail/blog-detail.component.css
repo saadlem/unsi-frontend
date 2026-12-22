@@ -26,8 +26,8 @@
   margin-bottom: 14px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--blue-pale);
-  color: var(--blue-dark);
+  background: color-mix(in srgb, var(--footer-bg, #89060C) 12%, #fff);
+  color: var(--footer-bg, #89060C);
   font-family: 'Outfit', system-ui, sans-serif;
   font-size: 11px;
   font-weight: 600;
@@ -155,7 +155,7 @@
   align-items: center;
   padding: 0 22px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #E85A7A, #B83258);
+  background: var(--footer-bg, #89060C);
   color: #fff;
   text-decoration: none;
   font-family: 'Outfit', system-ui, sans-serif;
