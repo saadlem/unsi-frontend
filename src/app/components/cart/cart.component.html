@@ -11,7 +11,7 @@
       <div class="cart-items">
         @for (item of cartService.items(); track item.key) {
           <div class="cart-item">
-            <img [src]="item.product.image" [alt]="item.product.name" />
+            <img appImg [src]="item.product.image" [alt]="item.product.name" />
             <div class="item-info">
               <h3>{{ item.product.name }}</h3>
               <span class="item-category">

@@ -7,13 +7,14 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
 import { PagesService } from '../../services/pages.service';
 import { TranslateService } from '../../services/translate.service';
 import { DEFAULT_INSTAGRAM, HomeLayoutService } from '../../services/home-layout.service';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 type IgTile = { image: string; permalink: string };
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, FormsModule],
+  imports: [RouterLink, TranslatePipe, FormsModule, ImgSkeletonDirective],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css'
 })

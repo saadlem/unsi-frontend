@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { CartService } from '../../services/cart.service';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [RouterLink, DecimalPipe, TranslatePipe],
+  imports: [RouterLink, DecimalPipe, TranslatePipe, ImgSkeletonDirective],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.css'
 })

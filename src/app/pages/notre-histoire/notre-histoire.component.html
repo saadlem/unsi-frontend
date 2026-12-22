@@ -7,7 +7,7 @@
     <header class="histoire-hero" [class.has-image]="!!content()!.image" appReveal>
       @if (content()!.image) {
         <div class="hero-media">
-          <img [src]="content()!.image" [alt]="content()!.title" />
+          <img appImg="eager" [src]="content()!.image" [alt]="content()!.title" />
         </div>
       }
       <div class="hero-copy">

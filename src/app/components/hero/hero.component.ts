@@ -5,6 +5,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
 import { SeoService } from '../../services/seo.service';
 import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
 import { RevealDirective } from '../../directives/reveal.directive';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 interface StorySlide {
   src: string;
@@ -16,7 +17,7 @@ interface StorySlide {
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, Tilt3dDirective, RevealDirective],
+  imports: [RouterLink, TranslatePipe, Tilt3dDirective, RevealDirective, ImgSkeletonDirective],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.css'
 })

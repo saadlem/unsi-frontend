@@ -5,11 +5,12 @@ import { BlogCategoryGroup, BlogPost, BlogService } from '../../services/blog.se
 import { SeoService } from '../../services/seo.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { RevealDirective } from '../../directives/reveal.directive';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 @Component({
   selector: 'app-blog',
   standalone: true,
-  imports: [RouterLink, DatePipe, TranslatePipe, RevealDirective],
+  imports: [RouterLink, DatePipe, TranslatePipe, RevealDirective, ImgSkeletonDirective],
   templateUrl: './blog.component.html',
   styleUrl: './blog.component.css'
 })

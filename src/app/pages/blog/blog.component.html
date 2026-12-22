@@ -43,7 +43,7 @@
     @if (!activeCategory() && featured(); as feature) {
       <a class="featured" [routerLink]="['/blog', feature.slug]">
         <div class="featured-media">
-          <img [src]="feature.cover" [alt]="feature.title" />
+          <img appImg="eager" [src]="feature.cover" [alt]="feature.title" />
         </div>
         <div class="featured-body">
           <span class="chip">{{ feature.category }}</span>
@@ -70,7 +70,7 @@
           @for (post of filteredPosts(); track post.slug) {
             <a class="post-card" [routerLink]="['/blog', post.slug]">
               <div class="post-media">
-                <img [src]="post.cover" [alt]="post.title" loading="lazy" decoding="async" />
+                <img appImg [src]="post.cover" [alt]="post.title" loading="lazy" decoding="async" />
               </div>
               <div class="post-body">
                 <span class="chip">{{ post.category }}</span>
@@ -99,7 +99,7 @@
               @for (post of group.posts; track post.slug) {
                 <a class="post-card" [routerLink]="['/blog', post.slug]">
                   <div class="post-media">
-                    <img [src]="post.cover" [alt]="post.title" loading="lazy" decoding="async" />
+                    <img appImg [src]="post.cover" [alt]="post.title" loading="lazy" decoding="async" />
                   </div>
                   <div class="post-body">
                     <span class="chip">{{ post.category }}</span>

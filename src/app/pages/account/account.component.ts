@@ -5,11 +5,12 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { SeoService } from '../../services/seo.service';
 import { AuthService } from '../../services/auth.service';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 @Component({
   selector: 'app-account',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ImgSkeletonDirective],
   templateUrl: './account.component.html',
   styleUrls: ['./account.component.css']
 })

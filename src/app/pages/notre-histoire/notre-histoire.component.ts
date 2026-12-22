@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { SeoService } from '../../services/seo.service';
 import { TranslateService } from '../../services/translate.service';
 import { RevealDirective } from '../../directives/reveal.directive';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 interface HistoireSection {
   title: string;
@@ -23,7 +24,7 @@ interface HistoireContent {
 @Component({
   selector: 'app-notre-histoire',
   standalone: true,
-  imports: [RouterLink, RevealDirective],
+  imports: [RouterLink, RevealDirective, ImgSkeletonDirective],
   templateUrl: './notre-histoire.component.html',
   styleUrls: ['./notre-histoire.component.css']
 })

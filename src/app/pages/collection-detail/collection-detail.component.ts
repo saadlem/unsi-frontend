@@ -7,11 +7,12 @@ import { CartService } from '../../services/cart.service';
 import { ProductService } from '../../services/product.service';
 import { SeoService } from '../../services/seo.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 @Component({
   selector: 'app-collection-detail',
   standalone: true,
-  imports: [RouterLink, DecimalPipe, TranslatePipe],
+  imports: [RouterLink, DecimalPipe, TranslatePipe, ImgSkeletonDirective],
   templateUrl: './collection-detail.component.html',
   styleUrl: './collection-detail.component.css'
 })

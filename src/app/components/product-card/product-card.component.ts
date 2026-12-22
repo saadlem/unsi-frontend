@@ -6,11 +6,12 @@ import { CartService } from '../../services/cart.service';
 import { WishlistService } from '../../services/wishlist.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 @Component({
   selector: 'app-product-card',
   standalone: true,
-  imports: [RouterLink, DecimalPipe, TranslatePipe, Tilt3dDirective],
+  imports: [RouterLink, DecimalPipe, TranslatePipe, Tilt3dDirective, ImgSkeletonDirective],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.css'
 })

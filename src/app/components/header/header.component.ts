@@ -7,11 +7,12 @@ import { TranslateService, Lang } from '../../services/translate.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { PagesService } from '../../services/pages.service';
 import { HomeLayoutService } from '../../services/home-layout.service';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, TranslatePipe, UpperCasePipe],
+  imports: [RouterLink, RouterLinkActive, TranslatePipe, UpperCasePipe, ImgSkeletonDirective],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })

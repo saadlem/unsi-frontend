@@ -15,13 +15,13 @@
     <div class="detail-grid">
       <div class="detail-media">
         <div class="detail-image" (mouseenter)="pause()" (mouseleave)="resume()">
-          <img [src]="activeImage || collection.image" [alt]="collection.name" />
+          <img appImg="eager" [src]="activeImage || collection.image" [alt]="collection.name" />
         </div>
         @if (gallery().length > 1) {
           <div class="detail-thumbs" role="list">
             @for (img of gallery(); track img) {
               <button type="button" class="thumb" [class.active]="img === activeImage" (click)="selectImage(img)">
-                <img [src]="img" [alt]="collection.name" />
+                <img appImg [src]="img" [alt]="collection.name" />
               </button>
             }
           </div>
@@ -102,7 +102,7 @@
         @for (item of collection.items; track item.product_id) {
           <a class="piece-card" [routerLink]="['/product', item.product_id]">
             <div class="piece-media">
-              <img [src]="item.image" [alt]="item.name" loading="lazy" />
+              <img appImg [src]="item.image" [alt]="item.name" loading="lazy" />
               <span class="piece-qty">x{{ item.quantity }}</span>
             </div>
             <div class="piece-body">

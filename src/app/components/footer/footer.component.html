@@ -53,7 +53,7 @@
                 [attr.aria-label]="(instagram().subtitle || '@unsi.home') + ' — ' + ($index + 1)"
               >
                 @if (tile.image) {
-                  <img class="ig-tile-img" [src]="tile.image" alt="" loading="lazy" decoding="async" />
+                  <img appImg class="ig-tile-img" [src]="tile.image" alt="" loading="lazy" decoding="async" />
                 }
                 <span class="ig-tile-shine" aria-hidden="true"></span>
                 <span class="ig-tile-hover" aria-hidden="true">
@@ -109,7 +109,7 @@
     <div class="footer-shell">
       <div class="footer-brand">
         <a routerLink="/" class="footer-logo" aria-label="UNSI — Accueil">
-          <img
+          <img appImg
             class="footer-logo-img"
             src="assets/brand/unsi-logo-light.png"
             width="120"

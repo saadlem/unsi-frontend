@@ -19,7 +19,7 @@
       </header>
 
       <div class="article-cover">
-        <img [src]="post()!.cover" [alt]="post()!.title" />
+        <img appImg="eager" [src]="post()!.cover" [alt]="post()!.title" />
       </div>
 
       <div class="article-body">
@@ -35,7 +35,7 @@
         <div class="related-grid">
           @for (item of related(); track item.slug) {
             <a class="related-card" [routerLink]="['/blog', item.slug]">
-              <img [src]="item.cover" [alt]="item.title" loading="lazy" />
+              <img appImg [src]="item.cover" [alt]="item.title" loading="lazy" />
               <div>
                 <span class="chip">{{ item.category }}</span>
                 <h3>{{ item.title }}</h3>

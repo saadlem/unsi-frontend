@@ -79,7 +79,7 @@
                 <a class="cat-card" [href]="cat.link" target="_blank" rel="noopener">
                   <div class="cat-media" [class.is-placeholder]="!cat.image">
                     @if (cat.image) {
-                      <img [src]="cat.image" [alt]="cat.title" />
+                      <img appImg [src]="cat.image" [alt]="cat.title" />
                     }
                   </div>
                   <h3 [style.color]="section.card_title">{{ cat.title }}</h3>
@@ -89,7 +89,7 @@
                 <a class="cat-card" [routerLink]="cat.link || '/products'" [queryParams]="cat.queryParams || null">
                   <div class="cat-media" [class.is-placeholder]="!cat.image">
                     @if (cat.image) {
-                      <img [src]="cat.image" [alt]="cat.title" />
+                      <img appImg [src]="cat.image" [alt]="cat.title" />
                     }
                   </div>
                   <h3 [style.color]="section.card_title">{{ cat.title }}</h3>
@@ -140,7 +140,7 @@
         <section class="home-story" appReveal>
           <div class="story-media left" [class.is-placeholder]="!page().story_left_image">
             @if (page().story_left_image) {
-              <img [src]="page().story_left_image" alt="" />
+              <img appImg [src]="page().story_left_image" alt="" />
             }
           </div>
           <div class="story-copy">
@@ -150,7 +150,7 @@
           </div>
           <div class="story-media right" [class.is-placeholder]="!page().story_right_image">
             @if (page().story_right_image) {
-              <img [src]="page().story_right_image" alt="" />
+              <img appImg [src]="page().story_right_image" alt="" />
             }
           </div>
         </section>

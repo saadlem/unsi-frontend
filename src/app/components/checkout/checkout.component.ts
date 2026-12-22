@@ -15,11 +15,12 @@ import {
   type SenditRate
 } from '../../data/sendit-tarifs';
 import { ApiService } from '../../services/api.service';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [RouterLink, FormsModule, DecimalPipe, TranslatePipe],
+  imports: [RouterLink, FormsModule, DecimalPipe, TranslatePipe, ImgSkeletonDirective],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.css'
 })

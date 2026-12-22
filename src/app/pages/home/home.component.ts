@@ -6,6 +6,7 @@ import { HomeLayout, HomeLayoutService } from '../../services/home-layout.servic
 import { CollectionService } from '../../services/collection.service';
 import { Collection } from '../../models/product.model';
 import { RevealDirective } from '../../directives/reveal.directive';
+import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
 interface SiteStatus {
   mode: string;
@@ -31,7 +32,7 @@ const MODE_CONFIG: Record<string, { title: string; subtitle: string; icon: strin
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, RevealDirective],
+  imports: [CommonModule, RouterLink, RevealDirective, ImgSkeletonDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

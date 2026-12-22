@@ -8,7 +8,7 @@
             [class]="'floater-' + i"
             (click)="goTo(i)"
           >
-            <img [src]="slide.src" [alt]="slide.titleKey | t" />
+            <img appImg="eager" [src]="slide.src" [alt]="slide.titleKey | t" />
           </figure>
         }
       }
@@ -21,7 +21,7 @@
       <article class="polaroid" appTilt3d [appTilt3dMax]="7" [appTilt3dGlare]="true">
         <div class="polaroid-photo">
           @for (slide of slides; track slide.src; let i = $index) {
-            <img
+            <img appImg="eager"
               class="polaroid-img"
               [class.is-active]="active() === i"
               [src]="slide.src"
@@ -32,7 +32,7 @@
           <div class="hero-stamp" aria-label="UNSI 2026">
             <span class="stamp-ring" aria-hidden="true"></span>
             <div class="stamp-inner">
-              <img
+              <img appImg="eager"
                 class="stamp-logo"
                 src="assets/brand/unsi-logo-mark.png"
                 width="88"

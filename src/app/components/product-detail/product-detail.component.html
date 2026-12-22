@@ -15,7 +15,7 @@
     <div class="detail-grid">
       <div class="detail-media">
         <div class="detail-image" (mouseenter)="pauseAutoSlide()" (mouseleave)="resumeAutoSlide()">
-          <img [src]="activeImage || product.image" [alt]="product.name" />
+          <img appImg="eager" [src]="activeImage || product.image" [alt]="product.name" />
         </div>
         @if (gallery().length > 1) {
           <div class="detail-thumbs" role="list">
@@ -28,7 +28,7 @@
                 (click)="selectImage(img)"
                 [attr.aria-label]="'Photo ' + ($index + 1)"
               >
-                <img [src]="img" [alt]="product.name + ' — ' + ($index + 1)" />
+                <img appImg [src]="img" [alt]="product.name + ' — ' + ($index + 1)" />
               </button>
             }
           </div>
