@@ -2,9 +2,11 @@ import { Component, Input, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../services/api.service';
-import { HomeLayout, HomeLayoutService } from '../../services/home-layout.service';
+import { HomeLayout, HomeLayoutService, HomeSection } from '../../services/home-layout.service';
 import { CollectionService } from '../../services/collection.service';
-import { Collection } from '../../models/product.model';
+import { Collection, Product } from '../../models/product.model';
+import { ProductService } from '../../services/product.service';
+import { ProductCardComponent } from '../../components/product-card/product-card.component';
 import { RevealDirective } from '../../directives/reveal.directive';
 import { ImgSkeletonDirective } from '../../directives/img-skeleton.directive';
 
@@ -32,7 +34,7 @@ const MODE_CONFIG: Record<string, { title: string; subtitle: string; icon: strin
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, RevealDirective, ImgSkeletonDirective],
+  imports: [CommonModule, RouterLink, RevealDirective, ImgSkeletonDirective, ProductCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -40,6 +42,7 @@ export class HomeComponent implements OnInit {
   private api = inject(ApiService);
   private home = inject(HomeLayoutService);
   private collectionService = inject(CollectionService);
+  private productService = inject(ProductService);
 
   /** Admin draft. When set, the page renders this layout instead of the saved one. */
   @Input() preview = false;
@@ -55,6 +58,7 @@ export class HomeComponent implements OnInit {
   slideIndex = signal(0);
   dynamicCategories = signal<HomeCategoryCard[]>([]);
   publishedCollections = signal<Collection[]>([]);
+  allProducts = signal<Product[]>([]);
 
   features = [
     { title: 'Livraison rapide', desc: 'Partout au Maroc', icon: 'truck' },
@@ -71,6 +75,7 @@ export class HomeComponent implements OnInit {
     if (!this.preview) this.home.load().subscribe();
     this.loadCategories();
     this.loadCollections();
+    this.loadProducts();
     if (this.preview) return;
 
     if (typeof window !== 'undefined') {
@@ -121,6 +126,13 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  private loadProducts(): void {
+    this.productService.getProducts().subscribe({
+      next: (rows) => this.allProducts.set(rows || []),
+      error: () => this.allProducts.set([])
+    });
+  }
+
   private loadCollections(): void {
     this.collectionService.getCollections().subscribe({
       next: (rows) => this.publishedCollections.set((rows || []).filter((c) => c.active !== false)),
@@ -166,6 +178,14 @@ export class HomeComponent implements OnInit {
 
   goSlide(i: number): void {
     this.slideIndex.set(i);
+  }
+
+  /** Products selected in admin for the "Coup de cœur" section, in order. */
+  featuredProducts(section: HomeSection): Product[] {
+    const ids = section.product_ids || [];
+    if (!ids.length) return [];
+    const byId = new Map(this.allProducts().filter((p) => !p.isBundle).map((p) => [p.id, p]));
+    return ids.map((id) => byId.get(Number(id))).filter((p): p is Product => !!p);
   }
 
   collections() {

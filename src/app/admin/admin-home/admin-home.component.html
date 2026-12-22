@@ -87,6 +87,7 @@
                   <h2>{{ section.label || section.type }}</h2>
                   <p class="block-sub">
                     {{ section.type === 'hero' ? 'Slides, texte du hero et couleurs' :
+                       section.type === 'featured' ? 'Coup de cœur : produits à la une' :
                        section.type === 'categories' ? 'Catégories affichées sur l’accueil' :
                        section.type === 'collections' ? 'Collections publiées affichées sur l’accueil' :
                        section.type === 'features' ? 'Avantages / points forts' :
@@ -164,6 +165,34 @@
                     </div>
                   </div>
                 }
+              </div>
+            }
+
+            @if (section.type === 'featured') {
+              <div class="inner-block">
+                <div class="block-head compact">
+                  <div>
+                    <h3>Produits à la une</h3>
+                    <p class="block-sub">Cliquez sur un produit pour l’ajouter ou le retirer du « Coup de cœur » ({{ section.product_ids?.length || 0 }} sélectionné(s)).</p>
+                  </div>
+                  <input class="featured-search" [(ngModel)]="featuredSearch" [name]="'featuredSearch' + i" placeholder="Rechercher…" />
+                </div>
+                <div class="catalog-cats">
+                  @for (prod of filteredCatalogProducts(); track prod.id) {
+                    <button type="button" class="catalog-cat pick" [class.picked]="isFeatured(section, prod.id)" (click)="toggleFeatured(section, prod.id)">
+                      @if (prod.image) {
+                        <img [src]="prod.image" [alt]="prod.name" />
+                      } @else {
+                        <div class="thumb placeholder"></div>
+                      }
+                      <strong>{{ prod.name }}</strong>
+                      <span>{{ prod.price }} MAD · {{ prod.category }}</span>
+                      <span class="pick-state">{{ isFeatured(section, prod.id) ? '✓ À la une' : 'Ajouter' }}</span>
+                    </button>
+                  } @empty {
+                    <p class="empty-hint">Aucun produit trouvé.</p>
+                  }
+                </div>
               </div>
             }
 

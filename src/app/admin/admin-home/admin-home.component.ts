@@ -43,6 +43,8 @@ export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
   previewSlide = 0;
   catalogCategories: { id: number; name: string; image?: string; product_count?: number }[] = [];
   catalogCollections: { id: number; name: string; image?: string; pieces_count?: number; active?: boolean; inStock?: boolean }[] = [];
+  catalogProducts: { id: number; name: string; image?: string; price?: number | string; category?: string; kind?: string }[] = [];
+  featuredSearch = '';
   scale = 0.4;
   scaledHeight = 640;
   private previewObserver?: ResizeObserver;
@@ -80,6 +82,23 @@ export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
       },
       error: () => {
         this.catalogCategories = [];
+      }
+    });
+    this.api.adminGetProducts().subscribe({
+      next: (rows) => {
+        this.catalogProducts = (Array.isArray(rows) ? rows : [])
+          .map((p: any) => ({
+            id: Number(p?.id),
+            name: String(p?.name || '').trim(),
+            image: String(p?.image || ''),
+            price: p?.price,
+            category: String(p?.category || ''),
+            kind: String(p?.kind || 'unique')
+          }))
+          .filter((p) => p.id && p.name);
+      },
+      error: () => {
+        this.catalogProducts = [];
       }
     });
     this.api.adminGetCollections().subscribe({
@@ -233,6 +252,23 @@ export class AdminHomeComponent implements OnInit, AfterViewChecked, OnDestroy {
 
   toggleSection(section: HomeSection, key: 'enabled' | 'comingSoon'): void {
     section[key] = !section[key];
+  }
+
+  isFeatured(section: HomeSection, productId: number): boolean {
+    return (section.product_ids || []).includes(productId);
+  }
+
+  toggleFeatured(section: HomeSection, productId: number): void {
+    const ids = section.product_ids || (section.product_ids = []);
+    const index = ids.indexOf(productId);
+    if (index >= 0) ids.splice(index, 1);
+    else ids.push(productId);
+  }
+
+  filteredCatalogProducts(): { id: number; name: string; image?: string; price?: number | string; category?: string; kind?: string }[] {
+    const term = this.featuredSearch.trim().toLowerCase();
+    if (!term) return this.catalogProducts;
+    return this.catalogProducts.filter((p) => p.name.toLowerCase().includes(term) || (p.category || '').toLowerCase().includes(term));
   }
 
   upload(event: Event, target: 'story_left' | 'story_right' | HomeSlide | HomeLinkCard | HomeSection, field: 'image' = 'image'): void {

@@ -52,7 +52,7 @@ export interface HomeColors {
   footer_bg: string;
 }
 
-export type HomeSectionType = 'hero' | 'categories' | 'collections' | 'features' | 'story' | 'custom';
+export type HomeSectionType = 'hero' | 'featured' | 'categories' | 'collections' | 'features' | 'story' | 'custom';
 
 export interface HomeSection extends SectionColors {
   id: string;
@@ -64,6 +64,8 @@ export interface HomeSection extends SectionColors {
   body?: string;
   image?: string;
   link?: string;
+  /** Products picked for the "Coup de cœur" section. */
+  product_ids?: number[];
 }
 
 export interface InstagramSettings {
@@ -129,6 +131,7 @@ export const DEFAULT_INSTAGRAM: InstagramSettings = {
 
 export const DEFAULT_HOME_SECTIONS: HomeSection[] = [
   { id: 'hero', type: 'hero', label: 'Hero', enabled: true, comingSoon: false, ...DEFAULT_SECTION_COLORS },
+  { id: 'featured', type: 'featured', label: 'Coup de cœur', enabled: true, comingSoon: false, product_ids: [], ...DEFAULT_SECTION_COLORS },
   { id: 'categories', type: 'categories', label: 'Catégories', enabled: true, comingSoon: false, ...DEFAULT_SECTION_COLORS },
   { id: 'collections', type: 'collections', label: 'Collections', enabled: true, comingSoon: false, ...DEFAULT_SECTION_COLORS },
   { id: 'features', type: 'features', label: 'Avantages', enabled: true, comingSoon: false, ...DEFAULT_SECTION_COLORS },
@@ -239,6 +242,12 @@ export class HomeLayoutService {
         body: String(s?.body || def.body || ''),
         image: String(s?.image || def.image || ''),
         link: String(s?.link || def.link || ''),
+        product_ids: Array.isArray(s?.product_ids)
+          ? s.product_ids
+              .map((v: any) => parseInt(v, 10))
+              .filter((v: number) => Number.isFinite(v) && v > 0)
+              .slice(0, 24)
+          : [],
         title_color: s?.title_color || def.title_color || DEFAULT_SECTION_COLORS.title_color,
         text_color: s?.text_color || def.text_color || DEFAULT_SECTION_COLORS.text_color,
         link_color: s?.link_color || def.link_color || DEFAULT_SECTION_COLORS.link_color,
