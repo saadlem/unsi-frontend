@@ -5,11 +5,6 @@
 } @else if (content()) {
   <article class="histoire-page">
     <div class="letter" appReveal>
-      <div class="letter-stamp" aria-hidden="true">
-        <img src="assets/brand/unsi-logo-mark.png" alt="" />
-        <span>Maroc</span>
-      </div>
-
       <header class="letter-head">
         <span class="letter-brand">UNSI</span>
         <span class="letter-meta">Art de la table &amp; décoration</span>
@@ -19,12 +14,6 @@
 
       @if (content()!.lead) {
         <p class="letter-lead">{{ content()!.lead }}</p>
-      }
-
-      @if (content()!.image) {
-        <figure class="letter-photo">
-          <img appImg="eager" [src]="content()!.image" [alt]="content()!.title" />
-        </figure>
       }
 
       <div class="letter-body">
