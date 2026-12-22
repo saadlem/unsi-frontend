@@ -68,7 +68,7 @@ export class AppComponent implements OnInit {
       setTimeout(() => {
         this.splashLeaving.set(true);
         setTimeout(() => this.splashVisible.set(false), 550);
-      }, 450);
+      }, 3000);
     });
   }
 
