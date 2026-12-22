@@ -12,6 +12,8 @@ import { SkinService } from './services/skin.service';
 import { SkinAtmosphereComponent } from './components/skin-atmosphere/skin-atmosphere.component';
 import { HomeLayoutService } from './services/home-layout.service';
 import { ChristmasDecorComponent } from './components/christmas-decor/christmas-decor.component';
+import { CookieBannerComponent } from './components/cookie-banner/cookie-banner.component';
+import { CookieConsentService } from './services/cookie-consent.service';
 
 declare global {
   interface Window {
@@ -22,7 +24,7 @@ declare global {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, PromoBannerComponent, CommonModule, SkinAtmosphereComponent, ChristmasDecorComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, PromoBannerComponent, CommonModule, SkinAtmosphereComponent, ChristmasDecorComponent, CookieBannerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -34,6 +36,7 @@ export class AppComponent implements OnInit {
   readonly music = inject(BackgroundMusicService);
   readonly skins = inject(SkinService);
   private home = inject(HomeLayoutService);
+  private consent = inject(CookieConsentService);
 
   /** Footer color, exposed globally so buttons/titles can follow it. */
   @HostBinding('style.--footer-bg')
@@ -92,7 +95,7 @@ export class AppComponent implements OnInit {
         }
 
         const path = e.urlAfterRedirects.split('?')[0].split('#')[0] || '/';
-        if (!path.startsWith('/admin')) {
+        if (!path.startsWith('/admin') && this.consent.accepted()) {
           this.api.trackVisit(path).subscribe({ error: () => {} });
         }
       });

@@ -74,7 +74,6 @@
         @if (featuredProducts(section).length > 0) {
           <section class="home-featured" appReveal>
             <div class="featured-head">
-              <span class="featured-eyebrow">Coup de cœur</span>
               <h2 [style.color]="section.title_color">{{ section.title || section.label || 'Coup de cœur' }}</h2>
               <span class="rule" [style.background]="section.accent"></span>
             </div>

@@ -1,0 +1,114 @@
+.cookie-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(760px, calc(100% - 32px));
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(245, 208, 220, 0.95);
+  background: rgba(255, 250, 252, 0.94);
+  box-shadow: 0 22px 50px rgba(74, 42, 53, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: cookieIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cookieIn {
+  from { opacity: 0; transform: translate(-50%, 24px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.cookie-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--footer-bg, #89060C) 10%, #fff);
+  color: var(--footer-bg, #89060C);
+}
+
+.cookie-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.cookie-copy strong {
+  display: block;
+  margin-bottom: 2px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 16px;
+  color: var(--text, #4A2A35);
+}
+
+.cookie-copy p {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-light, #7A4A58);
+}
+
+.cookie-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.cookie-actions button {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.cookie-accept {
+  border: none;
+  background: var(--footer-bg, #89060C);
+  color: #fff;
+}
+
+.cookie-accept:hover {
+  filter: brightness(1.08);
+}
+
+.cookie-decline {
+  border: 1px solid rgba(137, 6, 12, 0.22);
+  background: transparent;
+  color: var(--footer-bg, #89060C);
+}
+
+.cookie-decline:hover {
+  background: rgba(137, 6, 12, 0.06);
+}
+
+@media (max-width: 640px) {
+  .cookie-banner {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .cookie-copy {
+    flex: 1 1 calc(100% - 60px);
+  }
+
+  .cookie-actions {
+    width: 100%;
+  }
+
+  .cookie-actions button {
+    flex: 1;
+  }
+}
