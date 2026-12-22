@@ -241,7 +241,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     // Infos
     'infos.eyebrow': 'La maison',
     'infos.title': 'À propos d\'UNSI',
-    'infos.p1': 'UNSI crée des objets pour un quotidien plus chaleureux. Des détails pensés, une vie plus joyeuse — bientôt au Maroc.',
+    'infos.p1': 'UNSI crée des objets pour un quotidien plus chaleureux. Des détails pensés, une vie plus joyeuse.',
     'infos.values': 'Nos Valeurs',
     'infos.valuesLead': 'Trois piliers qui guident chaque pièce que nous façonnons.',
     'infos.auth': 'Authenticité',
@@ -590,7 +590,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     // Infos
     'infos.eyebrow': 'The house',
     'infos.title': 'About UNSI',
-    'infos.p1': 'UNSI makes objects for a warmer everyday. Thoughtful details, joyful living — coming soon in Morocco.',
+    'infos.p1': 'UNSI makes objects for a warmer everyday. Thoughtful details, joyful living.',
     'infos.values': 'Our Values',
     'infos.valuesLead': 'Three pillars that guide every piece we shape.',
     'infos.auth': 'Authenticity',
@@ -939,7 +939,7 @@ const LABELS: Record<Lang, Record<string, string>> = {
     // Infos
     'infos.eyebrow': 'الدار',
     'infos.title': 'عن UNSI',
-    'infos.p1': 'UNSI تصنع أشياء ليوم أكثر دفئاً. تفاصيل مدروسة، حياة مليئة بالفرح — قريباً في المغرب.',
+    'infos.p1': 'UNSI تصنع أشياء ليوم أكثر دفئاً. تفاصيل مدروسة، حياة مليئة بالفرح.',
     'infos.values': 'قيمنا',
     'infos.valuesLead': 'ثلاثة أعمدة توجه كل قطعة نصنعها.',
     'infos.auth': 'الأصالة',

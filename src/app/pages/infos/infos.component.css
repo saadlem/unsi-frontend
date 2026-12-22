@@ -22,17 +22,6 @@
   position: relative;
 }
 
-.eyebrow {
-  display: inline-block;
-  margin-bottom: 14px;
-  font-family: 'Outfit', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--blue, #E85A7A);
-}
-
 .hero-copy h1 {
   margin: 0 0 16px;
   font-family: 'Fraunces', Georgia, serif;
@@ -146,7 +135,6 @@
   50% { opacity: 1; transform: scale(1.03); }
 }
 
-.values-section,
 .contact-section {
   margin-bottom: 56px;
 }
@@ -168,51 +156,6 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.6;
-  color: var(--text-light, #7A4A58);
-}
-
-.values-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.value-block {
-  padding: 28px 22px;
-  border-radius: 22px;
-  background:
-    linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 247, 251, 0.95));
-  border: 1px solid rgba(245, 208, 220, 0.85);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.value-block:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(184, 50, 88, 0.1);
-}
-
-.value-index {
-  display: block;
-  margin-bottom: 18px;
-  font-family: 'Outfit', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--blue, #E85A7A);
-}
-
-.value-block h3 {
-  margin: 0 0 10px;
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--text, #4A2A35);
-}
-
-.value-block p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.65;
   color: var(--text-light, #7A4A58);
 }
 
@@ -274,9 +217,6 @@
     order: -1;
   }
 
-  .values-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 560px) {
