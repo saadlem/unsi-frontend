@@ -192,8 +192,51 @@ export class HomeComponent implements OnInit {
     return this.publishedCollections();
   }
 
-  visibleCollections() {
-    return this.collections();
+  /** Published collections grouped by family, each family sorted by number of people. */
+  collectionFamilies(): { family: string; collections: Collection[] }[] {
+    const groups = new Map<string, Collection[]>();
+    for (const collection of this.publishedCollections()) {
+      const family = String(collection.family || '').trim() || 'Collections';
+      if (!groups.has(family)) groups.set(family, []);
+      groups.get(family)!.push(collection);
+    }
+    return [...groups.entries()].map(([family, collections]) => ({
+      family,
+      collections: [...collections].sort(
+        (a, b) => this.servesOf(a) - this.servesOf(b) || this.piecesCount(a) - this.piecesCount(b)
+      )
+    }));
+  }
+
+  familyTagline(family: string): string {
+    return family === 'Everyday Joy'
+      ? 'Pour les petits et les grands moments autour de la table.'
+      : '';
+  }
+
+  servesOf(collection: Collection): number {
+    const stored = Number(collection.serves) || 0;
+    if (stored > 0) return stored;
+    const match = /(\d+)\s*personnes?/i.exec(collection.name || '');
+    return match ? Number(match[1]) : 0;
+  }
+
+  piecesCount(collection: Collection): number {
+    return (collection.items || []).reduce(
+      (sum, item) => sum + (Number(item.quantity) || 0),
+      0
+    );
+  }
+
+  unitValue(collection: Collection): number {
+    return (collection.items || []).reduce(
+      (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 0),
+      0
+    );
+  }
+
+  savings(collection: Collection): number {
+    return Math.max(0, this.unitValue(collection) - (Number(collection.price) || 0));
   }
 
   isExternal(link: string): boolean {

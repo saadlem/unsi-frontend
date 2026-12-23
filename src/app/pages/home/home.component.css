@@ -248,22 +248,6 @@
   text-align: center;
 }
 
-.section-rule {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-bottom: 12px;
-}
-
-.section-rule h2 {
-  margin: 0;
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(1.6rem, 3vw, 2rem);
-  font-weight: 600;
-  color: var(--c-section-title, var(--home-ink));
-}
-
 .rule {
   width: 64px;
   height: 1px;
@@ -277,102 +261,161 @@
   font-size: 0.95rem;
 }
 
-.collections-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 320px));
-  justify-content: center;
-  gap: 16px;
-  text-align: left;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
+.family-block + .family-block {
+  margin-top: 56px;
 }
 
-.collection-card {
-  text-decoration: none;
-  color: var(--text, #4A2A35);
+.joy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 28px);
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.joy-card {
   display: flex;
-  align-items: stretch;
-  gap: 0;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(245, 208, 220, 0.95);
+  flex-direction: column;
+  background: #FFFBF8;
+  border: 1px solid rgba(245, 208, 220, 0.9);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 28px rgba(74, 42, 53, 0.1);
-  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(74, 42, 53, 0.07);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.collection-card:hover {
+.joy-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 38px rgba(74, 42, 53, 0.18);
+  box-shadow: 0 20px 44px rgba(74, 42, 53, 0.13);
 }
 
-.collection-media {
+.joy-media {
   position: relative;
-  flex: 0 0 44%;
-  min-height: 132px;
-  border-radius: 0;
+  display: block;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background-size: cover;
-  background-position: center;
+  background: var(--blue-pale, #FFE4EE);
 }
 
-.collection-media.is-placeholder {
-  background: linear-gradient(160deg, var(--blue-light, #F08BA3), var(--blue-dark, #B83258) 55%, #4A2A35);
+.joy-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.collection-copy {
-  flex: 1;
-  min-width: 0;
-  padding: 16px 16px 14px;
+.joy-card:hover .joy-media img {
+  transform: scale(1.045);
+}
+
+.joy-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Fraunces', Georgia, serif;
+  letter-spacing: 0.3em;
+  color: rgba(137, 6, 12, 0.4);
+}
+
+.joy-oos {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--footer-bg, #89060C);
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.joy-body {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
   gap: 8px;
+  flex: 1;
+  padding: 18px 18px 20px;
 }
 
-.collection-copy h3 {
+.joy-body h3 {
   margin: 0;
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
   color: var(--c-card-title, var(--home-ink, #4A2A35));
 }
 
-.collection-sub {
+.joy-meta {
   font-family: 'Outfit', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 12.5px;
   letter-spacing: 0.04em;
   color: var(--home-muted, #7A4A58);
 }
 
-.collection-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+.joy-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.joy-price {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
   color: var(--footer-bg, #89060C);
 }
 
-.collection-link span {
-  transition: transform 0.25s ease;
+.joy-save {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--footer-bg, #89060C) 10%, #fff);
+  color: var(--footer-bg, #89060C);
+  font-family: 'Outfit', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
 }
 
-.collection-card:hover .collection-link span {
-  transform: translateX(4px);
+.joy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--footer-bg, #89060C);
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: filter 0.2s ease;
 }
 
-.collections-next { display: none; }
+.joy-btn:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 900px) {
+  .joy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .joy-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 .home-features {
   display: grid;
@@ -551,8 +594,6 @@
   .home-hero { min-height: 70vh; }
   .hero-copy { padding: 48px 20px 72px; }
   .cat-card { max-width: none; }
-  .collections-row { grid-template-columns: 1fr; gap: 12px; max-width: 340px; }
-  .collection-media { flex-basis: 40%; min-height: 110px; }
   .home-features,
   .home-story { grid-template-columns: 1fr; }
   .feature-item { border-right: 0; border-bottom: 1px solid rgba(184, 50, 88, 0.12); }

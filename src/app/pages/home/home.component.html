@@ -119,28 +119,51 @@
         </section>
         }
       } @else if (section.type === 'collections') {
-        @if (collections().length > 0) {
+        @if (collectionFamilies().length > 0) {
           <section class="home-collections" id="collections" appReveal>
-            <div class="section-rule">
-              <span class="rule" [style.background]="section.accent"></span>
-              <h2 [style.color]="section.title_color">Nos collections</h2>
-              <span class="rule" [style.background]="section.accent"></span>
-            </div>
-            <p class="section-lead" [style.color]="section.text_color">Des univers de couleurs pour habiller votre table et votre intérieur.</p>
-            <div class="collections-row">
-              @for (col of collections(); track col.id) {
-                <a class="collection-card" [routerLink]="['/collection', col.id]">
-                  <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null"></div>
-                  <div class="collection-copy">
-                    <h3>{{ col.family || col.name }}</h3>
-                    @if (col.family) {
-                      <span class="collection-sub">{{ col.name }}</span>
-                    }
-                    <span class="collection-link">Découvrir <span aria-hidden="true">→</span></span>
-                  </div>
-                </a>
-              }
-            </div>
+            @for (group of collectionFamilies(); track group.family) {
+              <div class="family-block">
+                <div class="featured-head">
+                  <h2 [style.color]="section.title_color">{{ group.family }}</h2>
+                  <span class="rule" [style.background]="section.accent"></span>
+                </div>
+                @if (familyTagline(group.family)) {
+                  <p class="section-lead" [style.color]="section.text_color">{{ familyTagline(group.family) }}</p>
+                }
+                <div class="joy-grid">
+                  @for (col of group.collections; track col.id) {
+                    <article class="joy-card">
+                      <a class="joy-media" [routerLink]="['/collection', col.id]" [attr.aria-label]="col.name">
+                        @if (col.image) {
+                          <img appImg [src]="col.image" [alt]="col.name" />
+                        } @else {
+                          <span class="joy-placeholder">UNSI</span>
+                        }
+                        @if (!col.inStock) {
+                          <span class="joy-oos">Hors stock</span>
+                        }
+                      </a>
+                      <div class="joy-body">
+                        <h3>{{ col.name }}</h3>
+                        <span class="joy-meta">
+                          @if (servesOf(col) > 0) {
+                            {{ servesOf(col) }} personnes ·
+                          }
+                          {{ piecesCount(col) }} pièces
+                        </span>
+                        <div class="joy-price-row">
+                          <span class="joy-price">{{ col.price | number:'1.2-2' }} MAD</span>
+                          @if (savings(col) > 0) {
+                            <span class="joy-save">Économisez {{ savings(col) | number:'1.2-2' }} MAD</span>
+                          }
+                        </div>
+                        <a class="joy-btn" [routerLink]="['/collection', col.id]">Découvrir la collection</a>
+                      </div>
+                    </article>
+                  }
+                </div>
+              </div>
+            }
           </section>
         }
       } @else if (section.type === 'features') {

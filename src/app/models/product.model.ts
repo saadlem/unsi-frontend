@@ -22,6 +22,8 @@ export interface Collection {
   category: string;
   /** Big family title, e.g. "Everyday Joy". */
   family?: string;
+  /** Number of people the set is made for. */
+  serves?: number;
   active: boolean;
   items: CollectionItem[];
   pieces_count: number;
