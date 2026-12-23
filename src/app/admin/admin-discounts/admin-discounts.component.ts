@@ -50,18 +50,28 @@ export class AdminDiscountsComponent implements OnInit {
       value: d.value,
       min_order: d.min_order,
       max_uses: d.max_uses,
-      start_date: d.start_date ? d.start_date.slice(0, 10) : '',
-      end_date: d.end_date ? d.end_date.slice(0, 10) : ''
+      start_date: this.toDateInput(d.start_date),
+      end_date: this.toDateInput(d.end_date)
     };
     this.showForm.set(true);
+  }
+
+  /** Local calendar day of a stored date (never shift by a day in another timezone). */
+  private toDateInput(value: string | null | undefined): string {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value).slice(0, 10);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
   }
 
   save() {
     const payload = {
       ...this.form,
       code: this.form.code.toUpperCase(),
-      start_date: this.form.start_date || null,
-      end_date: this.form.end_date || null
+      // Date-only inputs: the code starts at 00:00 and stays valid the whole end day.
+      start_date: this.form.start_date ? `${this.form.start_date} 00:00:00` : null,
+      end_date: this.form.end_date ? `${this.form.end_date} 23:59:59` : null
     };
 
     const obs = this.editingDiscount()
