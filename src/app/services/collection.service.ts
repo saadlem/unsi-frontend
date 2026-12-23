@@ -61,6 +61,8 @@ export class CollectionService {
       image: images[0] || '',
       images,
       category: String(c?.category || 'Collection'),
+      family: String(c?.family || ''),
+      serves: Math.max(0, Number(c?.serves) || 0),
       active: c?.active !== false,
       items,
       pieces_count: items.reduce((sum, it) => sum + it.quantity, 0),
