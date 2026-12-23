@@ -45,6 +45,7 @@ export class AdminCollectionsComponent implements OnInit {
   emptyForm() {
     return {
       name: '',
+      family: '',
       description: '',
       details: '',
       price: 0,
@@ -90,6 +91,7 @@ export class AdminCollectionsComponent implements OnInit {
     const main = String(col.image || images[0] || '');
     this.form = {
       name: col.name || '',
+      family: col.family || '',
       description: col.description || '',
       details: col.details || '',
       price: Number(col.price) || 0,
@@ -208,6 +210,7 @@ export class AdminCollectionsComponent implements OnInit {
     }
     const payload = {
       name: this.form.name,
+      family: this.form.family || '',
       description: this.form.description,
       details: this.form.details,
       price: Number(this.form.price) || 0,

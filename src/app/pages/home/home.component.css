@@ -345,6 +345,14 @@
   color: var(--c-card-title, var(--home-ink, #4A2A35));
 }
 
+.collection-sub {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--home-muted, #7A4A58);
+}
+
 .collection-link {
   display: inline-flex;
   align-items: center;

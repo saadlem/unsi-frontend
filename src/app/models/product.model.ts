@@ -20,6 +20,8 @@ export interface Collection {
   image: string;
   images: string[];
   category: string;
+  /** Big family title, e.g. "Everyday Joy". */
+  family?: string;
   active: boolean;
   items: CollectionItem[];
   pieces_count: number;

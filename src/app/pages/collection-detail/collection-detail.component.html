@@ -37,7 +37,10 @@
           }
         </div>
 
-        <h1>{{ collection.name }}</h1>
+        <h1>{{ collection.family || collection.name }}</h1>
+        @if (collection.family) {
+          <p class="collection-subtitle">{{ collection.name }}</p>
+        }
         <div class="price-block">
           @if (realPiecesTotal() > collection.price) {
             <span class="price-real">

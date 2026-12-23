@@ -132,7 +132,10 @@
                 <a class="collection-card" [routerLink]="['/collection', col.id]">
                   <div class="collection-media" [class.is-placeholder]="!col.image" [style.background-image]="col.image ? 'url(' + col.image + ')' : null"></div>
                   <div class="collection-copy">
-                    <h3>{{ col.name }}</h3>
+                    <h3>{{ col.family || col.name }}</h3>
+                    @if (col.family) {
+                      <span class="collection-sub">{{ col.name }}</span>
+                    }
                     <span class="collection-link">Découvrir <span aria-hidden="true">→</span></span>
                   </div>
                 </a>
