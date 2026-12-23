@@ -37,7 +37,8 @@ export class AdminCollectionsComponent implements OnInit {
   pieceSearch = '';
 
   form: any = this.emptyForm();
-  families: { name: string; originalName: string; count: number; tagline: string }[] = [];
+  families: { name: string; originalName: string; count: number; tagline: string; addId: number | null }[] = [];
+  newFamilyName = '';
 
   ngOnInit(): void {
     this.load();
@@ -78,10 +79,70 @@ export class AdminCollectionsComponent implements OnInit {
           name: String(f?.name || ''),
           originalName: String(f?.name || ''),
           count: Number(f?.count) || 0,
-          tagline: String(f?.tagline || '')
+          tagline: String(f?.tagline || ''),
+          addId: null
         }));
       },
       error: () => (this.families = [])
+    });
+  }
+
+  familyCollections(family: { originalName: string }): any[] {
+    return this.collections.filter((c) => String(c.family || '') === family.originalName);
+  }
+
+  availableCollections(family: { originalName: string }): any[] {
+    const ids = new Set(this.familyCollections(family).map((c) => c.id));
+    return this.collections.filter((c) => !ids.has(c.id));
+  }
+
+  createFamily(): void {
+    const name = this.newFamilyName.trim();
+    if (!name) return;
+    this.api.adminCreateCollectionFamily({ name }).subscribe({
+      next: () => {
+        this.newFamilyName = '';
+        this.toast.success('Famille créée');
+        this.load();
+      },
+      error: (err) => this.toast.error(err?.error?.error || 'Création impossible')
+    });
+  }
+
+  removeFamily(family: { originalName: string }): void {
+    if (!confirm(`Supprimer la famille « ${family.originalName} » ? Les collections seront conservées sans famille.`)) return;
+    this.api.adminDeleteCollectionFamily(family.originalName).subscribe({
+      next: () => {
+        this.toast.success('Famille supprimée');
+        this.productService.invalidate();
+        this.load();
+      },
+      error: (err) => this.toast.error(err?.error?.error || 'Suppression impossible')
+    });
+  }
+
+  addToFamily(family: { originalName: string; addId: number | null }): void {
+    const id = Number(family.addId);
+    if (!id) return;
+    this.api.adminAddCollectionToFamily(family.originalName, id).subscribe({
+      next: () => {
+        family.addId = null;
+        this.toast.success('Collection ajoutée à la famille');
+        this.productService.invalidate();
+        this.load();
+      },
+      error: (err) => this.toast.error(err?.error?.error || 'Ajout impossible')
+    });
+  }
+
+  removeFromFamily(family: { originalName: string }, collection: any): void {
+    this.api.adminRemoveCollectionFromFamily(family.originalName, collection.id).subscribe({
+      next: () => {
+        this.toast.success('Collection retirée de la famille');
+        this.productService.invalidate();
+        this.load();
+      },
+      error: (err) => this.toast.error(err?.error?.error || 'Retrait impossible')
     });
   }
 

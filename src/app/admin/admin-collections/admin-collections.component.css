@@ -208,3 +208,83 @@
   font-size: 13px;
   color: #8B90A0;
 }
+
+.family-create {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.family-create input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1.5px solid #EEE6E9;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-family: inherit;
+}
+
+.family-block-admin {
+  padding: 10px 0;
+  border-top: 1px solid #F0E9EC;
+}
+
+.family-members {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-left: 2px;
+}
+
+.member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 999px;
+  background: #FCE4EC;
+  color: #A00812;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.member-chip button {
+  appearance: none;
+  border: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(160, 8, 18, 0.12);
+  color: #A00812;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.member-chip button:hover {
+  background: rgba(160, 8, 18, 0.22);
+}
+
+.family-members select {
+  padding: 8px 10px;
+  border: 1.5px solid #EEE6E9;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.btn-family.danger {
+  background: #fff;
+  color: #C62828;
+  border: 1px solid rgba(198, 40, 40, 0.3);
+}
+
+.btn-family:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

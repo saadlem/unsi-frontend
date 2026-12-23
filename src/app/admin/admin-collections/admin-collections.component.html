@@ -18,17 +18,45 @@
   <div class="families-card">
     <div class="families-head">
       <h2>Familles de collections</h2>
-      <p>Le grand titre affiché sur l’accueil. Renommer une famille met à jour toutes ses collections.</p>
+      <p>Le grand titre affiché sur l’accueil. Gérez les collections de chaque famille.</p>
     </div>
+
+    <div class="family-create">
+      <input type="text" [(ngModel)]="newFamilyName" name="newFamilyName" placeholder="Nouvelle famille (ex. Everyday Joy)" />
+      <button type="button" class="btn-family" (click)="createFamily()">Créer la famille</button>
+    </div>
+
     @for (family of families; track family.originalName) {
-      <div class="family-row">
-        <input type="text" [(ngModel)]="family.name" [name]="'familyName_' + family.originalName" placeholder="Nom de la famille" />
-        <input type="text" [(ngModel)]="family.tagline" [name]="'familyTag_' + family.originalName" placeholder="Sous-titre (optionnel)" />
-        <span class="family-count">{{ family.count }} collection(s)</span>
-        <button type="button" class="btn-family" (click)="saveFamily(family)">Enregistrer</button>
+      <div class="family-block-admin">
+        <div class="family-row">
+          <input type="text" [(ngModel)]="family.name" [name]="'familyName_' + family.originalName" placeholder="Nom de la famille" />
+          <input type="text" [(ngModel)]="family.tagline" [name]="'familyTag_' + family.originalName" placeholder="Sous-titre (optionnel)" />
+          <span class="family-count">{{ family.count }} collection(s)</span>
+          <button type="button" class="btn-family" (click)="saveFamily(family)">Enregistrer</button>
+          <button type="button" class="btn-family danger" (click)="removeFamily(family)">Supprimer</button>
+        </div>
+
+        <div class="family-members">
+          @for (col of familyCollections(family); track col.id) {
+            <span class="member-chip">
+              {{ col.name }}
+              <button type="button" (click)="removeFromFamily(family, col)" aria-label="Retirer de la famille">×</button>
+            </span>
+          } @empty {
+            <span class="family-empty">Aucune collection dans cette famille.</span>
+          }
+
+          <select [(ngModel)]="family.addId" [name]="'familyAdd_' + family.originalName">
+            <option [ngValue]="null">Ajouter une collection…</option>
+            @for (col of availableCollections(family); track col.id) {
+              <option [ngValue]="col.id">{{ col.name }}</option>
+            }
+          </select>
+          <button type="button" class="btn-family" (click)="addToFamily(family)" [disabled]="!family.addId">Ajouter</button>
+        </div>
       </div>
     } @empty {
-      <p class="family-empty">Aucune famille. Renseignez « Grande famille » dans une collection.</p>
+      <p class="family-empty">Aucune famille. Créez-en une ci-dessus.</p>
     }
   </div>
 

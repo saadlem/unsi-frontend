@@ -61,6 +61,22 @@ export class ApiService {
     return this.http.get<any[]>(`${this.apiUrl}/collection-families`);
   }
 
+  adminCreateCollectionFamily(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/admin/collection-families`, data, { headers: this.getAuthHeaders() });
+  }
+
+  adminDeleteCollectionFamily(name: string): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/admin/collection-families/${encodeURIComponent(name)}`, { headers: this.getAuthHeaders() });
+  }
+
+  adminAddCollectionToFamily(name: string, collectionId: number): Observable<any> {
+    return this.http.post(`${this.apiUrl}/admin/collection-families/${encodeURIComponent(name)}/collections`, { collectionId }, { headers: this.getAuthHeaders() });
+  }
+
+  adminRemoveCollectionFromFamily(name: string, collectionId: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/admin/collection-families/${encodeURIComponent(name)}/collections/${collectionId}`, { headers: this.getAuthHeaders() });
+  }
+
   adminUpdateCollectionFamily(name: string, data: any): Observable<any> {
     return this.http.put(`${this.apiUrl}/admin/collection-families/${encodeURIComponent(name)}`, data, { headers: this.getAuthHeaders() });
   }
