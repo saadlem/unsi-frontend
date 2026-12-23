@@ -16,7 +16,7 @@
               <h3>{{ item.product.name }}</h3>
               <span class="item-category">
                 @if (item.product.isBundle) {
-                  Collection · {{ item.product.collectionItems?.length || 0 }} pièces
+                  Collection · {{ piecesCount(item.product) }} pièces
                 } @else {
                   {{ item.product.category }}
                 }
