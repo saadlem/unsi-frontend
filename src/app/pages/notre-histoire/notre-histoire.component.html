@@ -1,45 +1,42 @@
-@if (!loaded()) {
-  <div class="histoire-page">
-    <div class="histoire-skeleton" aria-hidden="true"></div>
-  </div>
-} @else if (content()) {
-  <article class="histoire-page" appPageTheme="notre-histoire">
-    <div class="letter" appReveal>
-      <h1 class="letter-title">{{ content()!.title }}</h1>
+<article class="histoire-page" appPageTheme="notre-histoire">
+  <header class="letter-head" appReveal>
+    <h1>{{ 'histoire.title' | t }}</h1>
+    <p class="arabic" lang="ar" dir="rtl">{{ 'histoire.arabicName' | t }}</p>
 
-      @if (content()!.lead) {
-        <p class="letter-lead">{{ content()!.lead }}</p>
-      }
-
-      <div class="letter-body">
-        @for (section of content()!.sections; track $index) {
-          @if (section.title || section.body) {
-            <section class="letter-chapter">
-              @if (section.title) {
-                <h2>{{ section.title }}</h2>
-              }
-              @if (section.body) {
-                <p>{{ section.body }}</p>
-              }
-            </section>
-          }
-        }
-      </div>
-
-      @if (content()!.closing) {
-        <p class="letter-closing">{{ content()!.closing }}</p>
-      }
-
+    <div class="divider" aria-hidden="true">
+      <span class="line"></span>
+      <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </svg>
+      <span class="line"></span>
     </div>
 
-    @if (content()!.cta_label) {
-      <div class="cta-wrap" appReveal>
-        @if (isExternalLink(content()!.cta_link)) {
-          <a class="cta" [href]="content()!.cta_link" target="_blank" rel="noopener">{{ content()!.cta_label }}</a>
-        } @else {
-          <a class="cta" [routerLink]="content()!.cta_link || '/products'">{{ content()!.cta_label }}</a>
-        }
-      </div>
-    }
-  </article>
-}
+    <p class="intro-quote">{{ 'histoire.intro' | t }}</p>
+  </header>
+
+  <div class="letter-body">
+    <p appReveal>{{ 'histoire.p1' | t }}</p>
+    <p appReveal>{{ 'histoire.p2' | t }}</p>
+    <p appReveal>{{ 'histoire.p3' | t }}</p>
+
+    <blockquote class="center-quote" appReveal>{{ 'histoire.quote' | t }}</blockquote>
+
+    <p appReveal>{{ 'histoire.p4' | t }}</p>
+    <p appReveal>{{ 'histoire.p5' | t }}</p>
+    <p appReveal>{{ 'histoire.last' | t }}</p>
+  </div>
+
+  <footer class="letter-signature" appReveal>
+    <p class="sign-tagline">{{ 'histoire.signTagline' | t }}</p>
+    <p class="sign-love">{{ 'histoire.withLove' | t }}</p>
+    <p class="sign-name">{{ 'histoire.signature' | t }}</p>
+    <p class="sign-role">{{ 'histoire.role' | t }}</p>
+    <svg class="sign-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+    </svg>
+  </footer>
+
+  <div class="letter-cta" appReveal>
+    <a routerLink="/products" class="cta">{{ 'histoire.cta' | t }}</a>
+  </div>
+</article>

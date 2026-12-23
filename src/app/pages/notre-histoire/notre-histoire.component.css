@@ -1,122 +1,140 @@
+:host {
+  display: block;
+  background: #FBECEF;
+}
+
 .histoire-page {
-  max-width: 920px;
+  max-width: 700px;
   margin: 0 auto;
-  padding: 48px 24px 80px;
+  padding: 80px 24px;
+  text-align: center;
+  color: #59383E;
+  font-family: 'Outfit', system-ui, sans-serif;
 }
 
-.histoire-skeleton {
-  width: 100%;
-  min-height: 560px;
-  margin: 0 auto;
-  border-radius: 22px;
-  background: linear-gradient(90deg, #FFF8F5, #FFE8F1, #FFF8F5);
-  background-size: 200% 100%;
-  animation: shimmer 1.2s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
-}
-
-/* —— The letter itself —— */
-.letter {
-  position: relative;
-  width: 100%;
-  max-width: none;
-  margin: 0 auto;
-  padding: clamp(28px, 6vw, 64px) clamp(22px, 6vw, 60px);
-  border-radius: 22px;
-  border: 1px solid rgba(245, 208, 220, 0.95);
-  background:
-    radial-gradient(circle at 100% 0%, rgba(255, 214, 228, 0.55), transparent 40%),
-    radial-gradient(circle at 0% 100%, rgba(255, 232, 240, 0.65), transparent 45%),
-    linear-gradient(180deg, #FFFDFA 0%, #FFF8F5 100%);
-  box-shadow:
-    0 30px 70px rgba(74, 42, 53, 0.12),
-    0 2px 0 rgba(255, 255, 255, 0.9) inset;
-}
-
-.letter::after {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  border: 1px solid rgba(137, 6, 12, 0.1);
-  border-radius: 16px;
-  pointer-events: none;
-}
-
-.letter-title {
-  margin: 0 0 18px;
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(34px, 5.5vw, 52px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  color: var(--text, #4A2A35);
-}
-
-.letter-lead {
-  margin: 0 0 28px;
-  font-family: 'Fraunces', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(17px, 2.2vw, 21px);
-  line-height: 1.65;
-  color: var(--text-light, #7A4A58);
-}
-
-/* —— Letter paragraphs replace the numbered chapters —— */
-.letter-body {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-
-.letter-chapter h2 {
-  margin: 0 0 8px;
-  font-family: 'Outfit', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--footer-bg, #89060C);
-}
-
-.letter-chapter p {
+/* —— Head —— */
+.letter-head h1 {
   margin: 0;
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(16px, 1.9vw, 17.5px);
-  line-height: 1.9;
-  color: #5A3A44;
-}
-
-.letter-body .letter-chapter:first-child p::first-letter {
-  float: left;
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 3.3em;
-  line-height: 0.82;
-  padding: 4px 10px 0 0;
+  font-size: 44px;
   font-weight: 600;
-  color: var(--footer-bg, #89060C);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #A00812;
 }
 
-.letter-closing {
-  margin: 32px 0 0;
-  padding: 22px 26px;
-  border-left: 3px solid var(--footer-bg, #89060C);
-  border-radius: 0 14px 14px 0;
-  background: rgba(255, 228, 238, 0.5);
+.arabic {
+  margin: 16px 0 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 30px;
+  line-height: 1.5;
+  color: #A00812;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(320px, 80%);
+  margin: 28px auto;
+  color: #A00812;
+}
+
+.divider .line {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.divider .heart {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.intro-quote {
+  margin: 0;
   font-family: 'Fraunces', Georgia, serif;
   font-style: italic;
-  font-size: clamp(17px, 2.2vw, 20px);
-  line-height: 1.7;
-  color: var(--text, #4A2A35);
+  font-size: 28px;
+  line-height: 1.5;
+  color: #853047;
 }
 
-/* —— CTA outside the letter —— */
-.cta-wrap {
-  margin-top: 34px;
-  text-align: center;
+/* —— Letter body —— */
+.letter-body {
+  margin-top: 44px;
+}
+
+.letter-body p {
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #59383E;
+}
+
+.letter-body p:last-child {
+  margin-bottom: 0;
+}
+
+.center-quote {
+  margin: 35px 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.5;
+  color: #A00812;
+}
+
+/* —— Signature —— */
+.letter-signature {
+  margin-top: 48px;
+}
+
+.sign-tagline {
+  margin: 0 0 22px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #A00812;
+}
+
+.sign-love {
+  margin: 0 0 4px;
+  font-style: italic;
+  font-size: 18px;
+  color: #59383E;
+}
+
+.sign-name {
+  margin: 0;
+  font-family: 'Great Vibes', 'Fraunces', cursive;
+  font-size: 42px;
+  line-height: 1.15;
+  color: #A00812;
+}
+
+.sign-role {
+  margin: 4px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #853047;
+}
+
+.sign-heart {
+  width: 18px;
+  height: 18px;
+  margin-top: 18px;
+  color: #A00812;
+}
+
+/* —— Final button —— */
+.letter-cta {
+  margin-top: 44px;
 }
 
 .cta {
@@ -124,31 +142,80 @@
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0 28px;
+  padding: 0 30px;
   border-radius: 999px;
-  background: var(--footer-bg, #89060C);
+  background: #A00812;
   color: #fff;
   text-decoration: none;
   font-family: 'Outfit', sans-serif;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  box-shadow: 0 12px 28px rgba(137, 6, 12, 0.22);
-  transition: transform 0.2s ease, filter 0.2s ease;
+  letter-spacing: 0.03em;
+  transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 .cta:hover {
+  filter: brightness(1.08);
   transform: translateY(-1px);
-  filter: brightness(1.05);
 }
 
-@media (max-width: 560px) {
+/* —— Discreet fade-in on scroll (overrides the global reveal) —— */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: none;
+  will-change: opacity, transform;
+}
+
+.motion-reveal.is-inview {
+  animation: letterFade 0.6s ease-out both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+@keyframes letterFade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion-reveal.is-inview {
+    animation: none;
+  }
+}
+
+/* —— Mobile —— */
+@media (max-width: 640px) {
   .histoire-page {
-    padding: 28px 14px 56px;
+    padding: 40px 24px;
   }
 
-  .letter {
-    border-radius: 18px;
+  .letter-head h1 {
+    font-size: 34px;
   }
 
+  .arabic {
+    font-size: 26px;
+  }
+
+  .letter-body p {
+    font-size: 16px;
+  }
+
+  .intro-quote,
+  .center-quote {
+    font-size: 24px;
+  }
+
+  .sign-tagline {
+    font-size: 20px;
+  }
+
+  .sign-name {
+    font-size: 36px;
+  }
 }

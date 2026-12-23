@@ -160,8 +160,9 @@ export const PAGE_CUSTOMIZATION: PageCustomizationSchema[] = [
     label: 'Notre histoire',
     textGroups: [{ label: 'Notre histoire', prefixes: ['histoire.'] }],
     sections: [
-      { id: 'letter', label: 'Lettre', selector: '.letter' },
-      { id: 'cta', label: 'Bouton', selector: '.cta-wrap' }
+      { id: 'body', label: 'Corps de la lettre', selector: '.letter-body' },
+      { id: 'signature', label: 'Signature', selector: '.letter-signature' },
+      { id: 'cta', label: 'Bouton', selector: '.letter-cta' }
     ]
   }
 ];
