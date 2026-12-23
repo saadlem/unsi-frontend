@@ -57,6 +57,14 @@ export class ApiService {
     return this.http.get<any[]>(`${this.apiUrl}/admin/collections`, { headers: this.getAuthHeaders() });
   }
 
+  getCollectionFamilies(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/collection-families`);
+  }
+
+  adminUpdateCollectionFamily(name: string, data: any): Observable<any> {
+    return this.http.put(`${this.apiUrl}/admin/collection-families/${encodeURIComponent(name)}`, data, { headers: this.getAuthHeaders() });
+  }
+
   adminGetCollectionPieces(): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/admin/collection-pieces`, { headers: this.getAuthHeaders() });
   }

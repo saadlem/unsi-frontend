@@ -59,6 +59,8 @@ export class HomeComponent implements OnInit {
   dynamicCategories = signal<HomeCategoryCard[]>([]);
   publishedCollections = signal<Collection[]>([]);
   allProducts = signal<Product[]>([]);
+  familyTaglines = signal<Record<string, string>>({});
+  familyOrder = signal<string[]>([]);
 
   features = [
     { title: 'Livraison rapide', desc: 'Partout au Maroc', icon: 'truck' },
@@ -76,6 +78,7 @@ export class HomeComponent implements OnInit {
     this.loadCategories();
     this.loadCollections();
     this.loadProducts();
+    this.loadCollectionFamilies();
     if (this.preview) return;
 
     if (typeof window !== 'undefined') {
@@ -123,6 +126,24 @@ export class HomeComponent implements OnInit {
         this.dynamicCategories.set(dynamic);
       },
       error: () => this.dynamicCategories.set([])
+    });
+  }
+
+  private loadCollectionFamilies(): void {
+    this.api.getCollectionFamilies().subscribe({
+      next: (rows: any[]) => {
+        const taglines: Record<string, string> = {};
+        const order: string[] = [];
+        for (const row of Array.isArray(rows) ? rows : []) {
+          const name = String(row?.name || '').trim();
+          if (!name) continue;
+          order.push(name);
+          if (row?.tagline) taglines[name] = String(row.tagline);
+        }
+        this.familyTaglines.set(taglines);
+        this.familyOrder.set(order);
+      },
+      error: () => undefined
     });
   }
 
@@ -200,18 +221,23 @@ export class HomeComponent implements OnInit {
       if (!groups.has(family)) groups.set(family, []);
       groups.get(family)!.push(collection);
     }
-    return [...groups.entries()].map(([family, collections]) => ({
-      family,
-      collections: [...collections].sort(
-        (a, b) => this.servesOf(a) - this.servesOf(b) || this.piecesCount(a) - this.piecesCount(b)
-      )
-    }));
+    const order = this.familyOrder();
+    return [...groups.entries()]
+      .map(([family, collections]) => ({
+        family,
+        collections: [...collections].sort(
+          (a, b) => this.servesOf(a) - this.servesOf(b) || this.piecesCount(a) - this.piecesCount(b)
+        )
+      }))
+      .sort((a, b) => {
+        const indexA = order.indexOf(a.family);
+        const indexB = order.indexOf(b.family);
+        return (indexA === -1 ? 999 : indexA) - (indexB === -1 ? 999 : indexB) || a.family.localeCompare(b.family);
+      });
   }
 
   familyTagline(family: string): string {
-    return family === 'Everyday Joy'
-      ? 'Pour les petits et les grands moments autour de la table.'
-      : '';
+    return this.familyTaglines()[family] || '';
   }
 
   servesOf(collection: Collection): number {

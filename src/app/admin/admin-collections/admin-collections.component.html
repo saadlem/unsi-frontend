@@ -15,6 +15,23 @@
     <input type="text" [(ngModel)]="search" placeholder="Rechercher une collection..." />
   </div>
 
+  <div class="families-card">
+    <div class="families-head">
+      <h2>Familles de collections</h2>
+      <p>Le grand titre affiché sur l’accueil. Renommer une famille met à jour toutes ses collections.</p>
+    </div>
+    @for (family of families; track family.originalName) {
+      <div class="family-row">
+        <input type="text" [(ngModel)]="family.name" [name]="'familyName_' + family.originalName" placeholder="Nom de la famille" />
+        <input type="text" [(ngModel)]="family.tagline" [name]="'familyTag_' + family.originalName" placeholder="Sous-titre (optionnel)" />
+        <span class="family-count">{{ family.count }} collection(s)</span>
+        <button type="button" class="btn-family" (click)="saveFamily(family)">Enregistrer</button>
+      </div>
+    } @empty {
+      <p class="family-empty">Aucune famille. Renseignez « Grande famille » dans une collection.</p>
+    }
+  </div>
+
   @if (filtered.length > 0) {
     <div class="products-grid">
       @for (col of filtered; track col.id) {

@@ -37,6 +37,7 @@ export class AdminCollectionsComponent implements OnInit {
   pieceSearch = '';
 
   form: any = this.emptyForm();
+  families: { name: string; originalName: string; count: number; tagline: string }[] = [];
 
   ngOnInit(): void {
     this.load();
@@ -63,9 +64,40 @@ export class AdminCollectionsComponent implements OnInit {
       next: (rows) => (this.collections = rows || []),
       error: () => this.toast.error('Impossible de charger les collections')
     });
+    this.loadFamilies();
     this.api.adminGetCollectionPieces().subscribe({
       next: (rows) => (this.pieces = rows || []),
       error: () => (this.pieces = [])
+    });
+  }
+
+  loadFamilies(): void {
+    this.api.getCollectionFamilies().subscribe({
+      next: (rows) => {
+        this.families = (Array.isArray(rows) ? rows : []).map((f: any) => ({
+          name: String(f?.name || ''),
+          originalName: String(f?.name || ''),
+          count: Number(f?.count) || 0,
+          tagline: String(f?.tagline || '')
+        }));
+      },
+      error: () => (this.families = [])
+    });
+  }
+
+  saveFamily(family: { name: string; originalName: string; tagline: string }): void {
+    const name = family.name.trim();
+    if (!name) {
+      this.toast.error('Le nom de la famille est obligatoire');
+      return;
+    }
+    this.api.adminUpdateCollectionFamily(family.originalName, { name, tagline: family.tagline }).subscribe({
+      next: () => {
+        this.toast.success('Famille enregistrée');
+        this.productService.invalidate();
+        this.load();
+      },
+      error: (err) => this.toast.error(err?.error?.error || 'Enregistrement impossible')
     });
   }
 
