@@ -155,17 +155,33 @@
 @media (max-width: 720px) {
   .promo-banner {
     min-height: 44px;
-    padding: 10px 42px 10px 16px;
+    padding: 9px 42px 9px 14px;
   }
 
-  .promo-tagline,
+  .promo-inner {
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .promo-tagline {
+    display: block;
+    white-space: normal;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+
   .promo-sep {
     display: none;
   }
 
   .promo-message {
+    max-width: 100%;
     font-size: 12px;
+    line-height: 1.4;
     letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
   }
 
   .promo-close {
