@@ -1,17 +1,17 @@
 {
   "/api": {
-    "target": "http://bouncywillow229.mymediapc.net:3010",
+    "target": "http://armybit.duckdns.org:3010",
     "secure": false,
     "changeOrigin": true,
     "logLevel": "debug"
   },
   "/uploads": {
-    "target": "http://bouncywillow229.mymediapc.net:3010",
+    "target": "http://armybit.duckdns.org:3010",
     "secure": false,
     "changeOrigin": true
   },
   "/sitemap.xml": {
-    "target": "http://bouncywillow229.mymediapc.net:3010",
+    "target": "http://armybit.duckdns.org:3010",
     "secure": false,
     "changeOrigin": true
   }

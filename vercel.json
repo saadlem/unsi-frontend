@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "http://bouncywillow229.mymediapc.net:3010/$1",
+      "destination": "http://armybit.duckdns.org:3010/$1",
       "has": [
         {
           "type": "host",
@@ -16,15 +16,15 @@
     },
     {
       "source": "/api/:path*",
-      "destination": "http://bouncywillow229.mymediapc.net:3010/api/:path*"
+      "destination": "http://armybit.duckdns.org:3010/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "http://bouncywillow229.mymediapc.net:3010/uploads/:path*"
+      "destination": "http://armybit.duckdns.org:3010/uploads/:path*"
     },
     {
       "source": "/sitemap.xml",
-      "destination": "http://bouncywillow229.mymediapc.net:3010/sitemap.xml"
+      "destination": "http://armybit.duckdns.org:3010/sitemap.xml"
     },
     {
       "source": "/((?!api/|uploads/).*)",
